@@ -6,7 +6,7 @@
 
 **Escopo:** recuperação de evidências sensível à data consultada e às relações hierárquicas entre normas.
 
-**Alinhamento:** [proposta do projeto](../texto-LaTex/proposta-projeto2-qafd-temporal.tex) e [plano de execução e redação](../PLANO-EXECUCAO-E-REDACAO.md).
+**Alinhamento:** [proposta do projeto](../texto-LaTex/proposta-projeto2-qafd-temporal.tex) e [plano de execução e redação](../gestao/PLANO-EXECUCAO-E-REDACAO.md).
 
 ## Síntese executiva
 
@@ -164,7 +164,7 @@ A extensão é uma proposta deste projeto. As garantias teóricas do algoritmo o
 
 ## Experimento alinhado à proposta
 
-A [proposta](../texto-LaTex/proposta-projeto2-qafd-temporal.tex) fixa a pergunta de pesquisa; o [plano de execução e redação](../PLANO-EXECUCAO-E-REDACAO.md) detalha os controles e as etapas. Os comparadores centrais são:
+A [proposta](../texto-LaTex/proposta-projeto2-qafd-temporal.tex) fixa a pergunta de pesquisa; o [plano de execução e redação](../gestao/PLANO-EXECUCAO-E-REDACAO.md) detalha os controles e as etapas. Os comparadores centrais são:
 
 | Variante | Função |
 |---|---|

@@ -1,8 +1,8 @@
 # Plano de execução e redação do Legal-QAFD-RAG
 
-Data: 05/12/2026 · Versão: 1.0 · Situação: planejamento; experimentos ainda não executados.
+Data: 05/12/2026 · Versão: 1.1 · Situação: planejamento; experimentos ainda não executados.
 
-Este plano organiza a implementação, a avaliação e a redação do Projeto Individual 2 de Redes Neurais e Aprendizado Profundo, UnB, 2026/2. O escopo é o da [proposta de pesquisa](texto-LaTex/proposta-projeto2-qafd-temporal.tex), confirmado pelo autor: recuperação de dispositivos normativos em perguntas multi-hop com data de referência, incorporando vigência e relações hierárquicas à difusão do QAFD-RAG.
+Este plano organiza a implementação, a avaliação e a redação do Projeto Individual 2 de Redes Neurais e Aprendizado Profundo, UnB, 2026/2. O escopo é o da [proposta de pesquisa](../texto-LaTex/proposta-projeto2-qafd-temporal.tex), confirmado pelo autor: recuperação de dispositivos normativos em perguntas multi-hop com data de referência, incorporando vigência e relações hierárquicas à difusão do QAFD-RAG.
 
 ## 1. Registro de configuração e decisões
 
@@ -10,7 +10,7 @@ Este plano organiza a implementação, a avaliação e a redação do Projeto In
 
 - Origem: ARS-Codex, planejamento experimental e arquitetura do artigo, aplicados nesta sessão.
 - Data de origem: 2026-12-05.
-- Base documental: proposta em LaTeX, [enunciado](projeto2-rnap-2026_2.pdf), [README](README.md), [bibliografia](texto-LaTex/referencias-projeto2.bib), [fichamento](fichamentos/fichamento-artigos-graph-rag.md) e código local do QAFD-RAG.
+- Base documental: proposta em LaTeX, [enunciado](../projeto2-rnap-2026_2.pdf), [README](../README.md), [bibliografia](../texto-LaTex/referencias-projeto2.bib), [fichamento](../fichamentos/fichamento-artigos-graph-rag.md) e código local do QAFD-RAG.
 - Estado de verificação: plano documental; hipóteses, extensão proposta e ganhos experimentais não verificados. Não houve auditoria bibliográfica completa nem revisão independente nesta etapa.
 - Limite desta versão: consolidar o plano, sem executar experimentos ou redigir resultados.
 
@@ -182,9 +182,9 @@ Todos os caminhos abaixo que ainda não existem são entregáveis planejados, n�
 
 | Etapa | Trabalho | Entregável planejado | Critério de conclusão |
 |---|---|---|---|
-| E1 — Protocolo | Definir fatores, métricas, elegibilidade temporal, modelos, contexto e limites. | `protocolo-experimental.md` | Definições operacionais completas e revisadas pelo autor. |
-| E2 — Curadoria | Selecionar fontes e versões; anotar relações e cenários. | `datasets/corpus.jsonl`, `datasets/relations.jsonl`, manifesto | IDs únicos, fontes rastreáveis e anotações dos casos de teste resolvidas. |
-| E3 — Referência | Escrever famílias, pares temporais, evidências e respostas. | `datasets/questions-dev.jsonl`, `datasets/questions-test.jsonl` | Evidências presentes no corpus; partições por família; teste congelado. |
+| E1 — Protocolo | Definir fatores, métricas, elegibilidade temporal, modelos, contexto e limites. | `gestao/protocolo-experimental.md` | Definições operacionais completas e revisadas pelo autor. |
+| E2 — Curadoria | Selecionar fontes e versões; anotar relações e cenários. | `dataset/corpus.jsonl`, `dataset/relations.jsonl`, manifesto | IDs únicos, fontes rastreáveis e anotações dos casos de teste resolvidas. |
+| E3 — Referência | Escrever famílias, pares temporais, evidências e respostas. | `dataset/questions-dev.jsonl`, `dataset/questions-test.jsonl` | Evidências presentes no corpus; partições por família; teste congelado. |
 | E4 — Implementação | Construção comum, métodos V/Q/QF/LTH, ablações e avaliação em lote. | `src/legal_qafd/`, `notebooks/Legal_QAFD_RAG.ipynb` | Cada método produz rankings com IDs e contexto auditável. |
 | E5 — Piloto | Testar só desenvolvimento, medir uso e corrigir implementação. | Manifesto do piloto, configurações e resumo de erros | Pipeline executável em sessão limpa; parâmetros e orçamento congelados. |
 | E6 — Avaliação | Executar teste, calcular métricas e revisar respostas/casos. | `results/`, tabelas e figuras | Resultados brutos rastreáveis e comparação pareada completa. |
@@ -259,16 +259,17 @@ Não alegar superioridade geral em direito, validade jurídica das respostas ou 
 5. Redigir discussão, conclusão e introdução final; verificar correspondência entre afirmações e evidências.
 6. Escrever resumo; revisar citações, referências, paginação e consistência de nomes/parâmetros.
 
-A bibliografia central será QAFD-RAG e GraphRAG-Bench. O fichamento anterior deverá ser revisto para esse recorte. Outras referências da ICLR poderão entrar apenas se necessárias, respeitando a seleção de 1–4 artigos correlatos do enunciado. Verificar PDFs publicados e metadados antes da redação final; não tratar o fichamento como substituto da leitura das fontes.
+A bibliografia central será QAFD-RAG e GraphRAG-Bench. O fichamento foi alinhado a esse recorte. Outras referências da ICLR poderão entrar apenas se necessárias, respeitando a seleção de 1–4 artigos correlatos do enunciado. Verificar PDFs publicados e metadados antes da redação final; não tratar o fichamento como substituto da leitura das fontes.
 
 ## 8. Organização prevista e reprodução
 
 ```text
 projeto-02-Legal-QAFD-RAG/
 ├── README.md
-├── PLANO-EXECUCAO-E-REDACAO.md
-├── protocolo-experimental.md                 # a produzir em E1
-├── datasets/                                # corpus pequeno e anotações versionados
+├── gestao/
+│   ├── PLANO-EXECUCAO-E-REDACAO.md
+│   └── protocolo-experimental.md
+├── dataset/                                # corpus pequeno e anotações versionados
 ├── src/legal_qafd/                          # integração e extensão a implementar
 ├── notebooks/
 │   ├── QAFD_RAG.ipynb                       # referência atual
@@ -285,7 +286,7 @@ projeto-02-Legal-QAFD-RAG/
     └── aux/
 ```
 
-O `.gitignore` atual ignora pastas chamadas `data/` e `runs/`; por isso, os insumos pequenos da avaliação usarão `datasets/` e as saídas auditáveis usarão `results/`. Grafos volumosos e caches podem permanecer no Drive, acompanhados de manifesto e procedimento de reconstrução.
+O `.gitignore` atual ignora pastas chamadas `data/` e `runs/`; por isso, os insumos pequenos da avaliação usarão `dataset/` e as saídas auditáveis usarão `results/`. Grafos volumosos e caches podem permanecer no Drive, acompanhados de manifesto e procedimento de reconstrução.
 
 Registrar commit do código, revisão/hash das fontes, corpus, perguntas, prompts, parâmetros e ambiente. O notebook do Colab deve executar a integração versionada e permitir reconstruir resultados a partir dos insumos publicados. Não depender de um arquivo existente somente na VM temporária.
 
@@ -328,4 +329,4 @@ O calendário é uma proposta de organização, dependente da disponibilidade do
 - [ ] Quatro slides e ensaio de cinco minutos concluídos.
 - [ ] Repositório e instruções citados no artigo, com dependências e versões registradas.
 
-**Próxima ação:** elaborar `protocolo-experimental.md` e a primeira lista de dispositivos/versões candidatos. Os valores operacionais propostos neste plano deverão ser revisados ao fechar esse protocolo, antes das execuções finais.
+**Próxima ação:** revisar a curadoria inicial em `dataset/` e completar as perguntas anotadas conforme o [protocolo experimental](protocolo-experimental.md). O protocolo permanece em preparação até a revisão das anotações, a auditoria da implementação e o congelamento anterior ao teste.

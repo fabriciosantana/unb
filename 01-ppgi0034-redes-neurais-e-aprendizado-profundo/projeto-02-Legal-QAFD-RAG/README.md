@@ -6,15 +6,19 @@ Disciplina Redes Neurais e Aprendizado Profundo, UnB, 2026/2.
 
 A definição do escopo está em [proposta-projeto2-qafd-temporal.tex](texto-LaTex/proposta-projeto2-qafd-temporal.tex). O estudo prevê um corpus controlado de dispositivos da legislação federal de licitações, com versões históricas e perguntas multi-hop com data de referência. A comparação principal será entre QAFD-RAG original e Legal-QAFD-RAG, usando Recall@k e acurácia da versão recuperada.
 
-O [plano de execução e redação](PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. Os parâmetros operacionais propostos serão fechados no protocolo experimental.
+O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. O [protocolo experimental](gestao/protocolo-experimental.md) detalha o corpus, as perguntas, os comparadores e as métricas; o congelamento ocorrerá após a curadoria e o piloto.
 
 ## Estado atual
 
 - Proposta de pesquisa e bibliografia disponíveis em `texto-LaTex/`.
 - [Notebook QAFD_RAG.ipynb](notebooks/QAFD_RAG.ipynb) mantido como referência de execução do QAFD-RAG original sobre MuSiQue no Google Colab; ele ainda não executa o experimento Legal-QAFD-RAG.
-- Corpus normativo, conjunto de perguntas anotadas, extensão da recuperação e avaliação comparativa ainda precisam ser desenvolvidos.
+- [Dataset inicial](dataset/README.md) com fontes oficiais preservadas, seleção de dispositivos-versão e rascunhos de perguntas de desenvolvimento; a curadoria e os gabaritos ainda precisam de revisão.
+- Protocolo documentado em `gestao/`; extensão da recuperação e avaliação comparativa ainda não executadas.
 
 ## Organização
+
+- `gestao/`: plano de execução e protocolo experimental.
+- `dataset/`: fontes obtidas, manifesto de proveniência e dados criados para o experimento.
 
 - `texto-LaTex/`: fontes `.tex`, referências `.bib` e configuração de compilação.
 - `texto-LaTex/out/`: PDFs gerados pela compilação.
