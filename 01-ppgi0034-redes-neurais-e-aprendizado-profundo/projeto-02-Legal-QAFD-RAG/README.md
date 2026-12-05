@@ -4,7 +4,7 @@ Disciplina Redes Neurais e Aprendizado Profundo, UnB, 2026/2.
 
 **Pergunta de pesquisa:** incorporar vigência e relações hierárquicas melhora a recuperação dos dispositivos pertinentes à data consultada, comparado ao QAFD-RAG original, mantendo o mesmo modelo e orçamento de contexto?
 
-A definição do escopo está em [proposta-projeto2-qafd-temporal.tex](texto-LaTex/proposta-projeto2-qafd-temporal.tex). O estudo prevê um corpus controlado de dispositivos da legislação federal de licitações, com versões históricas e perguntas multi-hop com data de referência. A comparação principal será entre QAFD-RAG original e Legal-QAFD-RAG, usando Recall@k e acurácia da versão recuperada.
+A definição do escopo está em [proposta-projeto2-qafd-temporal.tex](texto-LaTex/proposta-projeto2-qafd-temporal.tex). O estudo avaliou um corpus controlado de dispositivos da legislação federal de licitações, com versões históricas e perguntas com data de referência. Foram comparados recuperação vetorial, QAFD-RAG no grafo comum adaptado, filtro temporal e Legal-QAFD-RAG. A avaliação abrange recuperação e montagem de contexto, sem geração final de respostas.
 
 O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. O [protocolo experimental](gestao/protocolo-experimental.md) detalha o corpus, as perguntas, os comparadores e as métricas; o recorte de dois dias já tem insumos fixados por hash; a configuração foi vinculada ao piloto e mantida no teste final, com não convergência documentada.
 
@@ -17,7 +17,7 @@ O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolid
 - [Notebook QAFD_RAG.ipynb](notebooks/QAFD_RAG.ipynb) mantido como referência de execução do QAFD-RAG original sobre MuSiQue no Google Colab; ele ainda não executa o experimento Legal-QAFD-RAG.
 - [Dataset inicial](dataset/README.md) com fontes oficiais preservadas, seleção de dispositivos-versão e rascunhos de perguntas de desenvolvimento; rascunhos preservados, além do corpus e dos gabaritos do recorte de 48 horas; sem revisão independente declarada.
 - [Piloto Senado/LexML](dataset/curadoria/relatorio-piloto-senado.md) executado, com coletor reproduzível no Colab e comparação das fontes; revisão temporal ainda pendente.
-- [Integração dos quatro comparadores](src/legal_qafd/README.md) implementada e [piloto real de desenvolvimento](gestao/resultado-piloto-desenvolvimento.md) concluído. O [teste final](gestao/resultado-teste-final.md) também foi concluído; artigo, relatório de IA e slides permanecem pendentes.
+- [Integração dos quatro comparadores](src/legal_qafd/README.md) implementada e [piloto real de desenvolvimento](gestao/resultado-piloto-desenvolvimento.md) concluído. O [teste final](gestao/resultado-teste-final.md) também foi concluído; a [primeira versão do artigo](texto-LaTex/artigo-legal-qafd-rag.tex) está redigida e compilada em seis páginas. O [relatório de uso de IA](texto-LaTex/relatorio-uso-ia.tex) está compilado em três páginas, incluindo declaração pessoal para assinatura; os slides e a conferência/assinatura do relatório permanecem pendentes.
 - [Notebook Legal_QAFD_RAG.ipynb](notebooks/Legal_QAFD_RAG.ipynb) disponível para reprodução no Colab usando o ambiente Conda existente.
 
 ## Organização
@@ -36,23 +36,28 @@ O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolid
 
 Os arquivos específicos do protótipo de discursos foram removidos deste projeto.
 
-## Compilar a proposta
+## Artigo e compilação
+
+O artigo está em [artigo-legal-qafd-rag.tex](texto-LaTex/artigo-legal-qafd-rag.tex). A [revisão de redação com ARS-Codex](gestao/redacao-artigo-ars.md) registra fontes, checagens e limitações. A conclusão é mista: LTH melhorou sobre Q em Recall@5 e acurácia de versão, mas não superou QF; todas as execuções em grafo atingiram o limite de iterações sem convergir.
 
 Com TeX Live e `latexmk` instalados, execute a partir desta pasta:
 
 ```bash
 cd texto-LaTex
+latexmk artigo-legal-qafd-rag.tex
+latexmk relatorio-uso-ia.tex
+# Para compilar a proposta original:
 latexmk proposta-projeto2-qafd-temporal.tex
 ```
 
-A configuração `.latexmkrc` gera `out/proposta-projeto2-qafd-temporal.pdf` e mantém os auxiliares em `aux/`. Os produtos gerados são ignorados pelo Git. A configuração aplica-se aos demais documentos `.tex` compilados a partir desse diretório.
+A configuração `.latexmkrc` gera `out/artigo-legal-qafd-rag.pdf` (ou o PDF da proposta) e mantém os auxiliares em `aux/`. Os produtos gerados são ignorados pelo Git. A configuração aplica-se aos demais documentos `.tex` compilados a partir desse diretório.
 
 ## Entregas finais
 
 Conforme o enunciado da disciplina:
 
 - Artigo de 6–8 páginas, incluindo figuras e referências, no modelo IEEE conferência em duas colunas, com referências no formato ABNT solicitado.
-- Relatório de 2 páginas detalhando os modelos de IA utilizados e sua participação no desenvolvimento.
+- [Relatório de uso de IA](texto-LaTex/relatorio-uso-ia.tex): duas páginas técnicas e uma página adicional de declaração pessoal, conforme a autorização de extensão informada pelo docente. PDF em `texto-LaTex/out/relatorio-uso-ia.pdf`; assinatura pessoal pendente.
 - Apresentação oral de 5 minutos com 4 slides.
 - Código e instruções de reprodução no GitHub pessoal, com o diretório do projeto indicado no artigo.
 

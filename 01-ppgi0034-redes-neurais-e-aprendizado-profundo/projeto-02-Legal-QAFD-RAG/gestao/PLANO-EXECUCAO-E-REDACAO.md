@@ -1,8 +1,8 @@
 # Plano de execução e redação do Legal-QAFD-RAG
 
-Data: 05/12/2026 · Versão: 1.3 · Situação: planejamento; experimentos ainda não executados.
+Data: 05/12/2026 · Versão: 1.4 · Situação: E1–E6 executadas no recorte documentado; primeira versão de E7 redigida e compilada; revisão do autor e E8 pendentes.
 
-**Atualização de prazo:** o autor informou dois dias para entregar. A execução passa a seguir o [recorte de 48 horas e avaliação do progresso](recorte-e-progresso-48h.md) e o [protocolo v0.2](protocolo-experimental.md). As metas de 40–100 unidades, 40 consultas e doze dias abaixo ficam preservadas como planejamento inicial para comparação, não como exigência da execução atual. O núcleo atual tem 29 unidades e 24 consultas; E4 foi integrado e E5 foi executado, com limitações no [relatório de desenvolvimento](resultado-piloto-desenvolvimento.md); E6 também foi concluída no [teste final](resultado-teste-final.md); E7–E8 permanecem pendentes.
+**Atualização de prazo:** o autor informou dois dias para entregar. A execução passa a seguir o [recorte de 48 horas e avaliação do progresso](recorte-e-progresso-48h.md) e o [protocolo v0.2](protocolo-experimental.md). As metas de 40–100 unidades, 40 consultas e doze dias abaixo ficam preservadas como planejamento inicial para comparação, não como exigência da execução atual. O núcleo atual tem 29 unidades e 24 consultas; E4 foi integrado e E5 foi executado, com limitações no [relatório de desenvolvimento](resultado-piloto-desenvolvimento.md); E6 também foi concluída no [teste final](resultado-teste-final.md); A primeira versão de E7 está [redigida e compilada em seis páginas](../texto-LaTex/artigo-legal-qafd-rag.tex), com [verificação de redação](redacao-artigo-ars.md). Revisão do autor e E8 permanecem pendentes.
 
 Este plano organiza a implementação, a avaliação e a redação do Projeto Individual 2 de Redes Neurais e Aprendizado Profundo, UnB, 2026/2. O escopo é o da [proposta de pesquisa](../texto-LaTex/proposta-projeto2-qafd-temporal.tex), confirmado pelo autor: recuperação de dispositivos normativos em perguntas multi-hop com data de referência, incorporando vigência e relações hierárquicas à difusão do QAFD-RAG.
 
@@ -280,10 +280,10 @@ projeto-02-Legal-QAFD-RAG/
 ├── fichamentos/
 └── texto-LaTex/
     ├── proposta-projeto2-qafd-temporal.tex
-    ├── artigo-legal-qafd-rag.tex             # a produzir
-    ├── relatorio-uso-ia.tex                 # a produzir
+    ├── artigo-legal-qafd-rag.tex             # primeira versão compilada
+    ├── relatorio-uso-ia.tex                 # 2 páginas técnicas + declaração
     ├── referencias-projeto2.bib
-    ├── figuras/                             # a produzir
+    ├── figuras/                             # figura do teste final
     ├── out/
     └── aux/
 ```
@@ -326,9 +326,9 @@ O calendário é uma proposta de organização, dependente da disponibilidade do
 - [ ] Comparação Q × LTH e controle QF executados e documentados; omissões de comparadores/ablações declaradas.
 - [ ] Mesmos modelos e orçamento de contexto efetivamente aplicados.
 - [ ] Métricas reproduzíveis, falhas visíveis e análise de pelo menos dois casos.
-- [ ] Artigo compilado em 6–8 páginas, incluindo figuras e referências.
-- [ ] Relatório de uso de IA compilado em duas páginas.
+- [x] Primeira versão do artigo compilada em seis páginas, incluindo figuras e referências; revisão do autor pendente.
+- [x] Relatório de uso de IA compilado: duas páginas técnicas e uma declaração pessoal adicional, conforme orientação posterior do docente; conferência/assinatura pendente.
 - [ ] Quatro slides e ensaio de cinco minutos concluídos.
 - [ ] Repositório e instruções citados no artigo, com dependências e versões registradas.
 
-**Próxima ação:** redigir e compilar o artigo a partir do teste final concluído e de suas tabelas/figuras; preparar relatório de IA e slides. Não ampliar as fontes, retomar períodos controversos ou ajustar fatores pelos resultados de teste.
+**Próxima ação:** conferir e assinar a declaração do relatório de IA e preparar os quatro slides. O autor informou ter concluído a revisão humana do código, dados, gabaritos, resultados e referências; essa confirmação pessoal não constitui revisão jurídica independente. Não ampliar as fontes, retomar períodos controversos ou ajustar fatores pelos resultados de teste.

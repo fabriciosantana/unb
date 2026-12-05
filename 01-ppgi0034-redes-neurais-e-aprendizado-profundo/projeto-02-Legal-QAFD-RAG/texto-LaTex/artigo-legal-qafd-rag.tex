@@ -1,0 +1,293 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[alf]{abntex2cite}
+\hypersetup{pdftitle={Legal-QAFD-RAG: ponderação temporal e hierárquica na recuperação de dispositivos normativos},pdfauthor={Fabricio Fernandes Santana}}
+\renewcommand{\IEEEkeywordsname}{Palavras-chave}
+\newcommand{\metodo}{Legal-QAFD-RAG}
+\newcommand{\pp}{pontos percentuais}
+\title{Legal-QAFD-RAG: ponderação temporal e hierárquica na recuperação de dispositivos normativos}
+\author{\IEEEauthorblockN{Fabricio Fernandes Santana}
+\IEEEauthorblockA{Programa de Pós-Graduação em Informática\\Universidade de Brasília\\Brasília, DF, Brasil}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A recuperação de normas pode fornecer dispositivos semanticamente próximos, mas incompatíveis com a data consultada. Este trabalho investiga se ponderações de vigência e relações hierárquicas melhoram o QAFD-RAG sob modelos e orçamento de contexto fixos. Propõe-se o Legal-QAFD-RAG, que modifica pesos de roteamento da difusão por fatores temporais e relações documentadas entre decretos e leis. O estudo utiliza 29 unidades de dispositivo-versão sobre contratações públicas, oito consultas de desenvolvimento e 16 de teste, separadas por famílias. Comparam-se recuperação vetorial, QAFD original em grafo comum adaptado, filtragem temporal antes da difusão e ponderação conjunta. Nas macro-médias de cinco famílias de teste, a proposta alcançou Recall@5 e acurácia de versão de 73,33\%, ganhos de 2,50 e 5,00 pontos percentuais sobre o comparador QAFD. Entretanto, o filtro obteve 74,44\% em ambas e eliminou a contaminação temporal, contra 1,00\% da proposta. Os ganhos concentraram-se em uma consulta. Todas as execuções em grafo atingiram o limite de iterações sem convergir. Os resultados apoiam o controle temporal neste recorte, mas não demonstram benefício isolado da hierarquia ou superioridade sobre filtragem. Avaliaram-se recuperação e montagem de contexto, sem geração final de respostas.
+\end{abstract}
+\begin{IEEEkeywords}
+recuperação aumentada por geração, grafos, difusão, legislação, vigência temporal.
+\end{IEEEkeywords}
+
+\section{Introdução}
+Encontrar uma norma pertinente exige mais do que identificar textos sobre o mesmo assunto. Em contratações públicas, uma pergunta pode depender da combinação entre lei e regulamento, de uma redação válida em determinada data e de regras de transição. Duas versões do mesmo artigo tendem a compartilhar vocabulário. Assim, a proximidade semântica pode favorecer uma alteração posterior ao momento consultado. Um sistema que apresenta essa alteração como evidência histórica oferece contexto inadequado mesmo quando recupera o número correto do artigo.
+
+A recuperação aumentada por geração, ou \textit{retrieval-augmented generation} (RAG), combina memória paramétrica e consulta a documentos externos \cite{lewis2020rag}. A inclusão de grafos busca representar relações que a busca vetorial isolada não explicita. No entanto, o grafo também pode propagar relevância para evidências incompatíveis com a pergunta. Quando versões sucessivas compartilham entidades, uma conexão semanticamente plausível não determina qual delas deve fundamentar a resposta.
+
+O QAFD-RAG (\textit{Query-Aware Flow Diffusion}) utiliza difusão de fluxo orientada à consulta para recuperar informações em grafos \cite{zhou2026qafdrag}. Sua formulação oferece um ponto de intervenção: incorporar metadados jurídicos aos pesos usados no roteamento. Neste estudo, a extensão considera tanto a elegibilidade temporal dos dispositivos quanto relações explícitas de regulamentação e implementação. Não se pretende automatizar solução de antinomias, interpretar toda a hierarquia normativa ou substituir revisão jurídica.
+
+A pergunta de pesquisa é: \emph{incorporar vigência e relações hierárquicas melhora a recuperação dos dispositivos pertinentes à data consultada, comparado ao QAFD-RAG original, mantendo o mesmo modelo e orçamento de contexto?} O teste abrange recuperação e montagem de contexto. O modelo de linguagem de grande porte (\textit{large language model}, LLM) participa da extração e seleção de fatos, sem produzir respostas finais para avaliação.
+
+A contribuição compreende uma extensão de roteamento sem treinamento adicional; um corpus pequeno, versionado e rastreável, com perguntas separadas por famílias; e uma comparação controlada que inclui um filtro temporal como alternativa simples. A avaliação preserva resultados desfavoráveis à proposta, rankings não convergidos e casos individuais que explicam as médias. A hipótese prática é que dados temporais e relações normativas podem ajudar a recuperar suportes complementares. A comparação com filtragem verifica se a ponderação conjunta acrescenta algo além de excluir versões incompatíveis.
+
+\section{Trabalhos relacionados}
+O QAFD-RAG apresenta pesos dependentes da consulta e difusão para explorar conexões do grafo, sem ajuste adicional dos modelos neurais. O artigo estabelece garantias sob condições de sua formulação e avalia recuperação em diferentes tarefas \cite{zhou2026qafdrag}. Este trabalho reutiliza componentes de sua implementação \texttt{passage-entity}, mas acrescenta anotações jurídicas ao grafo e modifica pesos de roteamento. Por isso, o comparador aqui denominado original é operacional: executa a rotina upstream no grafo comum adaptado. Não constitui reprodução integral dos benchmarks publicados, nem transferência das garantias para a extensão.
+
+O GraphRAG-Bench organiza uma avaliação de construção, recuperação e geração em tarefas distintas, mostrando que o uso de grafos deve ser examinado conforme a tarefa, em comparação com alternativas sem grafo \cite{xiang2026graphragbench}. Essa perspectiva motiva a inclusão da recuperação vetorial e a análise de diferentes cortes do ranking. Neste estudo, a combinação de dispositivos define uma tarefa de composição de evidências; isso não equivale a demonstrar raciocínio jurídico multietapas pelo modelo de linguagem.
+
+A representação neural utiliza Jina-v3, modelo de embeddings multilíngues com adaptação por tarefa descrito por \citeonline{sturua2024jina}. A execução mantém o comportamento de carregamento e as instruções do pipeline utilizado, sem treinamento ou seleção de adaptadores orientada pelos resultados do teste. O papel do modelo é produzir o espaço semântico compartilhado entre os comparadores.
+
+A proposta operacionaliza data e relações normativas dentro da difusão. Seu alcance é empírico e restrito ao corpus, sem reivindicar prioridade de novidade na literatura de recuperação jurídica.
+
+\section{Método}
+\subsection{Unidade de recuperação e recorte documental}
+A unidade avaliada é um par dispositivo-versão, com identificador estável, texto e metadados de origem. Versões de um mesmo artigo recebem identificadores distintos, mas compartilham a identificação lógica do dispositivo. Os registros incluem norma, artigo ou inciso, fonte, período de validade anotado, cenário de aplicação e relações com outras unidades. A data da consulta é explícita; não se utiliza a data de execução como substituta.
+
+O corpus contém 29 unidades, resumidas na Tabela~\ref{tab:corpus}. Os dispositivos da Lei nº 14.133/2021 cobrem âmbito, princípios, planejamento, bens de consumo, modalidades e transição \cite{brasil2021lei}. O Decreto nº 10.818/2021 oferece relações verificáveis de regulamentação do art. 20 \cite{brasil2021bens}. Foram preservadas as redações originais e as dadas pela Medida Provisória (MP) nº 1.167/2023 para os arts. 191 e 193, II, além das duas redações selecionadas do art. 1º do Decreto nº 10.947/2022.
+
+\begin{table}[t]
+\centering
+\caption{Corpus congelado: unidades de dispositivo-versão.}
+\label{tab:corpus}
+\small
+\begin{tabularx}{\columnwidth}{Xr}
+\toprule
+Norma e dispositivos & Unidades\\
+\midrule
+Constituição: art. 37, XXI & 1\\
+Lei nº 8.666/1993: arts. 2º e 66 & 2\\
+Lei nº 14.133/2021: arts. 1º, 2º, 5º, 12, 20, 28, 29, 190, 194; duas versões de 191 e 193, II & 13\\
+Decreto nº 10.818/2021: arts. 1º--6º e 8º & 7\\
+Decreto nº 10.947/2022: duas versões do art. 1º; arts. 5º, 6º, 22 e 24 & 6\\
+\midrule
+Total & 29\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A janela de consulta vai de 26/01/2022 a 27/06/2023. O desenvolvimento inclui a exceção introduzida para os Comandos militares pelo Decreto nº 11.137/2022, publicado em 19/07/2022 \cite{brasil2022decreto}. O teste temporal compara 15/03/2023 e 15/04/2023, antes e depois da MP nº 1.167, de 31/03/2023 \cite{brasil2023mp}. As consultas tratam do regime conhecido na data perguntada, inclusive de prazos futuros previstos na redação então aplicável. Não se substitui essa redação pelo que efetivamente ocorreu depois.
+
+O encerramento da janela evita depender das alterações posteriores de junho e da discussão sobre perda de eficácia da medida provisória. As questões sobre contratos assinados em 2020 são formuladas antes da revogação geral da Lei nº 8.666/1993. Logo, não demonstram recuperação de normas já revogadas na data consultada. Também não se infere automaticamente que a vigência formal de um dispositivo determine sua incidência sobre qualquer contrato.
+
+As fontes são documentos oficiais da Câmara e do Senado, acompanhados de identificadores e cópias locais. Identificadores URN (\textit{uniform resource name}) no padrão LexML identificam normas, mas não bastam para provar a redação histórica de um dispositivo. A seleção de versões depende da publicação e dos atos modificadores registrados no manifesto. Divergências editoriais e publicações parciais foram tratadas na curadoria, sem misturar os dados preliminares com o corpus congelado. A revisão documental foi assistida por inteligência artificial (IA) e não contou com validação jurídica independente.
+
+\subsection{Índice neural e grafo comum}
+Os textos foram divididos em fragmentos de até 512 tokens, com sobreposição de 64, resultando em 30 fragmentos. Cabeçalhos preservam a ligação com o dispositivo-versão. Jina-v3 produz vetores de 1.024 dimensões. A extração de entidades e fatos reutiliza o construtor de grafo upstream com \texttt{gpt-4o-mini}. O grafo inicial contém 221 entidades e 30 passagens, totalizando 251 nós e 817 arestas.
+
+As 28 anotações normativas geram 29 materializações no grafo. Como uma se sobrepõe a uma conexão existente, o grafo comum passa a ter 845 arestas. A mesma topologia anotada é disponibilizada a Q e LTH; somente LTH interpreta os fatores jurídicos no roteamento. Assim, a comparação não atribui à ponderação uma vantagem causada simplesmente pela presença de arestas exclusivas.
+
+As relações distinguem pertencimento à mesma norma, referência e vínculo hierárquico operacional. O último grupo compreende cinco pares anotados como regulamentação, implementação ou preservação de princípio. São vínculos explícitos entre decreto e lei, não uma ordenação geral de todas as espécies normativas. Relações neutras não recebem reforço. A presença de uma unidade constitucional no corpus não demonstra, por si, ganho por hierarquia constitucional.
+
+A consulta fornece somente pergunta, data e cenário público de aplicação. Os suportes esperados e as respostas de referência são acessados apenas depois da recuperação, na avaliação. O mesmo embedding de cada fragmento é reutilizado nos métodos. Não há ajuste fino, construção de índice com a resposta esperada ou seleção de relações por acesso ao gabarito da consulta.
+
+\subsection{Ponderação temporal e hierárquica}
+Sejam $q$ a consulta, $t$ sua data e $s$ o cenário. Na configuração utilizada, o peso orientado pela consulta pode ser escrito como
+\begin{equation}
+ w_Q(u,v\mid q)=w_0(u,v)\,\sigma(u,q)\,\sigma(v,q),
+ \label{eq:q}
+\end{equation}
+em que $w_0$ é o peso estrutural e $\sigma$ é a similaridade cosseno reescalada para $[0,1]$. O método conserva as sementes semânticas de entidades e passagens e a seleção de fatos do pipeline. Não se substitui essa rotina por uma busca com suportes conhecidos.
+
+A extensão modifica o peso consultado durante o roteamento:
+\begin{equation}
+ w_L(u,v\mid q,t,s)=w_Q(u,v\mid q)\,T(v,t,s)\,H(u,v,q,t).
+ \label{eq:legal}
+\end{equation}
+Para destinos associados a dispositivos, $T=1$ quando a unidade é elegível segundo os intervalos e o cenário anotados, e $T=\lambda=0{,}1$ quando incompatível. Conectores sem unidade normativa permanecem neutros. A penalização é suave: uma versão inadequada ainda pode aparecer no ranking.
+
+O fator $H$ vale $\beta=1{,}5$ para relação hierárquica anotada, ativa na data e incidente a uma âncora relevante, e vale 1 nos demais casos. As âncoras são as três passagens com maior peso de semente, com desempate determinístico. Não são escolhidas por dispositivos de suporte. A ativação local evita reforçar indiscriminadamente todas as relações normativas do grafo.
+
+O peso temporal depende do destino. Portanto, embora a topologia seja não direcionada, os pesos efetivos de roteamento podem ser assimétricos. O fluxo destinado a um vizinho considera seu peso relativo à soma dos pesos de vizinhança, com estabilizador numérico $10^{-8}$. A atualização estrutural de acumulação permanece a do algoritmo reutilizado. A intervenção ocorre durante a difusão, e não como reordenação jurídica aplicada ao ranking final. Um fator uniforme em todos os destinos poderia ser cancelado pela normalização; a implementação verifica mudanças relativas nos pesos e no fluxo.
+
+\subsection{Comparadores e montagem do contexto}
+São avaliados quatro métodos. \textbf{V} ordena fragmentos por similaridade vetorial. \textbf{Q} executa QAFD original no grafo comum adaptado, com fatores jurídicos neutros. \textbf{QF} aplica elegibilidade temporal e de cenário antes da seleção de fatos, sementes e difusão. \textbf{LTH} mantém a topologia comum e aplica os fatores de (\ref{eq:legal}).
+
+QF reconstrói a visão elegível usando extrações armazenadas, sem novas chamadas de extração. O filtro pode mudar entidades, fatos, pesos estruturais e candidatos a sementes; não é apenas exclusão ao final. A regra que explica uma exceção de âmbito permanece como evidência, ainda que os comandos operacionais excluídos deixem de ser elegíveis. Essas diferenças são parte da intervenção avaliada e impedem atribuir toda diferença QF--LTH exclusivamente a $H$.
+
+Os rankings de fragmentos são convertidos em rankings de dispositivos-versão pela primeira ocorrência. O contexto reconstrói o texto integral das unidades na ordem recuperada, limitado a dez unidades distintas e 3.000 tokens, incluindo identificadores, com o codificador \texttt{o200k\_base}. A última unidade pode ser truncada. A cobertura de contexto só considera um suporte presente quando seu texto integral foi incluído. O critério é conservador e não equivale a uma anotação dos menores trechos suficientes para responder.
+
+\section{Desenho experimental}
+\subsection{Perguntas e separação de conjuntos}
+O conjunto possui 24 perguntas: oito de desenvolvimento em duas famílias e 16 de teste em cinco famílias (Tabela~\ref{tab:familias}). O desenvolvimento cobre planejamento, âmbito militar e princípios. O teste cobre transição, bens de consumo, contratos, modalidades e âmbito administrativo. A separação por famílias evita colocar simples paráfrases da mesma questão nos dois conjuntos.
+
+\begin{table}[t]
+\centering
+\caption{Famílias de consultas e composição dos suportes.}
+\label{tab:familias}
+\small
+\begin{tabularx}{\columnwidth}{lXr}
+\toprule
+Conjunto & Família & $n$\\
+\midrule
+Desenv. & D01: planejamento e exceção militar & 6\\
+Desenv. & D02: princípios & 2\\
+\midrule
+Teste & T01: transição e versões de 191/193, II & 4\\
+Teste & T02: lei e regulamento sobre bens & 6\\
+Teste & T03: regime de contratos anteriores & 2\\
+Teste & T04: modalidades e critério do pregão & 2\\
+Teste & T05: âmbito de aplicação & 2\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cada pergunta contém dispositivos de suporte, versões aceitáveis por alvo lógico e um conjunto suficiente de evidências. No teste, 14 questões exigem composição de pelo menos dois dispositivos; duas são factuais. Essa composição define o caráter multietapas operacional do benchmark. Não há avaliação da cadeia de raciocínio de uma resposta gerada. As quatro questões temporais do teste derivam do mesmo evento modificador e não representam quatro eventos independentes.
+
+As perguntas e referências foram construídas por curadoria documental assistida por IA. A separação foi congelada antes do teste, assim como parâmetros, corpus e código. Não houve busca de hiperparâmetros guiada pelo conjunto reservado. Os valores temporais e hierárquicos foram mantidos após o desenvolvimento, mesmo sem vantagem sobre QF nessa etapa. O teste foi executado uma única vez; não foram acrescentados suportes depois de observar os rankings.
+
+\subsection{Controles e execução}
+A Tabela~\ref{tab:config} registra os principais controles. O LLM efetivamente reportado pela API foi \texttt{gpt-4o-mini-2024-07-18}. A revisão do Jina-v3 foi fixada em \texttt{ab036b0} (identificador completo no manifesto). Os métodos em grafo compartilham extrações, embeddings e implementação de seleção de fatos quando aplicável. V utiliza o mesmo índice, sem seleção de fatos pelo LLM. Não há geração final de respostas; por isso, manter o modelo não significa avaliar qualidade de geração sob o mesmo orçamento.
+
+\begin{table}[t]
+\centering
+\caption{Configuração fixada antes do teste.}
+\label{tab:config}
+\small
+\begin{tabularx}{\columnwidth}{lX}
+\toprule
+Componente & Configuração\\
+\midrule
+Embeddings & Jina-v3; 1.024 dimensões; lote 2\\
+LLM & gpt-4o-mini; temperatura 0; semente 42\\
+Limites do LLM & 2.048 tokens na extração; 512 na seleção\\
+Difusão & $\alpha=1{,}5$; $\epsilon=0{,}01$; passo 0,2\\
+Execução & 5.000 iterações; semente 42; sem aprimoramentos opcionais\\
+Fatores legais & $\lambda=0{,}1$; $\beta=1{,}5$; três âncoras\\
+Contexto & 3.000 tokens; até dez dispositivos\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A execução ocorreu localmente, em CPU, no ambiente Conda \texttt{qafd-rag}, com Python 3.10.22. O notebook para Colab é um ponto de entrada do projeto, mas não foi a plataforma deste teste. O checkout upstream foi fixado no commit \texttt{2a3a42c8}; módulos utilizados, configurações e insumos têm hashes registrados. Nove testes de implementação verificam propriedades do adaptador, dos controles e das métricas. As 16 consultas reservadas também passaram pela verificação de equivalência neutra: com fatores 1, o adaptador reproduziu índices e valores do algoritmo upstream até tolerância $10^{-12}$.
+
+\subsection{Métricas e agregação}
+Seja $R_k(q)$ a lista de até $k$ unidades distintas recuperadas e $G(q)$ o conjunto suficiente anotado. Neste corpus, há um conjunto suficiente por pergunta. Define-se
+\begin{equation}
+ \operatorname{Recall@}k(q)=\frac{|G(q)\cap R_k(q)|}{|G(q)|}.
+\end{equation}
+SuporteCompleto@$k$ vale 1 se todos os suportes estão presentes, e 0 caso contrário. A acurácia de versão avalia cada alvo lógico: a primeira versão recuperada dentro de $k$ deve pertencer às versões aceitáveis. Alvo ausente recebe zero, assim como alvo cuja primeira versão é incorreta, mesmo que a correta apareça depois. A métrica combina, portanto, disponibilidade do dispositivo e escolha de versão; não mede exclusivamente discriminação temporal.
+
+A contaminação temporal corresponde à proporção de unidades incompatíveis entre as efetivamente recuperadas até $k$, segundo as anotações de data e cenário. A cobertura completa de contexto exige todos os suportes integralmente presentes no texto montado. Não houve rankings vazios; o protocolo trata esse caso como indefinido para contaminação, sem convertê-lo artificialmente em ausência de erro temporal.
+
+Os cortes são $k\in\{1,5,10\}$, com Recall@5 e acurácia de versão@5 como desfechos principais. Para evitar que a família de seis consultas domine a de duas, calcula-se a média dentro de cada família e depois a média entre as cinco famílias de teste. As diferenças são descritivas, em pontos percentuais. Não se apresentam testes de significância ou intervalos de confiança: o recorte pequeno, a dependência entre perguntas e uma única semente não sustentam inferência de superioridade geral.
+
+\section{Resultados}
+\subsection{Comparação principal}
+As 64 recuperações foram concluídas sem erro de API ou ranking vazio. Todos os contextos respeitaram o limite de tokens e os hashes coincidiram com o congelamento. A Tabela~\ref{tab:principal} e a Fig.~\ref{fig:principal} apresentam os resultados principais.
+
+\begin{table}[t]
+\centering
+\caption{Macro-médias do teste (\%). Versão: acurácia de versão; completo: suporte completo; contam.: contaminação temporal.}
+\label{tab:principal}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+Método & Recall@5 & Versão@5 & Completo@5 & Contam.@5\\
+\midrule
+V & 70,83 & 65,83 & 55,00 & 15,00\\
+Q & 70,83 & 68,33 & 45,00 & 15,00\\
+QF & 74,44 & 74,44 & 53,33 & 0,00\\
+LTH & 73,33 & 73,33 & 50,00 & 1,00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figuras/metricas-teste.pdf}
+\caption{Desfechos em $k=5$, com média por consulta dentro de cada família e depois entre as cinco famílias. Maiores valores são melhores em Recall e acurácia de versão; menores são melhores em contaminação. Não se apresentam barras de incerteza inferencial.}
+\label{fig:principal}
+\end{figure*}
+
+LTH obteve 73,33\% em Recall@5 e acurácia de versão@5, contra 70,83\% e 68,33\% de Q. As diferenças foram de 2,50 e 5,00 \pp, respectivamente. A contaminação caiu de 15,00\% para 1,00\%, e o suporte completo passou de 45,00\% para 50,00\%. Nesse sentido restrito, a intervenção conjunta melhorou o comparador Q.
+
+QF, porém, apresentou 74,44\% nos dois desfechos principais e contaminação nula. LTH ficou 1,11 ponto abaixo de QF em Recall@5 e acurácia de versão, 3,33 pontos abaixo em suporte completo e 1,00 ponto acima em contaminação. Assim, o ganho sobre Q não demonstra que a ponderação conjunta seja preferível à elegibilidade temporal aplicada antes da difusão.
+
+V obteve o maior suporte completo@5, 55,00\%. Recuperar parte dos suportes em várias consultas pode aumentar Recall sem completar todas as evidências necessárias; as duas métricas devem ser consideradas.
+
+\subsection{Famílias e profundidade do ranking}
+O Recall@5 por família está na Tabela~\ref{tab:recallfamilia}. A melhora de LTH sobre Q no desfecho principal concentra-se na família de transição. Para contratos, os métodos em grafo recuperaram apenas metade dos suportes, enquanto V alcançou recuperação completa. Em modalidades ocorreu o inverso: os métodos em grafo completaram os suportes e V não os recuperou nos cinco primeiros resultados. Em âmbito, V também superou os métodos em grafo. A presença de relações explícitas não produz vantagem uniforme.
+
+\begin{table}[t]
+\centering
+\caption{Recall@5 por família de teste (\%).}
+\label{tab:recallfamilia}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Família & V & Q & QF & LTH\\
+\midrule
+T01: transição & 87,50 & 87,50 & 100,00 & 100,00\\
+T02: bens & 66,67 & 66,67 & 72,22 & 66,67\\
+T03: contratos & 100,00 & 50,00 & 50,00 & 50,00\\
+T04: modalidades & 0,00 & 100,00 & 100,00 & 100,00\\
+T05: âmbito & 100,00 & 50,00 & 50,00 & 50,00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A ampliação para dez resultados altera a comparação (Tabela~\ref{tab:k10}). V atinge Recall@10 de 90,00\%, contra 80,00\% dos três métodos em grafo. A cobertura completa do contexto é de 80,00\% para V e 70,00\% para os demais. Portanto, sob o mesmo teto de contexto, não há evidência de que o ganho de LTH sobre Q em $k=5$ resulte em mais consultas com todos os suportes disponíveis para uma eventual geração.
+
+\begin{table}[t]
+\centering
+\caption{Profundidade do ranking e contexto (macro-médias, \%).}
+\label{tab:k10}
+\setlength{\tabcolsep}{3.5pt}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Método & Recall@10 & Versão@10 & Contexto completo\\
+\midrule
+V & 90,00 & 82,50 & 80,00\\
+Q & 80,00 & 75,00 & 70,00\\
+QF & 80,00 & 80,00 & 70,00\\
+LTH & 80,00 & 80,00 & 70,00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dois casos explicativos}
+Na consulta \texttt{T01-transicao-a-1}, datada de 15/03/2023, o suporte requer as redações originais dos arts. 191 e 193, II. Q colocou a redação posterior do art. 191 em primeiro lugar e a original do art. 193, II, em sexto. Seu Recall@5 foi 0,5 e a acurácia de versão foi zero: a primeira versão de cada alvo dentro do corte era inadequada.
+
+LTH elevou o art. 191 original à primeira posição e o art. 193, II, original à quinta, obtendo 1 nas duas métricas. Uma versão posterior permaneceu em quarto, resultando em contaminação de 20\% nessa consulta. QF também obteve 1 nos dois desfechos e não incluiu versões incompatíveis. Este é o único caso com aumento de Recall@5 e acurácia de versão de LTH sobre Q entre as 16 perguntas. Não se trata de uma melhora distribuída por diversos eventos temporais.
+
+Na consulta \texttt{T02-bens-a-2}, datada de 15/04/2023, são necessários o art. 20 da Lei nº 14.133 e os arts. 2º e 4º do Decreto nº 10.818. QF colocou o art. 20 em quinto e completou os três suportes. Q e LTH deixaram a unidade em sexto, obtendo Recall@5 de $2/3$. O exemplo mostra que reforçar relações compatíveis não garante promover a lei necessária ao corte escolhido. Sem ablação, não se pode atribuir a regressão apenas ao componente hierárquico.
+
+\subsection{Convergência e consumo observado}
+Todas as 48 execuções em grafo do teste atingiram 5.000 iterações sem convergir segundo o critério da implementação. O desenvolvimento já havia apresentado o mesmo comportamento. Os resultados comparam rankings sob orçamento fixo de iterações, e não soluções convergidas. A equivalência neutra confirma a reprodução operacional do código reutilizado, mas não estabelece adequação teórica da configuração nem transfere garantias da formulação publicada.
+
+O teste reutilizou a indexação comum e registrou 25 novas chamadas de seleção de fatos e 23 reutilizações de cache, com 40.381 tokens de entrada e 1.920 de saída nas novas chamadas. O tempo total observado foi de aproximadamente 60 segundos. Esses valores documentam esta execução; não são comparação isolada de latência ou custo entre algoritmos, pois o cache e a ordem de execução influenciam o trabalho realizado.
+
+\section{Discussão e limitações}
+A comparação sustenta a importância de controlar elegibilidade temporal neste recorte, mas não demonstra necessidade de uma intervenção mais complexa na difusão. A melhora de LTH perante Q depende dos parâmetros e do orçamento de iterações utilizados, e não se estende ao controle QF.
+
+A penalização suave oferece uma hipótese para o comportamento observado: reduzir a probabilidade de roteamento não remove candidatos incompatíveis. O caso temporal confirma a permanência de uma versão futura entre os cinco primeiros resultados. O filtro fornece uma garantia operacional de exclusão no universo anotado, enquanto a proposta permite essa presença residual. Isso não torna a filtragem universalmente adequada: intervalos incompletos ou exceções mal anotadas podem excluir evidências necessárias. Aqui, as duas alternativas dependem da mesma curadoria limitada.
+
+A contribuição hierárquica não foi isolada. Não foram executadas variantes apenas temporal e apenas hierárquica. Além disso, QF modifica a visão do grafo antes da seleção de fatos, enquanto LTH modifica o roteamento no grafo completo. Diferenças entre eles podem decorrer da elegibilidade, da topologia, da seleção de sementes ou da interação desses fatores. Seria incorreto atribuir ganhos ou regressões exclusivamente a $\beta$. Um experimento posterior deve separar esses mecanismos sem reutilizar este teste como conjunto de desenvolvimento.
+
+Há também limites de validade de construto. As relações hierárquicas representam cinco pares de decreto e lei, e não toda a estrutura de competências ou a resolução de conflitos normativos. A acurácia de versão penaliza ausência e versão incorreta, de modo que parte da diferença pode refletir recuperação do alvo. A cobertura integral de contexto é conservadora; um dispositivo truncado pode conter o trecho útil, mas não é contado como suporte completo. A avaliação não mede se um modelo gerador usaria corretamente as evidências presentes.
+
+A validade externa é restrita por 29 unidades e cinco famílias reservadas, com apenas um evento temporal no teste. As quatro perguntas de transição são relacionadas; tratá-las como replicações independentes ampliaria indevidamente a evidência. A macro-média reduz o peso de famílias maiores, mas não corrige a pequena diversidade do corpus. O gabarito foi produzido com assistência de IA e revisão documental, sem avaliação jurídica independente. Erros nas versões, no escopo de aplicação ou na suficiência dos suportes podem afetar todos os métodos.
+
+A não convergência limita a interpretação dos rankings. Não houve demonstração de estabilidade por critério alternativo. Investigar parâmetros, balanço de fluxo e critérios de parada exige outra etapa de desenvolvimento, sem ajuste retrospectivo a este teste.
+
+Por fim, a busca vetorial teve melhor cobertura em $k=10$ e na montagem de contexto. A melhora de um desfecho intermediário não autoriza afirmar superioridade do sistema RAG completo. A próxima avaliação precisaria ampliar normas e eventos, realizar revisão jurídica dos suportes, incluir ablações e avaliar respostas sob o mesmo teto de tokens. Esses são trabalhos futuros, não resultados desta execução.
+
+\section{Conclusão}
+O Legal-QAFD-RAG introduziu fatores temporais e relações documentadas entre decretos e leis no roteamento de uma difusão orientada à consulta. O estudo controlado mostrou ganhos de 2,50 \pp\ em Recall@5 e 5,00 em acurácia de versão sobre Q, acompanhados de redução da contaminação temporal. O ganho principal concentrou-se em uma consulta.
+
+O resultado não confirmou vantagem sobre filtragem temporal: QF alcançou 74,44\% nos dois desfechos principais e contaminação nula, contra 73,33\% e 1,00\% da proposta. A evidência favorece explicitar elegibilidade temporal neste recorte, sem demonstrar benefício isolado da hierarquia. A melhor cobertura vetorial em dez resultados, a ausência de geração final e a não convergência de todas as execuções em grafo delimitam a conclusão. O artefato oferece uma base reproduzível para testar essas hipóteses em um corpus maior, com suporte jurídico revisado e novos conjuntos reservados.
+
+\section*{Disponibilidade, ética e declarações}
+Código, protocolo, corpus, manifestos e resultados estão organizados no projeto \path{projeto-02-Legal-QAFD-RAG}, no repositório pessoal \url{https://github.com/fabriciosantana/unb}, sob \path{01-ppgi0034-redes-neurais-e-aprendizado-profundo}. O manifesto registra identificadores completos de modelos, fontes e hashes. Os rankings armazenados permitem recalcular as tabelas sem chamadas a modelos; a indexação e a recuperação completas dependem das versões e do acesso à API registrados. Credenciais não integram os artefatos.
+
+O estudo utiliza textos normativos públicos e não envolve participantes humanos. Não houve revisão jurídica independente. Codex, com o fluxo ARS-Codex, auxiliou planejamento, programação, curadoria, análise e redação; o modelo gpt-4o-mini foi empregado na extração e seleção de fatos do experimento. A assistência de IA não constitui autoria ou validação especializada. Contribuições do autor (CRediT): conceituação e supervisão, com responsabilidade pela revisão do trabalho; atividades assistidas por IA estão declaradas acima. Conforme declaração do autor, não houve financiamento específico e não há conflitos de interesse a declarar.
+
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias-projeto2}
+\end{document}

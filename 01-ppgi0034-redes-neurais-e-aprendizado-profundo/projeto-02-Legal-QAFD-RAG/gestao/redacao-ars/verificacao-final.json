@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-05",
+  "scope": "Documentary and mechanical checks by the drafting agent; not independent peer review or legal validation.",
+  "checks": {
+    "corpus_and_questions_unchanged": true,
+    "frozen_implementation_unchanged": true,
+    "configuration_unchanged": true,
+    "raw_test_results_unchanged": true,
+    "figure_identical_to_analysis": true,
+    "primary_table_V": true,
+    "primary_table_Q": true,
+    "primary_table_QF": true,
+    "primary_table_LTH": true,
+    "all_citations_have_bib_entries": true,
+    "no_unresolved_citations_or_references": true,
+    "no_latex_warnings_or_overfull_boxes": true,
+    "page_requirement": true
+  },
+  "pages": 6,
+  "tables": 6,
+  "cited_references": 8,
+  "article_sha256": "48df1e4ffe2eb158cea071e88c01fa33e8585316e48ebf6c0ff18976633da3ad",
+  "pdf_sha256": "9395a8b51838b89ca38cfc87b48792b44950013de6a8f1d0bb745cba579ee1d8",
+  "new_model_calls_for_writing": 0
+}
