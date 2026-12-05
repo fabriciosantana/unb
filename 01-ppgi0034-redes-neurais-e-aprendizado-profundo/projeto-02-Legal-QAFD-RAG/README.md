@@ -13,12 +13,13 @@ O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolid
 - Proposta de pesquisa e bibliografia disponíveis em `texto-LaTex/`.
 - [Notebook QAFD_RAG.ipynb](notebooks/QAFD_RAG.ipynb) mantido como referência de execução do QAFD-RAG original sobre MuSiQue no Google Colab; ele ainda não executa o experimento Legal-QAFD-RAG.
 - [Dataset inicial](dataset/README.md) com fontes oficiais preservadas, seleção de dispositivos-versão e rascunhos de perguntas de desenvolvimento; a curadoria e os gabaritos ainda precisam de revisão.
+- [Piloto Senado/LexML](dataset/curadoria/relatorio-piloto-senado.md) executado, com coletor reproduzível no Colab e comparação das fontes; revisão temporal ainda pendente.
 - Protocolo documentado em `gestao/`; extensão da recuperação e avaliação comparativa ainda não executadas.
 
 ## Organização
 
 - `gestao/`: plano de execução e protocolo experimental.
-- `dataset/`: fontes obtidas, manifesto de proveniência e dados criados para o experimento.
+- `dataset/`: fontes separadas por origem (`camara/`, `senado/`, `lexml/`), manifesto de proveniência e curadoria. Os textos atuais são da Câmara; o piloto Senado/LexML já foi executado para estrutura, histórico e identificação, com pendências temporais registradas.
 
 - `texto-LaTex/`: fontes `.tex`, referências `.bib` e configuração de compilação.
 - `texto-LaTex/out/`: PDFs gerados pela compilação.

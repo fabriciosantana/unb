@@ -1,0 +1,74 @@
+{
+  "norms": [
+    {
+      "norm_id": "br-cf-1988",
+      "urn_norma": "urn:lex:br:federal:constituicao:1988-10-05;1988",
+      "metadata_found": true,
+      "original_publication_id": "15636884",
+      "provided_publication_id": "16434817",
+      "provided_publication_type": "ATMVA",
+      "structured_parts_found": [
+        "art37_cpt_inc21"
+      ],
+      "requested_parts": [
+        "art37_cpt_inc21"
+      ],
+      "structure_available": true,
+      "structure_source_id": "cf1988-normas"
+    },
+    {
+      "norm_id": "br-lei-8666-1993",
+      "urn_norma": "urn:lex:br:federal:lei:1993-06-21;8666",
+      "metadata_found": true,
+      "original_publication_id": "15718520",
+      "provided_publication_id": "34620005",
+      "provided_publication_type": "ATMVACD",
+      "structured_parts_found": [],
+      "requested_parts": [
+        "art1",
+        "art2",
+        "art22",
+        "art66"
+      ],
+      "structure_available": false,
+      "structure_source_id": "lei8666-normas"
+    },
+    {
+      "norm_id": "br-lei-14133-2021",
+      "urn_norma": "urn:lex:br:federal:lei:2021-04-01;14133",
+      "metadata_found": true,
+      "original_publication_id": "33383820",
+      "provided_publication_id": "34147981",
+      "provided_publication_type": "VEP",
+      "structured_parts_found": [
+        "art1",
+        "art2",
+        "art5",
+        "art12",
+        "art20",
+        "art28",
+        "art29",
+        "art190",
+        "art191",
+        "art193_cpt_inc2",
+        "art194"
+      ],
+      "requested_parts": [
+        "art1",
+        "art2",
+        "art5",
+        "art12",
+        "art20",
+        "art28",
+        "art29",
+        "art190",
+        "art191",
+        "art193_cpt_inc2",
+        "art194"
+      ],
+      "structure_available": true,
+      "structure_source_id": "lei14133-normas"
+    }
+  ],
+  "current_run_failures": []
+}

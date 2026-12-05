@@ -6,14 +6,82 @@ Este diretório reúne fontes obtidas e dados criados para o experimento descrit
 
 | Caminho | Conteúdo | Estado |
 |---|---|---|
-| [manifesto-fontes.json](manifesto-fontes.json) | Sete fontes oficiais, URLs, data de coleta, codificação, tamanho e SHA-256 dos bytes | Coleta realizada |
-| `fontes/*.html` | Cópias dos documentos obtidos da Câmara dos Deputados | Fontes preservadas, sem alterações |
-| `fontes/*.txt` | Extração legível em UTF-8 para inspeção | Texto auxiliar; pode conservar elementos editoriais e navegação |
+| [manifesto-fontes.json](manifesto-fontes.json) | Sete fontes da Câmara, URLs, data de coleta, codificação, tamanho e SHA-256 dos bytes; referência ao manifesto complementar | Coleta realizada |
+| `fontes/camara/*.html` | Cópias dos documentos obtidos da Câmara dos Deputados | Fontes preservadas, sem alterações |
+| `fontes/camara/*.txt` | Extração legível em UTF-8 para inspeção | Texto auxiliar; pode conservar elementos editoriais e navegação |
 | [curadoria/unidades-candidatas.jsonl](curadoria/unidades-candidatas.jsonl) | 33 registros com texto, identificador e proveniência: 30 candidatos à indexação e 3 registros de apoio documental | Histórico e limites dos recortes aguardam revisão |
 | [curadoria/relacoes-candidatas.jsonl](curadoria/relacoes-candidatas.jsonl) | Cinco relações com fonte, direção, tipo e justificativa | Inclui relação inferida, explicitamente identificada |
 | [curadoria/perguntas-dev-rascunho.jsonl](curadoria/perguntas-dev-rascunho.jsonl) | Cinco famílias, duas datas por família, dez consultas de desenvolvimento | Suportes candidatos; respostas e revisão ainda pendentes |
 
 Os arquivos JSONL contêm um objeto JSON por linha. Os nomes e identificadores são estáveis para a curadoria; eventuais mudanças serão registradas antes do congelamento. Os HTML completos preservam a fonte, mas somente os recortes aprovados integrarão a indexação.
+
+## Organização por origem e escolha das fontes
+
+```text
+fontes/
+├── camara/       # sete documentos já coletados e suas extrações legíveis
+├── senado/       # metadados, publicações e JSON-LD do piloto
+└── lexml/        # catálogos das três normas e metadados derivados
+curadoria/       # anotações preservadas, com caminhos de origem atualizados
+```
+
+| Uso | Fonte definida | Situação |
+|---|---|---|
+| Estrutura dos dispositivos e histórico de redações | Senado/Normas.leg.br, quando a cobertura e o formato forem verificados | Piloto executado; estrutura obtida para Constituição e Lei nº 14.133; revisão temporal pendente |
+| Identificação da norma e descoberta de publicações | LexML e URN | Catálogos coletados; URNs acrescentadas às 18 unidades das três normas |
+| Conferência textual e cobertura complementar | Câmara dos Deputados; consulta ao Planalto quando necessária | Sete documentos da Câmara já preservados |
+| Experimento final | Um corpus curado comum aos quatro comparadores | Ainda não produzido ou congelado |
+
+**Hoje, os textos dos registros de curadoria continuam sendo os da Câmara.** Nenhum foi substituído automaticamente pelo texto do Senado após o piloto. A preferência pelo Senado será aplicada por dispositivo-versão somente após verificar estrutura, histórico e tipo de publicação. Quando não houver cobertura adequada, a fonte complementar poderá sustentar a unidade, com a escolha registrada.
+
+O mesmo dispositivo-versão aparecerá uma única vez no corpus final, mesmo que tenha várias fontes de conferência. Manter os `unit_id` atuais e acrescentar a URN da norma como identificador externo, sem usar apenas a URN básica para distinguir versões. Na consolidação, registrar a fonte textual selecionada e as fontes adicionais de conferência. Divergências permanecem em curadoria até serem resolvidas; não concatenar redações incompatíveis.
+
+A reorganização preservou IDs, URLs, datas de coleta, textos e hashes. Foram alterados os caminhos dos snapshots no manifesto e nos 33 registros de unidades. Perguntas e relações conservam suas referências pelos IDs existentes.
+
+## Piloto executado
+
+O [relatório de cobertura](curadoria/relatorio-piloto-senado.md) apresenta os resultados e as pendências. O [manifesto complementar](manifesto-piloto-senado.json) contém os snapshots e o histórico das falhas de aquisição; as sete fontes originais continuam no manifesto principal.
+
+Arquivos derivados:
+
+- [cobertura-piloto-senado.json](curadoria/cobertura-piloto-senado.json): disponibilidade observada por norma.
+- [publicacoes-senado.jsonl](curadoria/publicacoes-senado.jsonl): tipos, IDs e datas das publicações catalogadas.
+- [dispositivos-senado.jsonl](curadoria/dispositivos-senado.jsonl): 12 recortes estruturados e reconstrução candidata da redação original.
+- [historico-arts-191-193-senado.jsonl](curadoria/historico-arts-191-193-senado.jsonl): 26 registros brutos de versões, incluindo filhos dos recortes selecionados.
+- [metadados-lexml.jsonl](curadoria/metadados-lexml.jsonl): metadados JSON-LD encontrados nos três catálogos.
+- [comparacao-fontes-piloto.jsonl](curadoria/comparacao-fontes-piloto.jsonl): 18 decisões provisórias de fonte; 16 coincidências de tokens e duas versões não reconstruídas. A igualdade normalizada ignora pontuação; não comprova equivalência jurídica.
+
+O Ato nº 51 e a tramitação da MP foram preservados para confrontar a data de encerramento da MP com os registros de restauração do Normas. Essa divergência permanece aberta; não converter automaticamente os intervalos do portal para os campos de vigência do corpus.
+
+### Reproduzir localmente ou no Colab
+
+O [coletor](../scripts/coletar_piloto_senado.py) usa apenas a biblioteca padrão do Python, sem chave de API ou construção de grafo. Reutiliza snapshots existentes após conferir hashes e não os sobrescreve. O modo offline reconstrói os derivados sem acesso à rede.
+
+Da raiz do projeto:
+
+```bash
+python3 scripts/coletar_piloto_senado.py
+python3 scripts/coletar_piloto_senado.py --offline
+```
+
+No Colab, com o Drive montado e a cópia atualizada do projeto disponível, ajustar somente `PROJECT_DIR`:
+
+```python
+from pathlib import Path
+import subprocess
+import sys
+
+PROJECT_DIR = Path("/content/drive/MyDrive/unb/01-ppgi0034-redes-neurais-e-aprendizado-profundo/projeto-02-Legal-QAFD-RAG")
+script = PROJECT_DIR / "scripts" / "coletar_piloto_senado.py"
+assert script.is_file(), f"Atualize PROJECT_DIR ou sincronize o repositório: {script}"
+subprocess.run([
+    sys.executable, str(script),
+    "--dataset-dir", str(PROJECT_DIR / "dataset"),
+    "--offline",  # remover para obter fontes ainda não presentes na cópia
+], check=True)
+```
+
+O script usa o endpoint observado no frontend Normas, que pode mudar. Para reproduzir esta coleta, preservar o manifesto e seus snapshots. Casos de falha ficam registrados; novas execuções tentam somente os arquivos ausentes, sem repetir os já verificados.
 
 ## Núcleo selecionado
 
