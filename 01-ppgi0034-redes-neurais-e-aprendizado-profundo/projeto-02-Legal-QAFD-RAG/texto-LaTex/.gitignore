@@ -1,0 +1,4 @@
+/aux/*
+!/aux/.gitkeep
+/out/*
+!/out/.gitkeep

@@ -172,4 +172,4 @@ Youtu-GraphRAG pode informar o esquema e a organização hierárquica; não é n
 - Zhao, W. et al. (2026). *VoG: Enhancing LLM Reasoning through Stepwise Verification on Knowledge Graphs*. ICLR.
 - Zhou, Z. et al. (2026). *Query-Aware Flow Diffusion for Graph-Based RAG with Retrieval Guarantees*. ICLR.
 
-As chaves BibTeX correspondentes estão em [referencias-projeto2.bib](referencias-projeto2.bib): `dong2026youtu`, `xiang2026graphragbench`, `zhao2026vog` e `zhou2026qafdrag`.
+As chaves BibTeX correspondentes estão em [referencias-projeto2.bib](../texto-LaTex/referencias-projeto2.bib): `dong2026youtu`, `xiang2026graphragbench`, `zhao2026vog` e `zhou2026qafdrag`.
