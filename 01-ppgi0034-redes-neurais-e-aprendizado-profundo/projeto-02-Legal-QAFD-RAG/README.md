@@ -6,20 +6,23 @@ Disciplina Redes Neurais e Aprendizado Profundo, UnB, 2026/2.
 
 A definição do escopo está em [proposta-projeto2-qafd-temporal.tex](texto-LaTex/proposta-projeto2-qafd-temporal.tex). O estudo prevê um corpus controlado de dispositivos da legislação federal de licitações, com versões históricas e perguntas multi-hop com data de referência. A comparação principal será entre QAFD-RAG original e Legal-QAFD-RAG, usando Recall@k e acurácia da versão recuperada.
 
-O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. O [protocolo experimental](gestao/protocolo-experimental.md) detalha o corpus, as perguntas, os comparadores e as métricas; o congelamento ocorrerá após a curadoria e o piloto.
+O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. O [protocolo experimental](gestao/protocolo-experimental.md) detalha o corpus, as perguntas, os comparadores e as métricas; o recorte de dois dias já tem insumos fixados por hash; a configuração final será congelada após o piloto de desenvolvimento.
 
 ## Estado atual
 
+- [Recorte de entrega em dois dias e avaliação do progresso](gestao/recorte-e-progresso-48h.md): 29 dispositivos-versão, oito consultas de desenvolvimento e dezesseis de teste, com suportes e respostas preparados por revisão documental assistida por IA.
+- Os casos controversos a partir de 28/06/2023 foram excluídos desta avaliação; a comparação temporal permanece em períodos anteriores documentados.
+
 - Proposta de pesquisa e bibliografia disponíveis em `texto-LaTex/`.
 - [Notebook QAFD_RAG.ipynb](notebooks/QAFD_RAG.ipynb) mantido como referência de execução do QAFD-RAG original sobre MuSiQue no Google Colab; ele ainda não executa o experimento Legal-QAFD-RAG.
-- [Dataset inicial](dataset/README.md) com fontes oficiais preservadas, seleção de dispositivos-versão e rascunhos de perguntas de desenvolvimento; a curadoria e os gabaritos ainda precisam de revisão.
+- [Dataset inicial](dataset/README.md) com fontes oficiais preservadas, seleção de dispositivos-versão e rascunhos de perguntas de desenvolvimento; rascunhos preservados, além do corpus e dos gabaritos do recorte de 48 horas; sem revisão independente declarada.
 - [Piloto Senado/LexML](dataset/curadoria/relatorio-piloto-senado.md) executado, com coletor reproduzível no Colab e comparação das fontes; revisão temporal ainda pendente.
 - Protocolo documentado em `gestao/`; extensão da recuperação e avaliação comparativa ainda não executadas.
 
 ## Organização
 
 - `gestao/`: plano de execução e protocolo experimental.
-- `dataset/`: fontes separadas por origem (`camara/`, `senado/`, `lexml/`), manifesto de proveniência e curadoria. Os textos atuais são da Câmara; o piloto Senado/LexML já foi executado para estrutura, histórico e identificação, com pendências temporais registradas.
+- `dataset/`: fontes separadas por origem (`camara/`, `senado/`, `lexml/`), manifesto de proveniência e curadoria. O corpus reduzido usa fontes selecionadas da Câmara e do Senado; o piloto Senado/LexML documenta estrutura, histórico, identificação e pendências temporais.
 
 - `texto-LaTex/`: fontes `.tex`, referências `.bib` e configuração de compilação.
 - `texto-LaTex/out/`: PDFs gerados pela compilação.

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "status": "inputs_fixed_for_engineering_pilot_not_final_run",
+  "reviewed_window": {
+    "from_inclusive": "2022-01-26",
+    "to_exclusive": "2023-06-28"
+  },
+  "source_ids": [
+    "cf1988-original",
+    "decreto10818-original",
+    "decreto10947-original",
+    "decreto11137-metadados",
+    "decreto11137-original",
+    "lei14133-normas",
+    "lei14133-original",
+    "lei8666-consolidada",
+    "lei8666-publicacao-15718520",
+    "mp1167-original"
+  ],
+  "source_hashes": {
+    "cf1988-original": "9532ac36f1e3d4c898a9b498f006df216f0cf85cf33d547f9f466c86ff193715",
+    "decreto10818-original": "ba54ae3c23ef10e615987616dc49f79144c275c33ca3a339ef6d56b291a7a856",
+    "decreto10947-original": "d9b80c411557f1706da7b7c6376587bb368dd10976a73d9187e3d1a369d67503",
+    "decreto11137-metadados": "f82c24bf22dac30564e9ae91093bc9768416619e823e8bd2f74fcb2e415ba3e5",
+    "decreto11137-original": "cd81a5653c36db863cc6f4e841a431f73553967aebe5537254990af30811a2e8",
+    "lei14133-normas": "27be649453cb93b368bd269ce633410f044a22ad940c9149e59cb747aa792913",
+    "lei14133-original": "a0ed9d899dd9b294ba693ece6ea60b3f4a23f0b44dcaa121e963f17a77c47197",
+    "lei8666-consolidada": "c2d8954fd11000e2f0ad469453704e8b97ced8ad324809f839c568f429a0edf6",
+    "lei8666-publicacao-15718520": "07a611ad83f2904aa1949cf70ab4f355975c20cf2225703f036a35852797cc80",
+    "mp1167-original": "6d1f64f7273c827a9172d241c67786bf2a3a525afe151645301701e657a6742d"
+  },
+  "files": {
+    "corpus.jsonl": "87ea2fa72ce8cb1aeab248886b9ab017c1e718e6c4099f52e36a74ba7190028b",
+    "relations.jsonl": "68ab230813fc849f6592371c3359c735a555d3b2ccd6de7420003193172fc12e",
+    "questions-dev.jsonl": "cb2a62cde131efbc5835e4ccd11f4598d49c8b373c19cea53f160253bb82957d",
+    "questions-test.jsonl": "49e8564d37158a390976928ae753878ae187bd7737e9fddca349c3c67c345bec"
+  },
+  "counts": {
+    "units": 29,
+    "relations": 28,
+    "dev": 8,
+    "test": 16,
+    "families": 7
+  },
+  "annotation_review": {
+    "reviewer": "Codex; revisão documental assistida por IA, sem revisão jurídica independente",
+    "human_review_completed": false,
+    "independent_review_completed": false
+  },
+  "parameter_policy": {
+    "temporal_lambda": 0.1,
+    "hierarchy_beta": 1.5,
+    "selection": "fixed_before_runs_no_test_tuning"
+  },
+  "excluded_reference_dates_from": "2023-06-28",
+  "experiment_execution_status": "not_run"
+}

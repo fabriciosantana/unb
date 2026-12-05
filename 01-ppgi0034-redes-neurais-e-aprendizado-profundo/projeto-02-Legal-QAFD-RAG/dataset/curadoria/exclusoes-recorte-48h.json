@@ -1,0 +1,53 @@
+{
+  "excluded_reference_dates_from": "2023-06-28",
+  "reason": "Adia LC 198 e a perda de eficácia/restauração da MP; nenhuma pergunta ou resposta poderá depender desses eventos.",
+  "omitted_candidate_ids": [
+    "br-lei-8666-1993__art-1__consolidada-coletada",
+    "br-lei-8666-1993__art-2__consolidada-coletada",
+    "br-lei-8666-1993__art-22__consolidada-coletada",
+    "br-lei-14133-2021__art-193-inc-II__lc-198",
+    "br-decreto-10947-2022__art-1-caput__original",
+    "br-lc-198-2023__art-3__original",
+    "br-lc-198-2023__art-4__original",
+    "br-mp-1167-2023__art-3__original"
+  ],
+  "excluded_evaluation_claims": [
+    "generalização a todo o direito brasileiro",
+    "isolamento dos efeitos temporal/hierárquico sem ablações",
+    "resultados inferenciais com uma família temporal no teste"
+  ],
+  "omitted_records": [
+    {
+      "unit_id": "br-lei-8666-1993__art-1__consolidada-coletada",
+      "reason": "not_required_by_reduced_questions"
+    },
+    {
+      "unit_id": "br-lei-8666-1993__art-2__consolidada-coletada",
+      "reason": "replaced_by_original_publication_due_editorial_difference"
+    },
+    {
+      "unit_id": "br-lei-8666-1993__art-22__consolidada-coletada",
+      "reason": "not_required_by_reduced_questions"
+    },
+    {
+      "unit_id": "br-lei-14133-2021__art-193-inc-II__lc-198",
+      "reason": "LC_period_outside_evaluation_window"
+    },
+    {
+      "unit_id": "br-decreto-10947-2022__art-1-caput__original",
+      "reason": "replaced_by_two_full_article_versions"
+    },
+    {
+      "unit_id": "br-lc-198-2023__art-3__original",
+      "reason": "provenance_only_not_indexed"
+    },
+    {
+      "unit_id": "br-lc-198-2023__art-4__original",
+      "reason": "provenance_only_not_indexed"
+    },
+    {
+      "unit_id": "br-mp-1167-2023__art-3__original",
+      "reason": "provenance_only_not_indexed"
+    }
+  ]
+}

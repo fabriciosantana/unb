@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "status": "pilot_not_frozen",
+  "sources": [
+    {
+      "source_id": "decreto11137-metadados",
+      "provider": "senado",
+      "source_type": "norm_metadata",
+      "official_url": "https://legis.senado.leg.br/dadosabertos/legislacao/urn?urn=urn%3Alex%3Abr%3Afederal%3Adecreto%3A2022-07-18%3B11137",
+      "final_url": "https://legis.senado.leg.br/dadosabertos/legislacao/urn?urn=urn%3Alex%3Abr%3Afederal%3Adecreto%3A2022-07-18%3B11137",
+      "retrieved_at": "2026-12-05T12:41:27.552051+00:00",
+      "snapshot": "fontes/senado/decreto11137-metadados.json",
+      "sha256": "f82c24bf22dac30564e9ae91093bc9768416619e823e8bd2f74fcb2e415ba3e5",
+      "bytes": 2317,
+      "content_type": "application/json",
+      "encoding": "utf-8",
+      "transport_warning": null,
+      "storage": "HTTP representation after decompression; no JSON normalization",
+      "urn_norma": "urn:lex:br:federal:decreto:2022-07-18;11137"
+    },
+    {
+      "source_id": "decreto11137-original",
+      "provider": "senado",
+      "source_type": "original",
+      "official_url": "https://legis.senado.leg.br/norma/36098551/publicacao/36099049",
+      "final_url": "https://legis.senado.leg.br/norma/36098551/publicacao/36099049",
+      "retrieved_at": "2026-12-05T12:41:28.220568+00:00",
+      "snapshot": "fontes/senado/decreto11137-original.html",
+      "sha256": "cd81a5653c36db863cc6f4e841a431f73553967aebe5537254990af30811a2e8",
+      "bytes": 45683,
+      "content_type": "text/html;charset=UTF-8",
+      "encoding": "utf-8",
+      "transport_warning": null,
+      "storage": "HTTP representation after decompression; no JSON normalization",
+      "publication_date": "2022-07-19",
+      "urn_norma": "urn:lex:br:federal:decreto:2022-07-18;11137"
+    }
+  ],
+  "errors": []
+}

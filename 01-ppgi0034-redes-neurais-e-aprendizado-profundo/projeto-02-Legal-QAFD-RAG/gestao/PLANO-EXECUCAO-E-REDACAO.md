@@ -1,6 +1,8 @@
 # Plano de execução e redação do Legal-QAFD-RAG
 
-Data: 05/12/2026 · Versão: 1.1 · Situação: planejamento; experimentos ainda não executados.
+Data: 05/12/2026 · Versão: 1.2 · Situação: planejamento; experimentos ainda não executados.
+
+**Atualização de prazo:** o autor informou dois dias para entregar. A execução passa a seguir o [recorte de 48 horas e avaliação do progresso](recorte-e-progresso-48h.md) e o [protocolo v0.2](protocolo-experimental.md). As metas de 40–100 unidades, 40 consultas e doze dias abaixo ficam preservadas como planejamento inicial para comparação, não como exigência da execução atual. O núcleo atual tem 29 unidades e 24 consultas; E4–E8 ainda estão pendentes.
 
 Este plano organiza a implementação, a avaliação e a redação do Projeto Individual 2 de Redes Neurais e Aprendizado Profundo, UnB, 2026/2. O escopo é o da [proposta de pesquisa](../texto-LaTex/proposta-projeto2-qafd-temporal.tex), confirmado pelo autor: recuperação de dispositivos normativos em perguntas multi-hop com data de referência, incorporando vigência e relações hierárquicas à difusão do QAFD-RAG.
 
@@ -329,4 +331,4 @@ O calendário é uma proposta de organização, dependente da disponibilidade do
 - [ ] Quatro slides e ensaio de cinco minutos concluídos.
 - [ ] Repositório e instruções citados no artigo, com dependências e versões registradas.
 
-**Próxima ação:** revisar a curadoria inicial em `dataset/` e completar as perguntas anotadas conforme o [protocolo experimental](protocolo-experimental.md). O protocolo permanece em preparação até a revisão das anotações, a auditoria da implementação e o congelamento anterior ao teste.
+**Próxima ação:** implementar os quatro comparadores sobre o corpus reduzido preparado, executar desenvolvimento e congelar a configuração antes do teste. Não ampliar as fontes nem retomar os períodos controversos nesta entrega.

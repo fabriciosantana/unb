@@ -90,9 +90,9 @@ def canonical(text):
 
 
 class Collector:
-    def __init__(self, root, offline):
+    def __init__(self, root, offline, manifest_name="manifesto-piloto-senado.json"):
         self.root = root
-        self.path = root / 'manifesto-piloto-senado.json'
+        self.path = root / manifest_name
         self.manifest = json.loads(self.path.read_text()) if self.path.exists() else {
             'schema_version': '1.0', 'status': 'pilot_not_frozen', 'sources': [], 'errors': []}
         self.offline = offline

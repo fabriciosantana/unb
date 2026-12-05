@@ -121,6 +121,7 @@
     ]
   },
   "supplementary_manifests": [
-    "manifesto-piloto-senado.json"
+    "manifesto-piloto-senado.json",
+    "manifesto-recorte-48h.json"
   ]
 }
