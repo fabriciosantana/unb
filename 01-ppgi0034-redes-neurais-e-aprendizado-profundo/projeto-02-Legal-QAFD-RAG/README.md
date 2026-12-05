@@ -20,7 +20,7 @@ O [plano de execução e redação](PLANO-EXECUCAO-E-REDACAO.md) consolida as et
 - `texto-LaTex/out/`: PDFs gerados pela compilação.
 - `texto-LaTex/aux/`: arquivos auxiliares de compilação.
 - `notebooks/`: notebook de referência e futuros notebooks dos experimentos jurídicos.
-- `fichamentos/`: [fichamento de artigos sobre GraphRAG](fichamentos/fichamento-artigos-graph-rag.md), com referências à bibliografia em `texto-LaTex/`. O fichamento ainda contém discussões do recorte anterior de discursos e será revisado para o escopo jurídico-temporal.
+- `fichamentos/`: [fichamento de artigos sobre GraphRAG](fichamentos/fichamento-artigos-graph-rag.md), com referências à bibliografia em `texto-LaTex/`. O fichamento está alinhado ao escopo jurídico-temporal e distingue as referências centrais (QAFD-RAG e GraphRAG-Bench) das complementares (Youtu-GraphRAG e VoG).
 - [projeto2-rnap-2026_2.pdf](projeto2-rnap-2026_2.pdf): enunciado da disciplina.
 
 Os arquivos específicos do protótipo de discursos foram removidos deste projeto.

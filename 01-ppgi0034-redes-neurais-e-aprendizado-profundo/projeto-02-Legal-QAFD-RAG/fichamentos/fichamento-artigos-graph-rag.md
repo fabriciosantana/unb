@@ -1,14 +1,20 @@
-# Fichamento: grafos de conhecimento e RAG para pronunciamentos do Senado
+# Fichamento: GraphRAG para recuperação jurídico-temporal
 
-**Projeto:** RNAP — Projeto 2, 2026/2  
-**Corpus de interesse:** pronunciamentos do Senado Federal  
-**Escopo:** quatro artigos selecionados sobre raciocínio em grafos, construção de GraphRAG, avaliação e recuperação guiada pela consulta.
+**Projeto:** Legal-QAFD-RAG — RNAP, Projeto 2, 2026/2
+
+**Corpus de interesse:** dispositivos selecionados de normas federais sobre contratações públicas e suas versões históricas.
+
+**Escopo:** recuperação de evidências sensível à data consultada e às relações hierárquicas entre normas.
+
+**Alinhamento:** [proposta do projeto](../texto-LaTex/proposta-projeto2-qafd-temporal.tex) e [plano de execução e redação](../PLANO-EXECUCAO-E-REDACAO.md).
 
 ## Síntese executiva
 
-Os quatro trabalhos cobrem partes diferentes de um sistema de RAG com grafo. Youtu-GraphRAG propõe uma arquitetura integrada para extrair e organizar conhecimento e depois recuperar evidências; QAFD-RAG propõe uma estratégia de recuperação em grafo condicionada à pergunta; VoG acrescenta verificação iterativa durante o raciocínio; GraphRAG-Bench ajuda a definir quando e como comparar sistemas com e sem grafo.
+A pergunta que orienta esta leitura é: **“Incorporar vigência e relações hierárquicas melhora a recuperação dos dispositivos pertinentes à data consultada, comparado ao QAFD-RAG original, mantendo o mesmo modelo e orçamento de contexto?”**
 
-Para o projeto do Senado, a contribuição mais diretamente testável é a recuperação sensível à pergunta do QAFD-RAG, desde que o grafo preserve ligações entre cada fato extraído e o pronunciamento, autor, data e trecho de origem. Youtu-GraphRAG é uma referência forte para desenhar a construção do grafo, e VoG inspira verificação de cadeias de evidência. GraphRAG-Bench é especialmente útil para formular uma avaliação que inclua perguntas simples, multi-hop, síntese e abstinência. Nenhum dos artigos, por si só, demonstra que seus ganhos se transferem a pronunciamentos parlamentares em português.
+QAFD-RAG é a referência central para o método e a linha de base. GraphRAG-Bench fundamenta a separação entre qualidade da recuperação e da geração, além da comparação controlada. Youtu-GraphRAG contribui como referência complementar para esquemas de extração; sua hierarquia de comunidades não equivale à hierarquia normativa. VoG oferece uma perspectiva complementar sobre verificação de evidências, sem acrescentar agentes ao experimento definido.
+
+Os resultados descritos abaixo pertencem aos cenários dos artigos. A aplicação de vigência e hierarquia normativa à difusão é uma hipótese do projeto, ainda sem resultado experimental. As seções de contribuição e as inferências para o domínio jurídico distinguem nossas escolhas das propostas dos autores.
 
 ## 1. VoG: verificação passo a passo sobre grafos
 
@@ -24,21 +30,21 @@ VoG coordena três agentes LLM: um agente de planejamento, um de recuperação e
 
 ### Resultados reportados
 
-Nos resultados principais, VoG supera as linhas de base comparadas em EM/F1 nos três conjuntos usados. Por exemplo, com Qwen2.5-7B, reporta 53,3/45,6 em CWQ, 67,3/55,1 em WebQSP e 52,8/45,2 em WebQuestions. O artigo também avalia outras configurações e informa resultados em Wikidata e conjuntos biomédicos. Esses números são evidência de desempenho nos cenários avaliados pelos autores, não uma previsão de desempenho no corpus do Senado.
+Nos resultados principais, VoG supera as linhas de base comparadas em EM/F1 nos três conjuntos usados. Por exemplo, com Qwen2.5-7B, reporta 53,3/45,6 em CWQ, 67,3/55,1 em WebQSP e 52,8/45,2 em WebQuestions. O artigo também avalia outras configurações e informa resultados em Wikidata e conjuntos biomédicos. Esses números são evidência de desempenho nos cenários avaliados pelos autores, não uma previsão de desempenho no corpus jurídico-temporal.
 
 ### Contribuição para o projeto
 
-- Inspira uma etapa de verificação de cada relação ou afirmação usada para compor uma resposta multi-documento.
-- Sugere que a resposta mantenha uma trilha explícita: pergunta → subpergunta → evidência recuperada → conclusão.
-- Pode orientar uma ablação: RAG sem verificação, recuperação em grafo sem verificação e sistema com verificação/revisão.
+- Referência complementar para inspecionar se uma resposta multi-hop se apoia em uma cadeia de evidências identificáveis.
+- Inspira a auditoria de pergunta → dispositivos recuperados → versões utilizadas → resposta e citações.
+- A verificação será usada na análise dos casos de erro; acrescentar agentes de verificação ou novas variantes de geração não integra o experimento principal.
 
 ### Limitações e leitura crítica
 
 **Reconhecidas pelos autores:** VoG assume um grafo confiável e suficientemente completo; um verificador LLM congelado pode deixar passar inconsistências sutis; e o seletor de contexto usa sinais relativamente básicos. Os autores discutem essas limitações na seção H.
 
-**Inferência para o Senado:** pronunciamentos têm atribuição, data e contexto institucional importantes. Um grafo de entidades e relações sem modelagem explícita de quem disse o quê, quando e em qual sessão pode verificar uma relação semanticamente plausível, mas atribuí-la ao senador ou período errado. O grafo deve guardar proveniência até o trecho literal; a verificação do modelo não substitui essa evidência.
+**Inferência para o domínio jurídico:** uma relação plausível entre dispositivos não garante que a versão recuperada seja pertinente à data e ao cenário consultados. É necessário preservar identificador do dispositivo, versão, fonte e evidência textual. A verificação por LLM não substitui a curadoria dos metadados temporais e das relações normativas.
 
-**Adequação:** alta como inspiração para verificação e avaliação de raciocínio multi-hop; média como implementação direta, pois o domínio e os grafos usados no artigo não são pronunciamentos legislativos.
+**Adequação:** referência complementar para análise de evidências e erros multi-hop. Não será reproduzida a arquitetura de agentes do artigo.
 
 ## 2. Youtu-GraphRAG: construção e recuperação integradas
 
@@ -54,22 +60,22 @@ O pipeline usa um esquema inicial para restringir os tipos de entidades, relaç�
 
 ### Resultados reportados
 
-Com DeepSeek-V3-0324, o artigo reporta acurácia top-20 de 86,5% em HotpotQA, 85,5% em 2Wiki e 53,6% em MuSiQue no modo aberto; no modo de rejeição, os valores correspondentes são 81,2%, 77,6% e 47,5%. Os resultados comparativos favorecem Youtu-GraphRAG em grande parte dos cenários avaliados, e os autores também reportam melhor relação entre custo de tokens de construção e desempenho. Trata-se de resultado dos benchmarks e modelos do artigo; não garante a mesma vantagem em português ou em um corpus político.
+Com DeepSeek-V3-0324, o artigo reporta acurácia top-20 de 86,5% em HotpotQA, 85,5% em 2Wiki e 53,6% em MuSiQue no modo aberto; no modo de rejeição, os valores correspondentes são 81,2%, 77,6% e 47,5%. Os resultados comparativos favorecem Youtu-GraphRAG em grande parte dos cenários avaliados, e os autores também reportam melhor relação entre custo de tokens de construção e desempenho. Trata-se de resultado dos benchmarks e modelos do artigo; não garante a mesma vantagem em português ou em um corpus jurídico-temporal.
 
 ### Contribuição para o projeto
 
-- O esquema inicial pode ser adaptado para classes relevantes: parlamentar, partido, comissão, projeto de lei, política pública, órgão, evento e pronunciamento; além de relações e atributos temporais.
-- A hierarquia de comunidades pode ajudar a recuperar contexto temático mais amplo quando a pergunta pede síntese de vários pronunciamentos.
-- A decomposição agentiva pode converter perguntas como “como mudou a posição de X sobre Y?” em subconsultas temporais e por tema.
-- A comparação entre modo aberto e modo de rejeição inspira uma avaliação de respostas fundamentadas versus respostas que devem se abster quando faltam evidências.
+- Orienta um esquema explícito para norma, dispositivo, versão e ato regulamentador, com identificadores e fontes verificáveis.
+- Sugere distinguir relações como pertencimento, alteração e regulamentação, sem tratá-las automaticamente como relações de superioridade normativa.
+- Reforça a necessidade de inspecionar a extração e manter vínculos com os trechos originais.
+- A organização de comunidades é uma hierarquia estrutural ou temática; não constitui evidência de hierarquia jurídica. O projeto não reproduzirá a recuperação agentiva do framework.
 
 ### Limitações e leitura crítica
 
-O artigo testa diversos conjuntos, mas a validação reportada não é uma avaliação específica de pronunciamentos legislativos brasileiros. Um de seus conjuntos anônimos foi construído a partir de romances clássicos, com perguntas geradas por modelo a partir de modelos de perguntas de outros benchmarks; essa composição é diferente de perguntas reais sobre discurso político. A alegação de transferência para novas distribuições deve, portanto, ser tratada como hipótese a validar no Senado.
+O artigo testa diversos conjuntos, mas a validação reportada não constitui uma avaliação de versões de normas brasileiras. Um de seus conjuntos anônimos foi construído a partir de romances clássicos, com perguntas geradas por modelo a partir de modelos de perguntas de outros benchmarks. A transferência dos resultados para recuperação jurídico-temporal permanece uma hipótese.
 
-**Inferência para o Senado:** extração guiada por esquema pode reduzir a variedade de rótulos, mas um esquema excessivamente rígido tende a omitir relações novas, posições ambíguas ou mudanças de sentido. É necessário inspecionar extrações e medir precisão/recall de entidades e relações. A árvore de comunidades deve complementar, não substituir, os trechos originais e suas referências.
+**Inferência para o domínio jurídico:** extração guiada por esquema pode padronizar rótulos, mas relações normativas e intervalos temporais exigem conferência nas fontes. Publicação, vigência e aplicabilidade ao cenário da consulta devem ser distinguidas. Uma árvore de comunidades não deve ser interpretada como ordenação jurídica das normas.
 
-**Adequação:** alta para desenho da etapa de ingestão e organização; média para adoção integral, dado o custo de extração agentiva e a necessidade de adaptar o esquema, idioma e critérios de proveniência.
+**Adequação:** referência complementar para modelagem e proveniência; a adoção integral do framework não é necessária para testar a pergunta do projeto.
 
 ## 3. GraphRAG-Bench: quando grafos ajudam e como avaliar
 
@@ -89,20 +95,22 @@ Os resultados revelam uma troca entre precisão e cobertura. RAG convencional co
 
 ### Contribuição para o projeto
 
-Este é o artigo mais útil para justificar e estruturar a avaliação do projeto. Uma avaliação dos pronunciamentos pode estratificar perguntas por necessidade de raciocínio:
+É a referência central para estruturar a avaliação, sem pressupor vantagem do grafo. O conjunto jurídico deve incluir:
 
-1. **Fato localizado:** nome, data, partido ou conteúdo de um pronunciamento.
-2. **Ligação multi-hop:** relação entre parlamentar, tema, projeto, comissão ou evento em documentos diferentes.
-3. **Síntese contextual:** comparação de posições ao longo do tempo ou entre parlamentares.
-4. **Pergunta sem evidência suficiente:** medir se o sistema reconhece a insuficiência e se abstém.
+1. **Controle factual:** perguntas cujo suporte está em um dispositivo.
+2. **Ligação multi-hop:** perguntas que exigem combinar dispositivos e relações efetivamente documentadas no corpus.
+3. **Pares temporais:** perguntas da mesma família com datas diferentes, incluindo casos em que o suporte muda e casos em que permanece estável.
+4. **Versões concorrentes:** casos com versões semanticamente próximas, mas cuja pertinência temporal difere.
 
-Além das métricas de resposta, registrar evidências recuperadas, cobertura dos trechos necessários, precisão/relevância do contexto, fidelidade das afirmações às fontes, latência e custo. A comparação principal deve manter o mesmo LLM e orçamento de contexto para RAG vetorial e GraphRAG.
+A anotação deve identificar dispositivos-versão de suporte e versões aceitáveis para cada cenário. Recall@k e cobertura completa dos suportes avaliam recuperação; acurácia de versão e contaminação temporal avaliam a seleção de evidências pertinentes à consulta. A qualidade da resposta é um desfecho secundário. Manter corpus, modelos e orçamento de contexto comuns às variantes permite atribuir diferenças à intervenção com maior clareza.
+
+Categorias como geração criativa, síntese ampla ou abstenção não serão acrescentadas ao experimento principal apenas por integrarem o benchmark original.
 
 ### Limitações e leitura crítica
 
-O benchmark é um instrumento de comparação e não um método único para implementar GraphRAG. Os resultados dependem dos corpora, das configurações dos sistemas e do avaliador generativo adotados no artigo. O uso de avaliação baseada em LLM requer validação humana em uma amostra, sobretudo para atribuição de fala, temporalidade e nuances políticas. O próprio resultado do benchmark recomenda evitar a hipótese de que grafos sempre melhoram recuperação.
+O benchmark é um instrumento de comparação e não um método único para implementar GraphRAG. Os resultados dependem dos corpora, das configurações dos sistemas e do avaliador generativo adotados no artigo. O uso de avaliação baseada em LLM requer validação humana em uma amostra, sobretudo para pertinência temporal, identificação de versões e suporte jurídico das afirmações. O próprio resultado do benchmark recomenda evitar a hipótese de que grafos sempre melhoram recuperação.
 
-**Adequação:** muito alta para definir pergunta de pesquisa, baselines, categorias de consulta e métricas; média para reutilizar diretamente os dados e os resultados como evidência do domínio do Senado.
+**Adequação:** referência central para desenho da avaliação e análise dos limites de GraphRAG. Seus resultados não demonstram a eficácia da extensão jurídico-temporal proposta.
 
 ## 4. QAFD-RAG: difusão no grafo guiada pela pergunta
 
@@ -122,48 +130,54 @@ O artigo avalia tarefas de QA multi-hop e text-to-SQL, entre outras. Em multi-ho
 
 ### Contribuição para o projeto
 
-- É uma opção concreta para testar se a pergunta pode guiar a expansão do grafo em torno de pessoas, temas, instituições e pronunciamentos relacionados.
-- Permite formular uma comparação controlada entre busca vetorial, recuperação por vizinhança simples e difusão guiada por consulta.
-- A noção de sementes semânticas e caminhos ponderados oferece uma trilha de recuperação que pode ser inspecionada e associada aos trechos citáveis.
+- Define o recuperador principal e a linha de base QAFD-RAG original, antes da introdução dos fatores jurídicos.
+- Oferece o ponto de intervenção: modular os pesos condicionados à consulta por fatores de pertinência temporal e de relações hierárquicas, conforme o protocolo experimental.
+- Permite comparar o original, um filtro temporal e a extensão conjunta, controlando os demais componentes. Ablações podem separar os efeitos temporal e hierárquico.
+- A ligação entre os itens recuperados e identificadores de dispositivo-versão permite inspecionar os erros e medir recuperação de suportes válidos para o cenário consultado.
+
+A extensão é uma proposta deste projeto. As garantias teóricas do algoritmo original não se transferem automaticamente aos pesos modificados.
 
 ### Limitações e leitura crítica
 
 **Reconhecidas pelos autores:** embeddings pré-treinados podem ter desempenho inferior em domínios especializados; difusão baseada em embedding tem dificuldade com negação lógica explícita. Essas limitações são apresentadas na conclusão.
 
-**Inferência para o Senado:** perguntas sobre “quem criticou”, “quem apoiou” ou “qual posição mudou” exigem modelar polaridade, atribuição e tempo. Similaridade entre termos não basta: “apoiou” e “criticou” podem aparecer nos mesmos trechos e ser semanticamente próximos. Relações devem manter sinal, sujeito, objeto, data e evidência textual, com avaliação específica para negação e mudança temporal.
+**Inferência para o domínio jurídico:** similaridade semântica não distingue, por si só, versões sucessivas de um dispositivo. A pertinência temporal depende de metadados curados e do cenário da pergunta. Normas revogadas podem ser evidência correta para consultas históricas. Da mesma forma, uma norma hierarquicamente superior não deve receber prioridade universal, independentemente da relação e da pergunta.
 
-**Adequação:** alta como método candidato para a recuperação; deve ser comparado com RAG vetorial e com uma variante híbrida que use metadados e evidência textual. O componente de extração não resolve sozinho a representação de posições parlamentares.
+**Adequação:** método central do projeto. A avaliação deve separar ganhos da difusão, do filtro temporal e dos fatores jurídicos, mantendo os controles definidos no plano.
 
 ## Comparação transversal
 
-| Artigo | Parte do sistema que mais informa | Uso recomendado no projeto | Risco central ao transferir |
+| Artigo | Papel no projeto | Uso recomendado | Limite da transferência |
 |---|---|---|---|
-| VoG | Raciocínio e verificação | Verificar cada passo e exigir evidência por afirmação | Grafo incompleto ou verificador que não detecta erro sutil |
-| Youtu-GraphRAG | Extração, organização e recuperação | Guiar esquema e estudar hierarquias/comunidades | Esquema rígido, custo e transferência não comprovada ao Senado |
-| GraphRAG-Bench | Avaliação ponta a ponta | Estratificar perguntas e medir resposta e evidência | Métricas automáticas podem não capturar atribuição e nuance política |
-| QAFD-RAG | Recuperação no grafo | Método principal candidato para experimento de recuperação | Embeddings não representam bem negação, posição e temporalidade |
+| QAFD-RAG | Central: método e baseline | Difusão guiada pela consulta e extensão dos pesos | Garantias originais não validam automaticamente a extensão |
+| GraphRAG-Bench | Central: avaliação | Separar recuperação e geração; controlar comparações | Não avalia a hipótese jurídico-temporal do projeto |
+| Youtu-GraphRAG | Complementar: modelagem | Esquema de entidades, relações e proveniência | Hierarquia de comunidades não equivale à hierarquia normativa |
+| VoG | Complementar: análise de evidências | Auditoria de cadeias de suporte e casos de erro | Verificação por LLM não comprova pertinência temporal |
 
-### O que os artigos sugerem em conjunto
+### Implicações para o desenho experimental
 
-1. **Comparar por tipo de pergunta.** A vantagem do grafo deve ser testada especialmente em questões que conectam documentos, e não presumida para consultas simples.
-2. **Separar recuperação de geração.** Medir se a evidência necessária foi encontrada antes de atribuir erros apenas ao LLM que redige a resposta.
-3. **Preservar proveniência.** Cada nó/aresta extraído deve apontar ao trecho original, identificador do pronunciamento, parlamentar e data. Essa é uma recomendação de desenho para o corpus, não um resultado experimental dos quatro artigos.
-4. **Avaliar abstenção e contradição.** Perguntas sem evidência devem testar se o sistema evita completar lacunas com conhecimento paramétrico; posições contraditórias ou mutáveis precisam ser representadas com tempo e fonte.
-5. **Controlar orçamento e modelo.** Comparar baselines com o mesmo modelo de geração, corpus, contexto máximo e conjunto de perguntas; contabilizar custo de construção e consulta.
+1. **Separar recuperação de geração.** Identificar se os dispositivos necessários foram recuperados antes de interpretar a resposta final.
+2. **Preservar proveniência e versões.** Vincular evidências à norma, dispositivo, versão, fonte e metadados temporais. Trata-se de uma escolha de desenho do projeto.
+3. **Testar o efeito da data.** Usar famílias de perguntas com datas contrastantes e controles estáveis, mantendo famílias separadas entre desenvolvimento e teste.
+4. **Distinguir relações jurídicas.** Não confundir hierarquia normativa, pertencimento estrutural, alteração e regulamentação; documentar quais relações recebem fatores na difusão.
+5. **Controlar a comparação.** Manter corpus, embeddings, modelo de geração, orçamento de contexto e configurações comuns. Registrar custo, latência e não convergência, além das métricas de qualidade.
 
-## Caminho recomendado para o projeto
+## Experimento alinhado à proposta
 
-Uma pergunta de pesquisa viável seria: **“Em que tipos de perguntas sobre pronunciamentos do Senado, a recuperação aumentada por grafo melhora a cobertura e a fidelidade das evidências em relação ao RAG vetorial, mantendo a atribuição correta de parlamentar e período?”**
+A [proposta](../texto-LaTex/proposta-projeto2-qafd-temporal.tex) fixa a pergunta de pesquisa; o [plano de execução e redação](../PLANO-EXECUCAO-E-REDACAO.md) detalha os controles e as etapas. Os comparadores centrais são:
 
-Proponho um experimento em três níveis:
+| Variante | Função |
+|---|---|
+| V — recuperação vetorial | Referência sem difusão em grafo |
+| Q — QAFD-RAG original | Comparador principal para a contribuição |
+| QF — QAFD-RAG com filtro temporal | Verificar se o ganho exige mais que filtragem temporal |
+| LTH — Legal-QAFD-RAG | Testar fatores de vigência e relações hierárquicas na difusão |
 
-1. **Baseline RAG:** busca híbrida ou vetorial sobre os trechos dos pronunciamentos, com metadados e citações.
-2. **GraphRAG sem agente:** grafo de entidades/temas/eventos com relações temporais e arestas ligadas às evidências, usando QAFD-RAG como candidato de recuperação.
-3. **GraphRAG com verificação:** mesma recuperação, acrescentando verificação das relações e das citações inspirada em VoG.
+As ablações LT (fator temporal) e LH (fator hierárquico), previstas no plano, ajudam a atribuir o efeito de cada componente. Não se acrescentará um verificador agentivo inspirado em VoG à comparação principal.
 
-Youtu-GraphRAG pode informar o esquema e a organização hierárquica; não é necessário reproduzir todo o framework para testar a hipótese. GraphRAG-Bench informa a criação do conjunto de avaliação, com perguntas simples, multi-hop, síntese comparativa e casos que devem gerar abstenção. A avaliação deve incluir um conjunto anotado por pessoas com resposta esperada, trechos de suporte, entidade parlamentar e intervalo temporal.
+**Desfechos de recuperação:** Recall@k de dispositivos-versão, cobertura completa dos suportes, acurácia de versão e contaminação temporal, com regras de cálculo fixadas no protocolo. Fragmentos do mesmo dispositivo-versão devem ser deduplicados; recuperar uma versão correta depois de priorizar uma incorreta não deve ocultar o erro de seleção.
 
-**Desfechos principais:** cobertura de evidência necessária, precisão de atribuição, fidelidade da resposta aos trechos, acurácia da resposta e taxa de abstenção apropriada. **Desfechos operacionais:** latência, tokens/custo e esforço de construção do grafo. Para a hipótese de benefício, a métrica decisiva deve ser a qualidade das evidências e da atribuição em perguntas multi-hop, mantendo resultados separados para perguntas simples.
+**Desfechos secundários:** correção e fundamentação das respostas. **Desfechos operacionais:** latência, tokens/custo, esforço de construção e convergência. A interpretação deve admitir ganhos, efeitos mistos ou ausência de ganho, sem extrapolar o corpus selecionado.
 
 ## Referências
 
