@@ -1,0 +1,32 @@
+{
+  "status": "frozen_for_test_with_documented_iteration_limit",
+  "config_sha256": "c61032fd61cc17fd5255b1dbfc36ec5b59cdf7ecc600cd6ddb27e5f462be50d7",
+  "dataset_files": {
+    "corpus.jsonl": "87ea2fa72ce8cb1aeab248886b9ab017c1e718e6c4099f52e36a74ba7190028b",
+    "relations.jsonl": "68ab230813fc849f6592371c3359c735a555d3b2ccd6de7420003193172fc12e",
+    "questions-dev.jsonl": "cb2a62cde131efbc5835e4ccd11f4598d49c8b373c19cea53f160253bb82957d",
+    "questions-test.jsonl": "49e8564d37158a390976928ae753878ae187bd7737e9fddca349c3c67c345bec"
+  },
+  "integration_module_hashes": {
+    "metrics.py": "f8d38734c6c015a568806ca4de34aa334d1f8df0cf913549310c61428b9c6737",
+    "graph.py": "be6424b112bff663d19a2be5dba724eaeea1ba4a3f9d07de8aacfec6bf626363",
+    "runner.py": "7311fe7d272466958afd0f955431d4af0b4abbb1625cd172e9d2a8fe52ae7bf8",
+    "backends.py": "c6c0c626f7ad4129fe60b6ddd13fb4d8255f4f6e2f10d68efbc9c0610d608ac5",
+    "upstream.py": "572c4c56e6a5d5f1c5b2f21b38649cdc4aa01d8aa10d577e282a4130f5961700",
+    "__init__.py": "8098bf108810be85851eaffe0644b667d5241eacb63a6bbf2d95470b79508f85",
+    "diffusion.py": "52484d3c4ff6e8318083a44469d9a0185647f415f6a793535b83ff5d2dd2c7ac",
+    "temporal.py": "9cef0f390a1f604f15df611a8809e8f6972ef7320bc40ba8763819fc846df4d7"
+  },
+  "expected_response_models": [
+    "gpt-4o-mini-2024-07-18"
+  ],
+  "upstream_commit": "2a3a42c8ea4e9c416de0a7fe53c04fab50b756ef",
+  "development_evidence": "results/dev-20261205T130608389528Z",
+  "neutral_checks_passed": 8,
+  "nonconverged_by_method": {
+    "Q": 8,
+    "QF": 8,
+    "LTH": 8
+  },
+  "interpretation": "Compare rankings under the same 5000-iteration budget; do not claim a converged optimum or test results."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "split": "dev",
+  "methods": [
+    "V",
+    "Q",
+    "QF",
+    "LTH"
+  ],
+  "llm_model": "gpt-4o-mini",
+  "embedding_model": "jinaai/jina-embeddings-v3",
+  "embedding_revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+  "embedding_batch_size": 2,
+  "embedding_task": "upstream_default",
+  "context_tokens": 3000,
+  "chunk_tokens": 512,
+  "chunk_overlap": 64,
+  "seed": 42,
+  "temporal_lambda": 0.1,
+  "hierarchy_beta": 1.5,
+  "anchor_top_k": 3,
+  "qafd_alpha": 1.5,
+  "qafd_epsilon": 0.01,
+  "qafd_max_iterations": 5000,
+  "qafd_step_size": 0.2,
+  "qafd_weight_scheme": "multiply",
+  "qa_generation": false
+}

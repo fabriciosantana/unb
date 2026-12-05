@@ -38,7 +38,11 @@ Os rascunhos e o corpus candidato anteriores permanecem em `dataset/curadoria/`.
 
 A macro-média principal será calculada primeiro dentro de cada família e depois entre famílias. Isso impede que os seis casos sobre bens dominem a média por terem mais paráfrases/casos relacionados. A média por consulta será secundária e identificada.
 
-## Progresso real por etapa
+## Progresso após a preparação do recorte
+
+**Atualização posterior:** os quatro comparadores já foram integrados e o piloto empírico de desenvolvimento foi concluído. A situação vigente e seus limites estão em [resultado-piloto-desenvolvimento.md](resultado-piloto-desenvolvimento.md). A tabela abaixo preserva o estado ao concluir a preparação, para comparação histórica.
+
+### Estado registrado na preparação
 
 | Etapa do plano | Situação atual | Evidência / trabalho restante |
 |---|---|---|

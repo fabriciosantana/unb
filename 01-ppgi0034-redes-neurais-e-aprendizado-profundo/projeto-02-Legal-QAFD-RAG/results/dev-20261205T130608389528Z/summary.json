@@ -1,0 +1,218 @@
+{
+  "V": {
+    "family_macro": {
+      "complete@1": 0.0,
+      "complete@10": 0.8333333333333333,
+      "complete@5": 0.75,
+      "contamination@1": 0.08333333333333333,
+      "contamination@10": 0.18333333333333335,
+      "contamination@5": 0.21666666666666667,
+      "context_complete": 0.8333333333333333,
+      "empty_ranking": 0.0,
+      "recall@1": 0.08333333333333333,
+      "recall@10": 0.9444444444444444,
+      "recall@5": 0.875,
+      "version@1": 0.08333333333333333,
+      "version@10": 0.875,
+      "version@5": 0.875
+    },
+    "families": {
+      "D01-planejamento": {
+        "complete@1": 0.0,
+        "complete@10": 0.6666666666666666,
+        "complete@5": 0.5,
+        "contamination@1": 0.16666666666666666,
+        "contamination@10": 0.26666666666666666,
+        "contamination@5": 0.2333333333333333,
+        "context_complete": 0.6666666666666666,
+        "empty_ranking": 0.0,
+        "recall@1": 0.16666666666666666,
+        "recall@10": 0.8888888888888888,
+        "recall@5": 0.75,
+        "version@1": 0.16666666666666666,
+        "version@10": 0.75,
+        "version@5": 0.75
+      },
+      "D02-principios": {
+        "complete@1": 0.0,
+        "complete@10": 1.0,
+        "complete@5": 1.0,
+        "contamination@1": 0.0,
+        "contamination@10": 0.1,
+        "contamination@5": 0.2,
+        "context_complete": 1.0,
+        "empty_ranking": 0.0,
+        "recall@1": 0.0,
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "version@1": 0.0,
+        "version@10": 1.0,
+        "version@5": 1.0
+      }
+    },
+    "failures": 0,
+    "nonconverged": 0
+  },
+  "Q": {
+    "family_macro": {
+      "complete@1": 0.5,
+      "complete@10": 0.6666666666666666,
+      "complete@5": 0.5,
+      "contamination@1": 0.0,
+      "contamination@10": 0.125,
+      "contamination@5": 0.15,
+      "context_complete": 0.6666666666666666,
+      "empty_ranking": 0.0,
+      "recall@1": 0.6388888888888888,
+      "recall@10": 0.8611111111111112,
+      "recall@5": 0.7777777777777777,
+      "version@1": 0.6388888888888888,
+      "version@10": 0.7916666666666667,
+      "version@5": 0.7083333333333334
+    },
+    "families": {
+      "D01-planejamento": {
+        "complete@1": 0.0,
+        "complete@10": 0.3333333333333333,
+        "complete@5": 0.0,
+        "contamination@1": 0.0,
+        "contamination@10": 0.15,
+        "contamination@5": 0.19999999999999998,
+        "context_complete": 0.3333333333333333,
+        "empty_ranking": 0.0,
+        "recall@1": 0.27777777777777773,
+        "recall@10": 0.7222222222222222,
+        "recall@5": 0.5555555555555555,
+        "version@1": 0.27777777777777773,
+        "version@10": 0.5833333333333334,
+        "version@5": 0.4166666666666667
+      },
+      "D02-principios": {
+        "complete@1": 1.0,
+        "complete@10": 1.0,
+        "complete@5": 1.0,
+        "contamination@1": 0.0,
+        "contamination@10": 0.1,
+        "contamination@5": 0.1,
+        "context_complete": 1.0,
+        "empty_ranking": 0.0,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "version@1": 1.0,
+        "version@10": 1.0,
+        "version@5": 1.0
+      }
+    },
+    "failures": 0,
+    "nonconverged": 8
+  },
+  "QF": {
+    "family_macro": {
+      "complete@1": 0.5,
+      "complete@10": 0.8333333333333333,
+      "complete@5": 0.5,
+      "contamination@1": 0.0,
+      "contamination@10": 0.0,
+      "contamination@5": 0.0,
+      "context_complete": 0.8333333333333333,
+      "empty_ranking": 0.0,
+      "recall@1": 0.6388888888888888,
+      "recall@10": 0.9166666666666667,
+      "recall@5": 0.7777777777777777,
+      "version@1": 0.6388888888888888,
+      "version@10": 0.9166666666666667,
+      "version@5": 0.7777777777777777
+    },
+    "families": {
+      "D01-planejamento": {
+        "complete@1": 0.0,
+        "complete@10": 0.6666666666666666,
+        "complete@5": 0.0,
+        "contamination@1": 0.0,
+        "contamination@10": 0.0,
+        "contamination@5": 0.0,
+        "context_complete": 0.6666666666666666,
+        "empty_ranking": 0.0,
+        "recall@1": 0.27777777777777773,
+        "recall@10": 0.8333333333333334,
+        "recall@5": 0.5555555555555555,
+        "version@1": 0.27777777777777773,
+        "version@10": 0.8333333333333334,
+        "version@5": 0.5555555555555555
+      },
+      "D02-principios": {
+        "complete@1": 1.0,
+        "complete@10": 1.0,
+        "complete@5": 1.0,
+        "contamination@1": 0.0,
+        "contamination@10": 0.0,
+        "contamination@5": 0.0,
+        "context_complete": 1.0,
+        "empty_ranking": 0.0,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "version@1": 1.0,
+        "version@10": 1.0,
+        "version@5": 1.0
+      }
+    },
+    "failures": 0,
+    "nonconverged": 8
+  },
+  "LTH": {
+    "family_macro": {
+      "complete@1": 0.5,
+      "complete@10": 0.8333333333333333,
+      "complete@5": 0.5,
+      "contamination@1": 0.0,
+      "contamination@10": 0.0,
+      "contamination@5": 0.0,
+      "context_complete": 0.8333333333333333,
+      "empty_ranking": 0.0,
+      "recall@1": 0.6388888888888888,
+      "recall@10": 0.9166666666666667,
+      "recall@5": 0.7777777777777777,
+      "version@1": 0.6388888888888888,
+      "version@10": 0.9166666666666667,
+      "version@5": 0.7777777777777777
+    },
+    "families": {
+      "D01-planejamento": {
+        "complete@1": 0.0,
+        "complete@10": 0.6666666666666666,
+        "complete@5": 0.0,
+        "contamination@1": 0.0,
+        "contamination@10": 0.0,
+        "contamination@5": 0.0,
+        "context_complete": 0.6666666666666666,
+        "empty_ranking": 0.0,
+        "recall@1": 0.27777777777777773,
+        "recall@10": 0.8333333333333334,
+        "recall@5": 0.5555555555555555,
+        "version@1": 0.27777777777777773,
+        "version@10": 0.8333333333333334,
+        "version@5": 0.5555555555555555
+      },
+      "D02-principios": {
+        "complete@1": 1.0,
+        "complete@10": 1.0,
+        "complete@5": 1.0,
+        "contamination@1": 0.0,
+        "contamination@10": 0.0,
+        "contamination@5": 0.0,
+        "context_complete": 1.0,
+        "empty_ranking": 0.0,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "version@1": 1.0,
+        "version@10": 1.0,
+        "version@5": 1.0
+      }
+    },
+    "failures": 0,
+    "nonconverged": 8
+  }
+}

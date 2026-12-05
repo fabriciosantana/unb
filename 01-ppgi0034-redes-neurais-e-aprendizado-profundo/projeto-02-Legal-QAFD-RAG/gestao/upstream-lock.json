@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/fabriciosantana/QAFD-RAG.git",
+  "commit": "2a3a42c8ea4e9c416de0a7fe53c04fab50b756ef",
+  "files": {
+    "src/passage_entity/config.py": "9dcf5c138a16886f72ae99604110d9496fe36ec7e38b6c270bbf6d322d9517fa",
+    "src/passage_entity/utils.py": "5ecee7002bf04164b5ad9485100f8c4a7a06a55ed4fddb67415cd24ccc24f0ee",
+    "src/passage_entity/embedding_store.py": "61c0eb8e697cde7f74e8d6afa8199b6f3684381558c74820f0e042ede915f061",
+    "src/passage_entity/openie.py": "3c8b7429287c6a775c4c87c1ae0a0dc77ecfc8458a4cea54ad0abe96358103e9",
+    "src/passage_entity/reranker.py": "757d132ead0fbab6ebfe2e04f310098c4195b1d95f713eb024bf126d57136b1f",
+    "src/passage_entity/prompts.py": "d59d066c03b9d71bd0703532bd92bf858c8c121a17928f42bb40bee53e84943a",
+    "src/passage_entity/graph_adapter.py": "b978738e46e529a6675a1b771c7f1a67ecde6e85048ec0a07d30ee618e410b5b",
+    "src/passage_entity/retriever.py": "72f31bfb7f688f94174cc602a500a92f6276f7adde9b77ff6c1737c59c0edcea",
+    "src/passage_entity/kg_builder.py": "f70155eb07e61efa81e906d6150352a86617843e6231debb6d31395b4161c87c"
+  }
+}

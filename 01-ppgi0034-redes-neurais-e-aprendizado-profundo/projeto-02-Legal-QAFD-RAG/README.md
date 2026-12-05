@@ -6,7 +6,7 @@ Disciplina Redes Neurais e Aprendizado Profundo, UnB, 2026/2.
 
 A definição do escopo está em [proposta-projeto2-qafd-temporal.tex](texto-LaTex/proposta-projeto2-qafd-temporal.tex). O estudo prevê um corpus controlado de dispositivos da legislação federal de licitações, com versões históricas e perguntas multi-hop com data de referência. A comparação principal será entre QAFD-RAG original e Legal-QAFD-RAG, usando Recall@k e acurácia da versão recuperada.
 
-O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. O [protocolo experimental](gestao/protocolo-experimental.md) detalha o corpus, as perguntas, os comparadores e as métricas; o recorte de dois dias já tem insumos fixados por hash; a configuração final será congelada após o piloto de desenvolvimento.
+O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. O [protocolo experimental](gestao/protocolo-experimental.md) detalha o corpus, as perguntas, os comparadores e as métricas; o recorte de dois dias já tem insumos fixados por hash; a configuração foi vinculada ao piloto de desenvolvimento, com não convergência documentada.
 
 ## Estado atual
 
@@ -17,7 +17,8 @@ O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolid
 - [Notebook QAFD_RAG.ipynb](notebooks/QAFD_RAG.ipynb) mantido como referência de execução do QAFD-RAG original sobre MuSiQue no Google Colab; ele ainda não executa o experimento Legal-QAFD-RAG.
 - [Dataset inicial](dataset/README.md) com fontes oficiais preservadas, seleção de dispositivos-versão e rascunhos de perguntas de desenvolvimento; rascunhos preservados, além do corpus e dos gabaritos do recorte de 48 horas; sem revisão independente declarada.
 - [Piloto Senado/LexML](dataset/curadoria/relatorio-piloto-senado.md) executado, com coletor reproduzível no Colab e comparação das fontes; revisão temporal ainda pendente.
-- Protocolo documentado em `gestao/`; extensão da recuperação e avaliação comparativa ainda não executadas.
+- [Integração dos quatro comparadores](src/legal_qafd/README.md) implementada e [piloto real de desenvolvimento](gestao/resultado-piloto-desenvolvimento.md) concluído. O teste final e as entregas escritas permanecem pendentes.
+- [Notebook Legal_QAFD_RAG.ipynb](notebooks/Legal_QAFD_RAG.ipynb) disponível para reprodução no Colab usando o ambiente Conda existente.
 
 ## Organização
 
@@ -27,7 +28,9 @@ O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolid
 - `texto-LaTex/`: fontes `.tex`, referências `.bib` e configuração de compilação.
 - `texto-LaTex/out/`: PDFs gerados pela compilação.
 - `texto-LaTex/aux/`: arquivos auxiliares de compilação.
-- `notebooks/`: notebook de referência e futuros notebooks dos experimentos jurídicos.
+- `notebooks/`: referência MuSiQue e notebook de execução do experimento jurídico.
+- `src/legal_qafd/`: integração versionada com o upstream, fatores, elegibilidade e métricas.
+- `results/`: rankings, contextos, relatórios e manifestos; fixtures são identificadas separadamente.
 - `fichamentos/`: [fichamento de artigos sobre GraphRAG](fichamentos/fichamento-artigos-graph-rag.md), com referências à bibliografia em `texto-LaTex/`. O fichamento está alinhado ao escopo jurídico-temporal e distingue as referências centrais (QAFD-RAG e GraphRAG-Bench) das complementares (Youtu-GraphRAG e VoG).
 - [projeto2-rnap-2026_2.pdf](projeto2-rnap-2026_2.pdf): enunciado da disciplina.
 

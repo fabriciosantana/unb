@@ -1,0 +1,14 @@
+# Direct dependencies of the environment used for the empirical development run.
+# Python 3.10.22; complete observed versions and upstream hashes are in the run manifest.
+numpy==1.26.4
+python-igraph==0.11.9
+pandas==2.3.3
+pyarrow==25.0.1
+torch==2.14.1
+sentence-transformers==3.4.1
+transformers==4.45.2
+openai==1.109.1
+tiktoken==0.14.0
+python-dotenv==1.2.4
+einops==0.8.2
+tqdm>=4.60

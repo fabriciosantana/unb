@@ -1,0 +1,1524 @@
+{
+  "status": "complete",
+  "run_kind": "empirical_development",
+  "split": "dev",
+  "config": {
+    "schema_version": "1.0",
+    "split": "dev",
+    "methods": [
+      "V",
+      "Q",
+      "QF",
+      "LTH"
+    ],
+    "llm_model": "gpt-4o-mini",
+    "embedding_model": "jinaai/jina-embeddings-v3",
+    "embedding_revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+    "embedding_batch_size": 2,
+    "embedding_task": "upstream_default",
+    "context_tokens": 3000,
+    "chunk_tokens": 512,
+    "chunk_overlap": 64,
+    "seed": 42,
+    "temporal_lambda": 0.1,
+    "hierarchy_beta": 1.5,
+    "anchor_top_k": 3,
+    "qafd_alpha": 1.5,
+    "qafd_epsilon": 0.01,
+    "qafd_max_iterations": 5000,
+    "qafd_step_size": 0.2,
+    "qafd_weight_scheme": "multiply",
+    "qa_generation": false
+  },
+  "dataset_files": {
+    "corpus.jsonl": "87ea2fa72ce8cb1aeab248886b9ab017c1e718e6c4099f52e36a74ba7190028b",
+    "relations.jsonl": "68ab230813fc849f6592371c3359c735a555d3b2ccd6de7420003193172fc12e",
+    "questions-dev.jsonl": "cb2a62cde131efbc5835e4ccd11f4598d49c8b373c19cea53f160253bb82957d",
+    "questions-test.jsonl": "49e8564d37158a390976928ae753878ae187bd7737e9fddca349c3c67c345bec"
+  },
+  "upstream_commit": "2a3a42c8ea4e9c416de0a7fe53c04fab50b756ef",
+  "integration_module_hashes": {
+    "metrics.py": "f8d38734c6c015a568806ca4de34aa334d1f8df0cf913549310c61428b9c6737",
+    "graph.py": "be6424b112bff663d19a2be5dba724eaeea1ba4a3f9d07de8aacfec6bf626363",
+    "runner.py": "7311fe7d272466958afd0f955431d4af0b4abbb1625cd172e9d2a8fe52ae7bf8",
+    "backends.py": "c6c0c626f7ad4129fe60b6ddd13fb4d8255f4f6e2f10d68efbc9c0610d608ac5",
+    "upstream.py": "572c4c56e6a5d5f1c5b2f21b38649cdc4aa01d8aa10d577e282a4130f5961700",
+    "__init__.py": "8098bf108810be85851eaffe0644b667d5241eacb63a6bbf2d95470b79508f85",
+    "diffusion.py": "52484d3c4ff6e8318083a44469d9a0185647f415f6a793535b83ff5d2dd2c7ac",
+    "temporal.py": "9cef0f390a1f604f15df611a8809e8f6972ef7320bc40ba8763819fc846df4d7"
+  },
+  "environment": {
+    "python": "3.10.22",
+    "packages": {
+      "numpy": "1.26.4",
+      "python-igraph": "0.11.9",
+      "torch": "2.14.1",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.45.2",
+      "openai": "1.109.1",
+      "tiktoken": "0.14.0"
+    },
+    "pythonhashseed": "42"
+  },
+  "cache_identity": "7e40959d729c07a1d36e3a2ee390ffcb2023c22c39e569ff88c662da2fc36c0f",
+  "tokenizer": "o200k_base",
+  "started_at": "2026-12-05T13:06:08.393960+00:00",
+  "baseline_scope": "Upstream passage-entity seed selection and IGraphQAFD on a shared graph augmented with curated legal edges; not full paper benchmark reproduction",
+  "context_coverage_policy": "conservative: full unit text must fit; truncated unit not counted complete",
+  "test_questions_opened": false,
+  "graph": {
+    "nodes": 251,
+    "edges": 845,
+    "base_edges": 817,
+    "curated_materializations": 29,
+    "hierarchy_pairs": 5
+  },
+  "index_seconds": 102.80439417413436,
+  "wall_seconds": 135.3115016540978,
+  "finished_at": "2026-12-05T13:08:23.706221+00:00",
+  "embedding_backend": {
+    "kind": "jina-v3",
+    "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+    "task": "default; upstream instruction prefixes preserved",
+    "remote_code_file": "/home/ffsant/.cache/huggingface/modules/transformers_modules/jinaai/xlm-roberta-flash-implementation/bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3/modeling_lora.py",
+    "remote_code_sha256": "356365b8602a63e0a542fdadc1e72d6a02efdce4e47edfb15a43ad4da7539732"
+  },
+  "llm_usage": [
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 327,
+      "total_tokens": 332,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 223,
+      "total_tokens": 228,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 68,
+      "prompt_tokens": 257,
+      "total_tokens": 325,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 62,
+      "prompt_tokens": 257,
+      "total_tokens": 319,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 14,
+      "prompt_tokens": 208,
+      "total_tokens": 222,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 58,
+      "prompt_tokens": 273,
+      "total_tokens": 331,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 301,
+      "total_tokens": 306,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 18,
+      "prompt_tokens": 248,
+      "total_tokens": 266,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 65,
+      "prompt_tokens": 247,
+      "total_tokens": 312,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 320,
+      "total_tokens": 325,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 14,
+      "prompt_tokens": 188,
+      "total_tokens": 202,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 298,
+      "total_tokens": 303,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 247,
+      "total_tokens": 252,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 25,
+      "prompt_tokens": 298,
+      "total_tokens": 323,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 261,
+      "total_tokens": 266,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 15,
+      "prompt_tokens": 188,
+      "total_tokens": 203,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 45,
+      "prompt_tokens": 314,
+      "total_tokens": 359,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 461,
+      "total_tokens": 466,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 42,
+      "prompt_tokens": 272,
+      "total_tokens": 314,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 288,
+      "total_tokens": 293,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 59,
+      "prompt_tokens": 323,
+      "total_tokens": 382,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 201,
+      "total_tokens": 206,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 564,
+      "total_tokens": 569,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 40,
+      "prompt_tokens": 363,
+      "total_tokens": 403,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 61,
+      "prompt_tokens": 251,
+      "total_tokens": 312,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 37,
+      "prompt_tokens": 662,
+      "total_tokens": 699,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 38,
+      "prompt_tokens": 381,
+      "total_tokens": 419,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 264,
+      "total_tokens": 269,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 5,
+      "prompt_tokens": 321,
+      "total_tokens": 326,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 19,
+      "prompt_tokens": 192,
+      "total_tokens": 211,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 14,
+      "prompt_tokens": 521,
+      "total_tokens": 535,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 194,
+      "prompt_tokens": 625,
+      "total_tokens": 819,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 228,
+      "prompt_tokens": 626,
+      "total_tokens": 854,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 75,
+      "prompt_tokens": 513,
+      "total_tokens": 588,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 181,
+      "prompt_tokens": 651,
+      "total_tokens": 832,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 201,
+      "prompt_tokens": 635,
+      "total_tokens": 836,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 14,
+      "prompt_tokens": 599,
+      "total_tokens": 613,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 107,
+      "prompt_tokens": 565,
+      "total_tokens": 672,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 203,
+      "prompt_tokens": 613,
+      "total_tokens": 816,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 57,
+      "prompt_tokens": 493,
+      "total_tokens": 550,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 267,
+      "prompt_tokens": 618,
+      "total_tokens": 885,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 237,
+      "prompt_tokens": 596,
+      "total_tokens": 833,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 14,
+      "prompt_tokens": 545,
+      "total_tokens": 559,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 284,
+      "prompt_tokens": 618,
+      "total_tokens": 902,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 14,
+      "prompt_tokens": 559,
+      "total_tokens": 573,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 59,
+      "prompt_tokens": 494,
+      "total_tokens": 553,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 337,
+      "prompt_tokens": 759,
+      "total_tokens": 1096,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 583,
+      "prompt_tokens": 667,
+      "total_tokens": 1250,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 222,
+      "prompt_tokens": 618,
+      "total_tokens": 840,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 177,
+      "prompt_tokens": 586,
+      "total_tokens": 763,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 299,
+      "prompt_tokens": 693,
+      "total_tokens": 992,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 14,
+      "prompt_tokens": 499,
+      "total_tokens": 513,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 197,
+      "prompt_tokens": 692,
+      "total_tokens": 889,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 256,
+      "prompt_tokens": 862,
+      "total_tokens": 1118,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 236,
+      "prompt_tokens": 611,
+      "total_tokens": 847,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 248,
+      "prompt_tokens": 993,
+      "total_tokens": 1241,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 14,
+      "prompt_tokens": 562,
+      "total_tokens": 576,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 48,
+      "prompt_tokens": 501,
+      "total_tokens": 549,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 134,
+      "prompt_tokens": 619,
+      "total_tokens": 753,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 257,
+      "prompt_tokens": 724,
+      "total_tokens": 981,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 110,
+      "prompt_tokens": 1627,
+      "total_tokens": 1737,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 104,
+      "prompt_tokens": 1643,
+      "total_tokens": 1747,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 110,
+      "prompt_tokens": 1627,
+      "total_tokens": 1737,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 136,
+      "prompt_tokens": 1627,
+      "total_tokens": 1763,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 119,
+      "prompt_tokens": 1629,
+      "total_tokens": 1748,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 136,
+      "prompt_tokens": 1627,
+      "total_tokens": 1763,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 95,
+      "prompt_tokens": 1628,
+      "total_tokens": 1723,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 98,
+      "prompt_tokens": 1624,
+      "total_tokens": 1722,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 95,
+      "prompt_tokens": 1628,
+      "total_tokens": 1723,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 103,
+      "prompt_tokens": 1628,
+      "total_tokens": 1731,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 103,
+      "prompt_tokens": 1628,
+      "total_tokens": 1731,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 103,
+      "prompt_tokens": 1628,
+      "total_tokens": 1731,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 71,
+      "prompt_tokens": 1658,
+      "total_tokens": 1729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 71,
+      "prompt_tokens": 1658,
+      "total_tokens": 1729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 71,
+      "prompt_tokens": 1658,
+      "total_tokens": 1729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 71,
+      "prompt_tokens": 1658,
+      "total_tokens": 1729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 71,
+      "prompt_tokens": 1663,
+      "total_tokens": 1734,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 71,
+      "prompt_tokens": 1658,
+      "total_tokens": 1729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 81,
+      "prompt_tokens": 1603,
+      "total_tokens": 1684,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 73,
+      "prompt_tokens": 1605,
+      "total_tokens": 1678,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 81,
+      "prompt_tokens": 1603,
+      "total_tokens": 1684,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 81,
+      "prompt_tokens": 1603,
+      "total_tokens": 1684,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": false,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 73,
+      "prompt_tokens": 1599,
+      "total_tokens": 1672,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    },
+    {
+      "cached": true,
+      "response_model": "gpt-4o-mini-2024-07-18",
+      "completion_tokens": 81,
+      "prompt_tokens": 1603,
+      "total_tokens": 1684,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 1024
+      }
+    }
+  ],
+  "llm_failures": [],
+  "response_models": [
+    "gpt-4o-mini-2024-07-18"
+  ],
+  "api_tokens_new": {
+    "prompt_tokens": 52078,
+    "completion_tokens": 7305
+  }
+}

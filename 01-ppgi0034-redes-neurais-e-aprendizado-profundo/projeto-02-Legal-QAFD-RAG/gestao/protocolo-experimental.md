@@ -2,11 +2,11 @@
 
 ## Material Passport
 
-- Versão: 0.2, de 05/12/2026; recorte de execução em dois dias autorizado pelo autor; sem resultados de recuperação.
+- Versão: 0.3, de 05/12/2026; recorte de execução em dois dias autorizado pelo autor; piloto empírico de desenvolvimento concluído; teste ainda não executado.
 - Origem: planejamento experimental com ARS-Codex, conforme as decisões do autor.
 - Autoridade de escopo: [proposta](../texto-LaTex/proposta-projeto2-qafd-temporal.tex); organização: [plano de execução e redação](PLANO-EXECUCAO-E-REDACAO.md).
 - Evidência disponível: textos obtidos de fontes oficiais, manifesto com hashes e seleção inicial em [dataset](../dataset/README.md).
-- Limite de verificação: revisão documental assistida por IA nas datas selecionadas, sem revisão jurídica independente ou revisão humana declarada. Insumos fixados por hash para o piloto de engenharia; código, configuração e execução final ainda não congelados. Não se afirma validação de todo o histórico.
+- Limite de verificação: revisão documental assistida por IA nas datas selecionadas, sem revisão jurídica independente ou revisão humana declarada. Insumos fixados por hash para o piloto de engenharia; código/configuração vinculados ao piloto em `configuracao-congelada.json`, com não convergência declarada; execução final pendente. Não se afirma validação de todo o histórico.
 - Revisão de escopo: [recorte e progresso em 48 horas](recorte-e-progresso-48h.md). As metas anteriores de 40 perguntas e 40–100 unidades foram substituídas pelo conjunto abaixo, antes de qualquer avaliação numérica.
 
 ## 1. Pergunta, hipótese e unidade de análise
@@ -113,7 +113,7 @@ H = β para travessia de relação jurídica documentada incidente a uma
     âncora relevante da consulta; 1 nos demais casos.
 ```
 
-Âncoras são identificadas pelo mesmo procedimento de sementes semânticas de Q, sem consultar a família ou o gabarito. Aplicar H apenas a relações curadas de fundamento constitucional ou regulamentação; alteração e pertencimento são neutros. O sentido de travessia e a correspondência das relações com arestas efetivas serão registrados na auditoria da implementação. Se H não puder ser materializado na topologia comum sem outra intervenção, rever o desenho antes do piloto; não adicionar uma heurística oculta de reranking.
+Âncoras são as três maiores sementes de passagem produzidas pela seleção upstream de Q, sem consultar a família ou o gabarito. A ordenação usa peso decrescente e nome do nó para desempate. Aplicar H somente às relações já marcadas `hierarchy_factor_eligible` no corpus: `regulates`, `implements` e `preserves_principle`, todas documentando vínculos explícitos de decreto com lei. Alteração, remissão simples e pertencimento são neutros. A explicitação dos três tipos alinha o texto à anotação que já existia antes da execução. O sentido de travessia e a correspondência das relações com arestas efetivas serão registrados na auditoria da implementação. Se H não puder ser materializado na topologia comum sem outra intervenção, rever o desenho antes do piloto; não adicionar uma heurística oculta de reranking.
 
 Para caber no prazo, os fatores serão **fixados antes das execuções**: `λ = 0.1` e `β = 1.5`. Desenvolvimento servirá a verificar funcionamento, neutralidade e erros, sem busca de hiperparâmetros. Esses valores são escolhas operacionais não otimizadas. Em LT, β = 1; em LH, λ = 1, se houver tempo para as ablações. O modo neutro λ = β = 1 deverá reproduzir Q. Toda mudança de parâmetro será registrada e ocorrerá antes de abrir resultados de teste.
 
@@ -130,11 +130,11 @@ A temporalidade de unidades será projetada nos nós de passagem; entidades comp
 | Montagem do contexto | Até 10 dispositivos-versão por ordem de recuperação, deduplicados; truncar somente a última unidade para respeitar o teto, registrando o trecho incluído. Sem reposição com evidências do gabarito. |
 | Grafo | Mesmo grafo base, extrações, topologia e sementes entre métodos em grafo, salvo remoções de elegibilidade em QF. Metadados ficam inertes em Q. |
 | Baseline | Fixar commit do QAFD e auditar diferenças em relação ao artigo. Se forem necessárias arestas curadas adicionais, disponibilizá-las a Q, QF e LTH e declarar Q como algoritmo original em grafo adaptado. |
-| Difusão | Mesmos limites e tolerância. Candidato inicial: 5.000 iterações; tolerância herdada do commit e registrada antes do piloto. Ajuste de estabilidade apenas no desenvolvimento, para todos os métodos. |
+| Difusão | Mesmos limites e tolerância. 5.000 iterações, epsilon 0.01, alpha 1.5 e esquema multiply, comuns aos três métodos. Todos os casos de desenvolvimento atingiram o limite sem convergir; resultados serão interpretados sob orçamento fixo, sem excluir esses casos. |
 | Aleatoriedade | Semente 42 nesta versão reduzida; se a recuperação for determinística, registrar essa condição. Não apresentar variabilidade entre execuções que não foram realizadas. |
 | Cache | Compartilhar somente chamadas de entrada idêntica; chave inclui modelo, prompt, parâmetros, pergunta, data, cenário e hashes pertinentes. |
 | API e falhas | Mesma política de chamadas; registrar erros e consumo real. Sem reconstruções pagas repetidas apenas para um método. |
-| Ambiente | Colab + Drive, Conda `qafd-rag`; registrar GPU, bibliotecas, tokenizer, commits, revisões dos modelos e manifesto de cada execução. |
+| Ambiente | Notebook disponível para Colab + Drive e Conda `qafd-rag`. Piloto efetivamente realizado localmente em CPU no mesmo ambiente Conda, com bibliotecas/tokenizer/commits/revisões registrados. Não alegar execução em GPU ou Colab que não ocorreu. |
 
 Os nomes acima são configurações do protocolo, não garantias de parâmetros CLI já disponíveis. A implementação deverá torná-los verificáveis. O teto de contexto é igual, sem preencher artificialmente contextos curtos para igualar exatamente seu tamanho. Reportar tokens efetivos por método.
 
@@ -155,7 +155,7 @@ Nenhum G pode ser vazio. A regra de máximo permite respostas por caminhos alter
 
 **ContaminaçãoTemporal@k:** número de unidades retornadas incompatíveis com data e cenário dividido pelo número efetivamente retornado, até k. Ranking vazio recebe valor não definido, com contagem de rankings vazios separada; não premiar ausência de recuperação como contaminação zero. Unidades históricas pertinentes ao cenário não são contaminantes. Indeterminadas serão reportadas separadamente e resolvidas antes de compor o resultado principal.
 
-Calcular primeiro a média das consultas de cada família e depois a macro-média entre famílias, dando o mesmo peso às cinco famílias de teste. Reportar também a média por consulta como análise secundária, identificada, pois os tamanhos das famílias diferem. Reportar também cobertura dos suportes no contexto efetivamente enviado à geração; só contar uma unidade truncada quando o trecho necessário estiver presente. O simples ID no cabeçalho não comprova cobertura.
+Calcular primeiro a média das consultas de cada família e depois a macro-média entre famílias, dando o mesmo peso às cinco famílias de teste. Reportar também a média por consulta como análise secundária, identificada, pois os tamanhos das famílias diferem. Reportar também cobertura dos suportes no contexto efetivamente enviado à geração; a implementação usa uma regra conservadora de unidade integralmente incluída, sem contar a unidade truncada como suporte completo. A inspeção manual de trechos mínimos não foi realizada. O simples ID no cabeçalho não comprova cobertura.
 
 **Falhas:** uma tentativa de recuperação sem resultado por erro conta como ranking vazio nas métricas de cobertura e versão, com flag de falha. Calcular também análise somente das execuções bem-sucedidas, identificada como secundária. Não convergência com ranking disponível mantém suas métricas e flag; nenhuma exclusão seletiva.
 
@@ -174,10 +174,10 @@ A hipótese recebe apoio empírico quando a comparação apresenta diferenças p
 - [ ] Textos e históricos revisados; intervalos e aplicabilidade dos casos de teste resolvidos.
 - [x] Respostas e suportes preparados por revisão documental assistida; famílias separadas e hashes dos insumos fixados antes das execuções. Sem revisão independente declarada.
 - [ ] Q auditado; topologia e extrações comuns documentadas.
-- [ ] Modo neutro reproduz Q; fatores alteram o roteamento pretendido.
-- [ ] Métricas verificadas com duplicatas, versão incorreta antes da correta, ranking vazio e suporte truncado.
-- [ ] Piloto somente em desenvolvimento; parâmetros e tolerância registrados.
+- [x] Modo neutro reproduziu Q nas oito consultas; testes controlados demonstraram alteração das proporções reais de roteamento pelos fatores.
+- [x] Métricas verificadas com duplicatas, versão incorreta antes da correta, ranking vazio, contexto truncado e famílias de tamanhos diferentes.
+- [x] Piloto real somente em desenvolvimento concluído; parâmetros, tolerância e não convergência registrados no manifesto e no [relatório](resultado-piloto-desenvolvimento.md).
 - [ ] Manifesto final com hashes do corpus, relações, perguntas, código, prompts e configuração.
 - [ ] Teste executado após congelamento; qualquer mudança posterior registrada como desvio e nova versão.
 
-**Próxima ação:** implementar V/Q/QF/LTH sobre estes insumos e executar somente o desenvolvimento para conferir o funcionamento. A ampliação das fontes e os períodos controversos ficam adiados. O teste só será executado após conferir a integração, neutralidade dos fatores e métricas.
+**Próxima ação:** executar o teste com a configuração vinculada ao piloto, sem ajustar pelos resultados de teste. A ampliação das fontes e os períodos controversos continuam adiados. O [resultado do desenvolvimento](resultado-piloto-desenvolvimento.md) não demonstrou vantagem de LTH sobre QF e registrou não convergência em todos os casos de difusão.
