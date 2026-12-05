@@ -45,7 +45,9 @@ O código upstream injeta massa proporcional a α=1.5 e à capacidade total dos 
 - Latências de consulta não devem ser interpretadas como ganho de velocidade entre métodos: parte das chamadas comuns de Q/QF é reutilizada em LTH. O piloto não estima custo isolado de construção para cada método.
 - O perfil `engineering_fixture_not_empirical` existente em `results/engineering-fixture-*` é apenas um teste de integração com vetores/extrações artificiais. Não misturar seus números com esta execução real.
 
-## Situação das etapas e próxima ação
+**Atualização posterior:** o [teste final](resultado-teste-final.md) foi concluído com esta configuração, sem ajuste pelos resultados. A tabela abaixo preserva o estado ao encerrar o desenvolvimento.
+
+## Situação ao encerrar o desenvolvimento
 
 | Etapa | Estado após esta execução |
 |---|---|

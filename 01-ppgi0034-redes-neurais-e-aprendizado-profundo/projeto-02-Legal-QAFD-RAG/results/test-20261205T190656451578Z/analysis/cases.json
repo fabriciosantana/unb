@@ -1,0 +1,45 @@
+{
+  "Q": {
+    "improved_recall": [
+      "T01-transicao-a-1"
+    ],
+    "worse_recall": [],
+    "improved_version": [
+      "T01-transicao-a-1"
+    ],
+    "worse_version": []
+  },
+  "QF": {
+    "improved_recall": [],
+    "worse_recall": [
+      "T02-bens-a-2"
+    ],
+    "improved_version": [],
+    "worse_version": [
+      "T02-bens-a-2"
+    ]
+  },
+  "V": {
+    "improved_recall": [
+      "T01-transicao-a-1",
+      "T04-modalidades-a-1",
+      "T04-modalidades-a-2"
+    ],
+    "worse_recall": [
+      "T03-contrato-a-1",
+      "T03-contrato-a-2",
+      "T05-ambito-a-1"
+    ],
+    "improved_version": [
+      "T01-transicao-a-1",
+      "T01-transicao-b-1",
+      "T04-modalidades-a-1",
+      "T04-modalidades-a-2"
+    ],
+    "worse_version": [
+      "T03-contrato-a-1",
+      "T03-contrato-a-2",
+      "T05-ambito-a-1"
+    ]
+  }
+}

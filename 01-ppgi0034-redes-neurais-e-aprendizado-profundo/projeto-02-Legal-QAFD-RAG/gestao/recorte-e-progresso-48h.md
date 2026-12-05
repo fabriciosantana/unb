@@ -40,7 +40,7 @@ A macro-média principal será calculada primeiro dentro de cada família e depo
 
 ## Progresso após a preparação do recorte
 
-**Atualização posterior:** os quatro comparadores já foram integrados e o piloto empírico de desenvolvimento foi concluído. A situação vigente e seus limites estão em [resultado-piloto-desenvolvimento.md](resultado-piloto-desenvolvimento.md). A tabela abaixo preserva o estado ao concluir a preparação, para comparação histórica.
+**Atualização posterior:** os quatro comparadores já foram integrados e o piloto empírico de desenvolvimento foi concluído. A situação vigente inclui também o [teste final concluído](resultado-teste-final.md), com tabelas e figuras; restam artigo, relatório de IA e slides. O [relatório de desenvolvimento](resultado-piloto-desenvolvimento.md) preserva a etapa anterior. A tabela abaixo preserva o estado ao concluir a preparação, para comparação histórica.
 
 ### Estado registrado na preparação
 

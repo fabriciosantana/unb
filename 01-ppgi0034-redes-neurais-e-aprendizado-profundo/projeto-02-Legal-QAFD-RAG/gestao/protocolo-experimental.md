@@ -2,11 +2,11 @@
 
 ## Material Passport
 
-- Versão: 0.3, de 05/12/2026; recorte de execução em dois dias autorizado pelo autor; piloto empírico de desenvolvimento concluído; teste ainda não executado.
+- Versão: 0.4, de 05/12/2026; recorte de execução em dois dias autorizado pelo autor; desenvolvimento e teste empíricos concluídos; esta revisão atualiza somente o estado, sem alterar o desenho ou os parâmetros congelados.
 - Origem: planejamento experimental com ARS-Codex, conforme as decisões do autor.
 - Autoridade de escopo: [proposta](../texto-LaTex/proposta-projeto2-qafd-temporal.tex); organização: [plano de execução e redação](PLANO-EXECUCAO-E-REDACAO.md).
 - Evidência disponível: textos obtidos de fontes oficiais, manifesto com hashes e seleção inicial em [dataset](../dataset/README.md).
-- Limite de verificação: revisão documental assistida por IA nas datas selecionadas, sem revisão jurídica independente ou revisão humana declarada. Insumos fixados por hash para o piloto de engenharia; código/configuração vinculados ao piloto em `configuracao-congelada.json`, com não convergência declarada; execução final pendente. Não se afirma validação de todo o histórico.
+- Limite de verificação: revisão documental assistida por IA nas datas selecionadas, sem revisão jurídica independente ou revisão humana declarada. Insumos fixados por hash para o piloto de engenharia; código/configuração vinculados ao piloto em `configuracao-congelada.json`, com não convergência declarada; execução final realizada e validada contra o congelamento. Não se afirma validação de todo o histórico.
 - Revisão de escopo: [recorte e progresso em 48 horas](recorte-e-progresso-48h.md). As metas anteriores de 40 perguntas e 40–100 unidades foram substituídas pelo conjunto abaixo, antes de qualquer avaliação numérica.
 
 ## 1. Pergunta, hipótese e unidade de análise
@@ -178,6 +178,6 @@ A hipótese recebe apoio empírico quando a comparação apresenta diferenças p
 - [x] Métricas verificadas com duplicatas, versão incorreta antes da correta, ranking vazio, contexto truncado e famílias de tamanhos diferentes.
 - [x] Piloto real somente em desenvolvimento concluído; parâmetros, tolerância e não convergência registrados no manifesto e no [relatório](resultado-piloto-desenvolvimento.md).
 - [ ] Manifesto final com hashes do corpus, relações, perguntas, código, prompts e configuração.
-- [ ] Teste executado após congelamento; qualquer mudança posterior registrada como desvio e nova versão.
+- [x] Teste executado uma vez após congelamento, sem alteração de insumos ou parâmetros; [resultado e auditoria](resultado-teste-final.md).
 
-**Próxima ação:** executar o teste com a configuração vinculada ao piloto, sem ajustar pelos resultados de teste. A ampliação das fontes e os períodos controversos continuam adiados. O [resultado do desenvolvimento](resultado-piloto-desenvolvimento.md) não demonstrou vantagem de LTH sobre QF e registrou não convergência em todos os casos de difusão.
+**Próxima ação:** redigir os resultados do [teste final](resultado-teste-final.md), preservando o desenho congelado e suas limitações. A ampliação das fontes e os períodos controversos continuam adiados. LTH melhorou sobre Q nos desfechos principais, mas não superou QF; todos os casos de difusão foram mantidos apesar da não convergência.

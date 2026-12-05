@@ -1,0 +1,16 @@
+{
+  "input_hashes": {
+    "manifest.json": "117f07edfb50c50663379f3ff1c9e5094d8b8944117e8a271ccdae0967b098ca",
+    "rankings.jsonl": "dcd77dbd37364c8e559844f66b59afbd18c71e7e84b922e84666a7668454d5b5",
+    "summary.json": "e03f39c85db9aeedae052c647ca2e76a8114688100c20522ddc5e8e15295d998"
+  },
+  "analysis_code_sha256": "90c966ca7e115f80b299a8394db12c83b15a718e0922fb38cd7fdcfce662025d",
+  "configuration_matches_freeze": true,
+  "model_matches_development": true,
+  "primary_metrics_independently_recomputed": true,
+  "matrix_rows": 64,
+  "neutral_equivalence_checks": 16,
+  "test_repetitions": 1,
+  "frozen_parameters_changed": false,
+  "matplotlib_version": "3.10.9"
+}

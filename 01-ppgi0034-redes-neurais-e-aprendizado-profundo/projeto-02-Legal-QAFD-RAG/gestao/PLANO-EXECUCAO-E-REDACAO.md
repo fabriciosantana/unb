@@ -1,8 +1,8 @@
 # Plano de execução e redação do Legal-QAFD-RAG
 
-Data: 05/12/2026 · Versão: 1.2 · Situação: planejamento; experimentos ainda não executados.
+Data: 05/12/2026 · Versão: 1.3 · Situação: planejamento; experimentos ainda não executados.
 
-**Atualização de prazo:** o autor informou dois dias para entregar. A execução passa a seguir o [recorte de 48 horas e avaliação do progresso](recorte-e-progresso-48h.md) e o [protocolo v0.2](protocolo-experimental.md). As metas de 40–100 unidades, 40 consultas e doze dias abaixo ficam preservadas como planejamento inicial para comparação, não como exigência da execução atual. O núcleo atual tem 29 unidades e 24 consultas; E4 foi integrado e E5 foi executado, com limitações no [relatório de desenvolvimento](resultado-piloto-desenvolvimento.md); E6–E8 permanecem pendentes.
+**Atualização de prazo:** o autor informou dois dias para entregar. A execução passa a seguir o [recorte de 48 horas e avaliação do progresso](recorte-e-progresso-48h.md) e o [protocolo v0.2](protocolo-experimental.md). As metas de 40–100 unidades, 40 consultas e doze dias abaixo ficam preservadas como planejamento inicial para comparação, não como exigência da execução atual. O núcleo atual tem 29 unidades e 24 consultas; E4 foi integrado e E5 foi executado, com limitações no [relatório de desenvolvimento](resultado-piloto-desenvolvimento.md); E6 também foi concluída no [teste final](resultado-teste-final.md); E7–E8 permanecem pendentes.
 
 Este plano organiza a implementação, a avaliação e a redação do Projeto Individual 2 de Redes Neurais e Aprendizado Profundo, UnB, 2026/2. O escopo é o da [proposta de pesquisa](../texto-LaTex/proposta-projeto2-qafd-temporal.tex), confirmado pelo autor: recuperação de dispositivos normativos em perguntas multi-hop com data de referência, incorporando vigência e relações hierárquicas à difusão do QAFD-RAG.
 
@@ -331,4 +331,4 @@ O calendário é uma proposta de organização, dependente da disponibilidade do
 - [ ] Quatro slides e ensaio de cinco minutos concluídos.
 - [ ] Repositório e instruções citados no artigo, com dependências e versões registradas.
 
-**Próxima ação:** executar o teste com a configuração vinculada ao piloto real concluído e produzir tabelas/figuras para o artigo. Não ampliar as fontes, retomar períodos controversos ou ajustar fatores pelos resultados de teste.
+**Próxima ação:** redigir e compilar o artigo a partir do teste final concluído e de suas tabelas/figuras; preparar relatório de IA e slides. Não ampliar as fontes, retomar períodos controversos ou ajustar fatores pelos resultados de teste.

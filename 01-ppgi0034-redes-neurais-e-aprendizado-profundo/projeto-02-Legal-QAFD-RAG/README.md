@@ -6,7 +6,7 @@ Disciplina Redes Neurais e Aprendizado Profundo, UnB, 2026/2.
 
 A definição do escopo está em [proposta-projeto2-qafd-temporal.tex](texto-LaTex/proposta-projeto2-qafd-temporal.tex). O estudo prevê um corpus controlado de dispositivos da legislação federal de licitações, com versões históricas e perguntas multi-hop com data de referência. A comparação principal será entre QAFD-RAG original e Legal-QAFD-RAG, usando Recall@k e acurácia da versão recuperada.
 
-O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. O [protocolo experimental](gestao/protocolo-experimental.md) detalha o corpus, as perguntas, os comparadores e as métricas; o recorte de dois dias já tem insumos fixados por hash; a configuração foi vinculada ao piloto de desenvolvimento, com não convergência documentada.
+O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. O [protocolo experimental](gestao/protocolo-experimental.md) detalha o corpus, as perguntas, os comparadores e as métricas; o recorte de dois dias já tem insumos fixados por hash; a configuração foi vinculada ao piloto e mantida no teste final, com não convergência documentada.
 
 ## Estado atual
 
@@ -17,7 +17,7 @@ O [plano de execução e redação](gestao/PLANO-EXECUCAO-E-REDACAO.md) consolid
 - [Notebook QAFD_RAG.ipynb](notebooks/QAFD_RAG.ipynb) mantido como referência de execução do QAFD-RAG original sobre MuSiQue no Google Colab; ele ainda não executa o experimento Legal-QAFD-RAG.
 - [Dataset inicial](dataset/README.md) com fontes oficiais preservadas, seleção de dispositivos-versão e rascunhos de perguntas de desenvolvimento; rascunhos preservados, além do corpus e dos gabaritos do recorte de 48 horas; sem revisão independente declarada.
 - [Piloto Senado/LexML](dataset/curadoria/relatorio-piloto-senado.md) executado, com coletor reproduzível no Colab e comparação das fontes; revisão temporal ainda pendente.
-- [Integração dos quatro comparadores](src/legal_qafd/README.md) implementada e [piloto real de desenvolvimento](gestao/resultado-piloto-desenvolvimento.md) concluído. O teste final e as entregas escritas permanecem pendentes.
+- [Integração dos quatro comparadores](src/legal_qafd/README.md) implementada e [piloto real de desenvolvimento](gestao/resultado-piloto-desenvolvimento.md) concluído. O [teste final](gestao/resultado-teste-final.md) também foi concluído; artigo, relatório de IA e slides permanecem pendentes.
 - [Notebook Legal_QAFD_RAG.ipynb](notebooks/Legal_QAFD_RAG.ipynb) disponível para reprodução no Colab usando o ambiente Conda existente.
 
 ## Organização

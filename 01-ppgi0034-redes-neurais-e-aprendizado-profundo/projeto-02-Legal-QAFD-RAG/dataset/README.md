@@ -1,6 +1,6 @@
 # Dataset do experimento Legal-QAFD-RAG
 
-Este diretório reúne fontes obtidas e dados criados para o experimento descrito no [protocolo](../gestao/protocolo-experimental.md). Estado atual: **recorte de dois dias preparado, com insumos fixados por hash para piloto de engenharia; desenvolvimento empírico concluído; teste final pendente**. A curadoria ampla anterior permanece preservada.
+Este diretório reúne fontes obtidas e dados criados para o experimento descrito no [protocolo](../gestao/protocolo-experimental.md). Estado atual: **recorte de dois dias preparado, com insumos fixados por hash para piloto de engenharia; desenvolvimento e teste final concluídos no recorte congelado**. A curadoria ampla anterior permanece preservada.
 
 ## Conteúdo disponível
 
@@ -122,7 +122,7 @@ A janela de consulta vai de 26/01/2022 até 27/06/2023. As redações dos arts. 
 
 Os gabaritos passaram por revisão documental assistida por IA, sem revisão humana ou jurídica independente declarada. A decisão é um recorte acadêmico rastreável; não constitui benchmark externamente validado. Os hashes fixam os arquivos para o piloto. Configuração e código foram vinculados ao piloto em `gestao/configuracao-congelada.json`, antes de executar o teste.
 
-Manter gabaritos fora das entradas de recuperação. Os resultados de desenvolvimento estão em `results/`; veja o [relatório empírico](../gestao/resultado-piloto-desenvolvimento.md). O manifesto do dataset preserva o estado histórico de preparação; os manifestos de execução registram o progresso posterior. O notebook de MuSiQue não executa estes quatro comparadores automaticamente.
+Manter gabaritos fora das entradas de recuperação. Os resultados de desenvolvimento e teste estão em `results/`; veja o [relatório de teste final](../gestao/resultado-teste-final.md). O manifesto do dataset preserva o estado histórico de preparação; os manifestos de execução registram o progresso posterior. O notebook de MuSiQue não executa estes quatro comparadores automaticamente.
 
 Da raiz do projeto:
 
@@ -135,4 +135,4 @@ A preparação usa as fontes preservadas; em outra cópia, sincronizar também o
 
 ## Próxima etapa
 
-Executar o teste com os quatro comparadores já integrados e a configuração vinculada ao piloto. O desenvolvimento, a neutralidade e os testes técnicos foram concluídos. A ampliação do corpus e a revisão dos períodos controversos ficam para depois da entrega.
+Redigir o artigo com as tabelas e os casos do teste final concluído. Não alterar estes insumos com base nos resultados; novas experiências deverão ter outro registro e interpretação exploratória. A ampliação do corpus e a revisão dos períodos controversos ficam para depois da entrega.
