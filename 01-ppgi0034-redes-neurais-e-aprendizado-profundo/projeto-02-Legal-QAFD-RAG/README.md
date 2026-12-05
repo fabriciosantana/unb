@@ -6,6 +6,8 @@ Disciplina Redes Neurais e Aprendizado Profundo, UnB, 2026/2.
 
 A definição do escopo está em [proposta-projeto2-qafd-temporal.tex](texto-LaTex/proposta-projeto2-qafd-temporal.tex). O estudo prevê um corpus controlado de dispositivos da legislação federal de licitações, com versões históricas e perguntas multi-hop com data de referência. A comparação principal será entre QAFD-RAG original e Legal-QAFD-RAG, usando Recall@k e acurácia da versão recuperada.
 
+O [plano de execução e redação](PLANO-EXECUCAO-E-REDACAO.md) consolida as etapas, os métodos de comparação, as métricas, os critérios de conclusão e a estrutura prevista do artigo. Os parâmetros operacionais propostos serão fechados no protocolo experimental.
+
 ## Estado atual
 
 - Proposta de pesquisa e bibliografia disponíveis em `texto-LaTex/`.
