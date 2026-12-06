@@ -2,7 +2,7 @@
 
 Data: 05/12/2026 · Versão: 1.4 · Situação: E1–E6 executadas no recorte documentado; primeira versão de E7 redigida e compilada; revisão do autor e E8 pendentes.
 
-**Atualização de prazo:** o autor informou dois dias para entregar. A execução passa a seguir o [recorte de 48 horas e avaliação do progresso](recorte-e-progresso-48h.md) e o [protocolo v0.2](protocolo-experimental.md). As metas de 40–100 unidades, 40 consultas e doze dias abaixo ficam preservadas como planejamento inicial para comparação, não como exigência da execução atual. O núcleo atual tem 29 unidades e 24 consultas; E4 foi integrado e E5 foi executado, com limitações no [relatório de desenvolvimento](resultado-piloto-desenvolvimento.md); E6 também foi concluída no [teste final](resultado-teste-final.md); A primeira versão de E7 está [redigida e compilada em seis páginas](../texto-LaTex/artigo-legal-qafd-rag.tex), com [verificação de redação](redacao-artigo-ars.md). Revisão do autor e E8 permanecem pendentes.
+**Atualização de prazo:** o autor informou dois dias para entregar. A execução passa a seguir o [recorte de 48 horas e avaliação do progresso](recorte-e-progresso-48h.md) e o [protocolo v0.2](protocolo-experimental.md). As metas de 40–100 unidades, 40 consultas e doze dias abaixo ficam preservadas como planejamento inicial para comparação, não como exigência da execução atual. O núcleo atual tem 29 unidades e 24 consultas; E4 foi integrado e E5 foi executado, com limitações no [relatório de desenvolvimento](resultado-piloto-desenvolvimento.md); E6 também foi concluída no [teste final](resultado-teste-final.md); A primeira versão de E7 está [redigida e compilada em sete páginas](../texto-LaTex/artigo-legal-qafd-rag.tex), com [verificação de redação](redacao-artigo-ars.md). Revisão do autor e E8 permanecem pendentes.
 
 Este plano organiza a implementação, a avaliação e a redação do Projeto Individual 2 de Redes Neurais e Aprendizado Profundo, UnB, 2026/2. O escopo é o da [proposta de pesquisa](../texto-LaTex/proposta-projeto2-qafd-temporal.tex), confirmado pelo autor: recuperação de dispositivos normativos em perguntas multi-hop com data de referência, incorporando vigência e relações hierárquicas à difusão do QAFD-RAG.
 
@@ -326,7 +326,7 @@ O calendário é uma proposta de organização, dependente da disponibilidade do
 - [ ] Comparação Q × LTH e controle QF executados e documentados; omissões de comparadores/ablações declaradas.
 - [ ] Mesmos modelos e orçamento de contexto efetivamente aplicados.
 - [ ] Métricas reproduzíveis, falhas visíveis e análise de pelo menos dois casos.
-- [x] Primeira versão do artigo compilada em seis páginas, incluindo figuras e referências; revisão do autor pendente.
+- [x] Primeira versão do artigo compilada em sete páginas, incluindo figuras e referências; revisão do autor pendente.
 - [x] Relatório de uso de IA compilado: duas páginas técnicas e uma declaração pessoal adicional, conforme orientação posterior do docente; conferência/assinatura pendente.
 - [ ] Quatro slides e ensaio de cinco minutos concluídos.
 - [ ] Repositório e instruções citados no artigo, com dependências e versões registradas.
