@@ -313,6 +313,7 @@ QF, porém, apresentou 74,44\% nos dois desfechos principais e contaminação nu
 V obteve o maior suporte completo@5, 55,00\%. Recuperar parte dos suportes em várias consultas pode aumentar Recall sem completar todas as evidências necessárias; as duas métricas devem ser consideradas.
 
 \subsection{Famílias e profundidade do ranking}
+
 O Recall@5 por família está na Tabela~\ref{tab:recallfamilia}. A melhora de LTH sobre Q no desfecho principal concentra-se na família de transição. Para contratos, os métodos em grafo recuperaram apenas metade dos suportes, enquanto V alcançou recuperação completa. Em modalidades ocorreu o inverso: os métodos em grafo completaram os suportes e V não os recuperou nos cinco primeiros resultados. Em âmbito, V também superou os métodos em grafo. A presença de relações explícitas não produz vantagem uniforme.
 
 \begin{table}[t]
@@ -354,6 +355,7 @@ LTH & 80,00 & 80,00 & 70,00\\
 \end{table}
 
 \subsection{Dois casos explicativos}
+
 Na consulta \texttt{T01-transicao-a-1}, datada de 15/03/2023, o suporte requer as redações originais dos arts. 191 e 193, II. Q colocou a redação dada pela MP ao art. 191 em primeiro lugar, embora a redação original também apareça no top 5. Para o art. 193, II, a redação dada pela MP aparece em quinto, e a original, em sexto. O Recall@5 foi 0,5 e a acurácia de versão foi zero, pois a primeira ocorrência de cada alvo no corte correspondia à versão incompatível com a data consultada.
 
 LTH elevou o art. 191 original à primeira posição e o art. 193, II, original à quinta, obtendo 1 nas duas métricas. A redação do art. 191 dada pela MP permaneceu em quarto, resultando em contaminação de 20\% nessa consulta. QF também obteve 1 nos dois desfechos e não incluiu versões incompatíveis. Este é o único caso com aumento de Recall@5 e acurácia de versão de LTH sobre Q entre as 16 perguntas. Não se trata de uma melhora distribuída por diversos eventos temporais.
@@ -361,6 +363,7 @@ LTH elevou o art. 191 original à primeira posição e o art. 193, II, original 
 Na consulta \texttt{T02-bens-a-2}, datada de 15/04/2023, são necessários o art. 20 da Lei nº 14.133 e os arts. 2º e 4º do Decreto nº 10.818. QF colocou o art. 20 em quinto e completou os três suportes. Q e LTH deixaram a unidade em sexto, obtendo Recall@5 de $2/3$. O exemplo mostra que reforçar relações compatíveis não garante promover a lei necessária ao corte escolhido. Sem ablação, não se pode atribuir a regressão apenas ao componente hierárquico.
 
 \subsection{Convergência e consumo observado}
+
 Todas as 48 execuções em grafo do teste atingiram 5.000 iterações sem convergir segundo o critério da implementação. O desenvolvimento já havia apresentado o mesmo comportamento. Os resultados comparam rankings sob orçamento fixo de iterações, e não soluções convergidas. A equivalência neutra confirma a reprodução operacional do código reutilizado, mas não estabelece adequação teórica da configuração nem transfere garantias da formulação publicada.
 
 O teste reutilizou a indexação comum e registrou 25 novas chamadas de seleção de fatos e 23 reutilizações de cache, com 40.381 tokens de entrada e 1.920 de saída nas novas chamadas. O tempo total observado foi de aproximadamente 60 segundos. Esses valores documentam esta execução; não são comparação isolada de latência ou custo entre algoritmos, pois o cache e a ordem de execução influenciam o trabalho realizado.
