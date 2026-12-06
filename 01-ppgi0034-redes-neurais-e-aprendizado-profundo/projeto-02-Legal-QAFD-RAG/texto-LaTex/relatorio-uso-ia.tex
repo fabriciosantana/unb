@@ -20,25 +20,25 @@ Redes Neurais e Aprendizado Profundo — Projeto Individual 2 — 2026/2
 \end{center}
 
 \section*{1. Escopo e ferramentas}
-Este relatório descreve a assistência de inteligência artificial (IA) no desenvolvimento do estudo \textit{Legal-QAFD-RAG: ponderação temporal e hierárquica na recuperação de dispositivos normativos}, incluindo concepção, curadoria, programação, análise, redação do artigo e preparação deste relatório. Distingue os assistentes usados no trabalho acadêmico dos modelos que integraram o experimento. A identificação do modelo conversacional abaixo corresponde à informação registrada pelo autor; o identificador interno dessa sessão não consta nos manifestos experimentais.
+Este relatório descreve a assistência de inteligência artificial (IA) no desenvolvimento do estudo \textit{Legal-QAFD-RAG: ponderação temporal e hierárquica na recuperação de dispositivos normativos}, incluindo concepção, curadoria, programação, análise, redação do artigo e preparação deste relatório. Distingue os assistentes usados no trabalho acadêmico dos modelos que integraram o experimento. 
 
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}X@{}}
 \toprule
 Ferramenta & Uso no projeto e limites\\
 \midrule
-Codex / OpenAI & Assistência conversacional para planejar, consultar fontes, discutir afirmações e métodos, revisar redação, editar arquivos LaTeX e apoiar código e análise. Modelo informado pelo autor: GPT-6-Luna, nível de raciocínio \textit{medium}.\\
+Codex / OpenAI & Assistência conversacional para planejar, consultar fontes, discutir afirmações e métodos, revisar redação, editar arquivos LaTeX e apoiar código e análise. Modelo: GPT-6-Luna, nível de raciocínio \textit{medium}.\\
 ARS-Codex & Fluxo de trabalho acadêmico, versão \texttt{3.24.5+codex.1}; é uma ferramenta de orientação, não um modelo independente. Organizou revisões de literatura, texto científico, citações e declarações.\\
-OpenAI API & O autor selecionou \texttt{gpt-4o-mini}; as respostas da API registraram o snapshot \texttt{gpt-4o-mini-2024-07-18}. Usado para extração de entidades e fatos e seleção/reranqueamento de fatos. Não gerou respostas finais às perguntas do experimento.\\
+OpenAI API & \texttt{gpt-4o-mini}; as respostas da API registraram o snapshot \texttt{gpt-4o-mini-2024-07-18}. Usado para extração de entidades e fatos e seleção/reranqueamento de fatos. Não gerou respostas finais às perguntas do experimento.\\
 Jina-v3 & \texttt{jinaai/jina-embeddings-v3}, revisão \texttt{ab036b023d30b4d1138c4c3bfa9f0c445ab455d6}. Executado localmente para produzir embeddings multilíngues de 1.024 dimensões; sem treinamento adicional ou seleção de adaptador por tarefa.\\
 \bottomrule
 \end{tabularx}
 
 \section*{2. Etapas e atividades apoiadas}
 \begin{itemize}
-\item \textbf{Concepção e protocolo:} discussão da pergunta de pesquisa, do recorte documental, dos comparadores, das métricas, dos controles e da estrutura do artigo. O autor tomou as decisões de escopo e aprovou o protocolo executado.
+\item \textbf{Concepção e protocolo:} discussão da pergunta de pesquisa, do recorte documental, dos comparadores, das métricas, dos controles e da estrutura do artigo. 
 \item \textbf{Fontes e corpus:} apoio à busca e conferência de referências, organização de normas e versões, anotação de relações, elaboração de perguntas, suportes esperados e respostas de referência. A curadoria foi assistida por IA; não houve revisão jurídica independente.
 \item \textbf{Implementação e análise:} apoio à escrita e depuração de código e scripts, integração com o QAFD-RAG, implementação dos fatores, cálculo de métricas, inspeção de rankings e preparação de tabelas e gráficos. Os números reportados foram extraídos dos registros do experimento, não estimados pelo assistente.
-\item \textbf{Redação e apresentação:} revisão iterativa da introdução, trabalhos relacionados, método, desenho experimental, resultados, discussão, conclusão e resumo; ajustes de citações e LaTeX, compilação e redução do artigo a oito páginas. A figura da topologia do grafo foi retirada a pedido do autor; o parágrafo que dependia dela também foi removido.
+\item \textbf{Redação e apresentação:} revisão iterativa da introdução, trabalhos relacionados, método, desenho experimental, resultados, discussão, conclusão e resumo; ajustes de citações e LaTeX e compilação. 
 \end{itemize}
 
 O experimento usou o mesmo modelo de extração e seleção de fatos conforme documentado no artigo, sem geração final de respostas. Os registros contabilizam 75 chamadas novas na etapa de desenvolvimento e 25 no teste; houve também reutilização de cache. Esses totais referem-se às chamadas experimentais registradas e não incluem o diálogo com Codex, cujo consumo completo não está disponível. A execução foi local em CPU; os embeddings foram calculados localmente, enquanto as chamadas à API estão descritas nos manifestos.
@@ -50,12 +50,11 @@ O projeto mantém corpus, perguntas, relações, código, parâmetros congelados
 Foram preservados os resultados desfavoráveis e os limites do desenho: a extensão melhorou dois desfechos sobre Q, mas não superou QF; os ganhos principais concentraram-se em uma consulta; as 48 execuções de difusão no teste atingiram 5.000 iterações sem convergir. Não foram feitas ablações que isolassem os fatores temporal e hierárquico, não houve geração de respostas nem validação jurídica independente. O artigo delimita as conclusões à recuperação no corpus selecionado. Nenhum detector ou declaração gerada por IA é tratado como certificação de originalidade.
 
 \section*{4. Dados fornecidos e proteção}
-As ferramentas tiveram acesso a instruções do autor, normas e outras fontes públicas, perguntas e metadados do experimento, código, resultados e rascunhos do artigo. À API foram enviados textos normativos e dados necessários à extração ou seleção de fatos. O autor informa que não inseriu material sigiloso nem credenciais nos prompts ou artefatos publicados. A revisão documental foi assistida por IA e seus limites estão declarados no artigo. O estudo não envolveu participantes humanos.
+As ferramentas tiveram acesso a instruções, normas e outras fontes públicas, perguntas e metadados do experimento, código, resultados e rascunhos do artigo. À API foram enviados textos normativos e dados necessários à extração ou seleção de fatos. Não houve inserção de material sigiloso nem credenciais nos prompts ou artefatos publicados. A revisão documental foi assistida por IA e seus limites estão declarados no artigo. O estudo não envolveu participantes humanos.
 
 O relatório adota como referência as Portarias CNPq nº 2.664/2026 e nº 3.004/2026, conforme a orientação da disciplina, sem declarar financiamento do projeto pelo CNPq. A obrigação de identificar ferramentas, etapas e finalidades e a responsabilidade pela validação final são tratadas nesses atos.\footnote{Portaria CNPq nº 2.664/2026: \href{https://www.in.gov.br/web/dou/-/portaria-cnpq-n-2.664-de-6-de-marco-de-2026-691779232}{registro no DOU}. Portaria CNPq nº 3.004/2026: \href{https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401}{registro no DOU}.}
 
 \section*{5. Declaração pessoal do autor}
-O texto abaixo é uma declaração pessoal preparada para conferência e assinatura pelo autor. A IA não assina nem atesta as afirmações em nome dele.
 
 \textbf{Ao assinar, declaro que:}
 \begin{enumerate}
