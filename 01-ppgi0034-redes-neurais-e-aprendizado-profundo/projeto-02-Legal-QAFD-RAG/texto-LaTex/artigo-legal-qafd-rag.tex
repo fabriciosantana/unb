@@ -6,9 +6,9 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx,tabularx}
 \usepackage{array}
 \usepackage{xurl}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 \usepackage[alf]{abntex2cite}
-\hypersetup{pdftitle={Legal-QAFD-RAG: ponderação temporal e hierárquica na recuperação de dispositivos normativos},pdfauthor={Fabricio Fernandes Santana}}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=black,urlcolor=black,pdftitle={Legal-QAFD-RAG: ponderação temporal e hierárquica na recuperação de dispositivos normativos},pdfauthor={Fabricio Fernandes Santana}}
 \renewcommand{\IEEEkeywordsname}{Palavras-chave}
 \newcommand{\metodo}{Legal-QAFD-RAG}
 \newcommand{\pp}{pontos percentuais}
@@ -243,7 +243,7 @@ O teste foi executado localmente, em CPU, no ambiente Conda \texttt{qafd-rag}, c
 
 \subsection{Rastreabilidade e evidências da execução}
 
-A Tabela~\ref{tab:evidencias-execucao} relaciona os procedimentos aos artefatos que permitem conferir sua realização. Os dados estão em \path{dataset/}, e as saídas do teste, em \path{results/test-20261205T190656451578Z/}, no repositório indicado na declaração de disponibilidade. O arquivo \path{gestao/configuracao-congelada.json} registra os hashes dos insumos e dos módulos de integração, além da impressão digital da configuração congelada antes do teste. Esses registros documentam a execução e permitem conferir os resultados, mas não substituem a validação jurídica dos gabaritos.
+A Tabela~\ref{tab:evidencias-execucao} relaciona os procedimentos aos artefatos que permitem conferir sua realização. Os dados estão em \path{dataset/}, e as saídas do teste, em \path{results/test-20261205T190656451578Z/}, no repositório identificado na declaração de disponibilidade. O arquivo \path{gestao/configuracao-congelada.json} registra os hashes dos insumos e dos módulos de integração, além da impressão digital da configuração congelada antes do teste. Esses registros documentam a execução e permitem conferir os resultados, mas não substituem a validação jurídica dos gabaritos.
 
 \begin{table}[t]
 \centering
@@ -254,7 +254,7 @@ A Tabela~\ref{tab:evidencias-execucao} relaciona os procedimentos aos artefatos 
 \toprule
 Etapa & Registro e informação verificável\\
 \midrule
-Corpus e consultas & Em \path{dataset/}: \path{corpus.jsonl}, \path{relations.jsonl}, \path{questions-dev.jsonl} e \path{questions-test.jsonl}; textos, versões, relações, datas e suportes anotados.\\[3pt]
+Corpus e consultas & No diretório \path{dataset/} da raiz do repositório: \path{corpus.jsonl}, \path{relations.jsonl}, \path{questions-dev.jsonl} e \path{questions-test.jsonl}; textos, versões, relações, datas e suportes anotados.\\[3pt]
 Construção do grafo & \path{graph-common.pickle} e \path{legal-edge-audit.json}; estrutura do grafo e materialização das relações normativas.\\[3pt]
 Execução & \path{manifest.json}; configuração, modelos, ambiente, hashes e consumo registrado de API.\\[3pt]
 Recuperação e contexto & \path{rankings.jsonl}; método, consulta, ordem dos dispositivos, contexto, tokens, métricas e diagnóstico da difusão.\\[3pt]
@@ -269,11 +269,11 @@ Seja $R_k(q)$ a lista de até $k$ dispositivos-versão distintos recuperados e $
 \begin{equation}
  \operatorname{Recall@}k(q)=\frac{|G(q)\cap R_k(q)|}{|G(q)|}.
 \end{equation}
-SuporteCompleto@$k$ vale 1 se todos os dispositivos-versão do conjunto suficiente estiverem em $R_k(q)$, e 0 caso contrário. A acurácia de versão é calculada por alvo lógico: a primeira versão desse alvo no ranking até $k$ deve pertencer ao conjunto de versões aceitáveis. O alvo não recuperado até $k$ recebe zero; também recebe zero quando sua primeira versão recuperada é incorreta, mesmo que uma versão aceitável apareça depois. A métrica combina a recuperação do dispositivo com a escolha da versão, não medindo exclusivamente a discriminação temporal.
+$\operatorname{SuporteCompleto@}k(q)$ vale 1 se todos os dispositivos-versão do conjunto suficiente estiverem em $R_k(q)$, e 0 caso contrário. A acurácia de versão é calculada por alvo lógico: a primeira versão desse alvo no ranking até $k$ deve pertencer ao conjunto de versões aceitáveis. O alvo não recuperado até $k$ recebe zero; também recebe zero quando sua primeira versão recuperada é incorreta, mesmo que uma versão aceitável apareça depois. A métrica combina a recuperação do dispositivo com a escolha da versão, não medindo exclusivamente a discriminação temporal.
 
-A contaminação temporal é a proporção de dispositivos-versão incompatíveis entre os efetivamente recuperados até $k$, conforme as anotações de data e cenário. A cobertura completa de contexto vale 1 quando todos os suportes estão integralmente presentes no texto montado. Se um ranking estiver vazio, a contaminação é indefinida, e não zero; nenhum método produziu ranking vazio nesta execução.
+A contaminação temporal é a proporção de dispositivos-versão incompatíveis entre os efetivamente recuperados até $k$, conforme as anotações de data e cenário. $\operatorname{CoberturaCompletaContexto}(q)$ vale 1 quando todos os suportes da pergunta $q$ estão integralmente presentes no texto montado, e 0 caso contrário. Se um ranking estiver vazio, a contaminação é indefinida, e não zero; nenhum método produziu ranking vazio nesta execução.
 
-Avaliam-se $k\in\{1,5,10\}$, com Recall@5 e acurácia de versão@5 como desfechos principais. Para cada método e métrica, calcula-se primeiro a média das perguntas dentro de cada família e, em seguida, a média não ponderada entre as cinco famílias de teste, de modo que famílias com tamanhos diferentes tenham o mesmo peso. As diferenças são descritivas e expressas em pontos percentuais. Não se apresentam testes de significância nem intervalos de confiança: o tamanho reduzido do conjunto, a dependência entre perguntas e o uso de uma única semente não sustentam inferências de superioridade geral.
+No conjunto de teste, avaliam-se $k\in\{1,5,10\}$, com Recall@5 e acurácia de versão@5 como desfechos principais. Para cada método e métrica, calcula-se primeiro a média das perguntas dentro de cada família e, em seguida, a média não ponderada entre as cinco famílias de teste, de modo que famílias com tamanhos diferentes tenham o mesmo peso. As diferenças são descritivas e expressas em pontos percentuais. Não se apresentam testes de significância nem intervalos de confiança: o tamanho reduzido do conjunto, a dependência entre perguntas e o uso de uma única semente não sustentam inferências de superioridade geral.
 
 \section{Resultados}
 
@@ -283,7 +283,7 @@ As 64 recuperações foram concluídas sem erro de API ou ranking vazio. Todos o
 
 \begin{table}[t]
 \centering
-\caption{Macro-médias do teste (\%). Versão: acurácia de versão; completo: suporte completo; contam.: contaminação temporal.}
+\caption{Macro-médias do teste, com peso igual por família (\%). Versão: acurácia de versão; completo: suporte completo; contam.: contaminação temporal.}
 \label{tab:principal}
 \setlength{\tabcolsep}{3pt}
 \footnotesize
@@ -306,9 +306,9 @@ LTH & 73,33 & 73,33 & 50,00 & 1,00\\
 \label{fig:principal}
 \end{figure*}
 
-LTH obteve 73,33\% em Recall@5 e acurácia de versão@5, contra 70,83\% e 68,33\% de Q. As diferenças foram de 2,50 e 5,00 \pp, respectivamente. A contaminação caiu de 15,00\% para 1,00\%, e o suporte completo passou de 45,00\% para 50,00\%. Nesse sentido restrito, a intervenção conjunta melhorou o comparador Q.
+LTH obteve 73,33\% em Recall@5 e acurácia de versão@5, contra 70,83\% e 68,33\% de Q. As diferenças foram de 2,50 e 5,00 \pp, respectivamente. A contaminação caiu de 15,00\% para 1,00\%, e o suporte completo passou de 45,00\% para 50,00\%. Descritivamente, LTH superou Q nesses indicadores no recorte avaliado.
 
-QF, porém, apresentou 74,44\% nos dois desfechos principais e contaminação nula. LTH ficou 1,11 ponto abaixo de QF em Recall@5 e acurácia de versão, 3,33 pontos abaixo em suporte completo e 1,00 ponto acima em contaminação. Assim, o ganho sobre Q não demonstra que a ponderação conjunta seja preferível à elegibilidade temporal aplicada antes da difusão.
+QF, porém, apresentou 74,44\% nos dois desfechos principais e contaminação nula. LTH ficou 1,11 ponto percentual abaixo de QF em Recall@5 e acurácia de versão, 3,33 pontos percentuais abaixo em suporte completo e 1,00 ponto percentual acima em contaminação. Assim, o ganho sobre Q não demonstra que a ponderação conjunta seja preferível à elegibilidade temporal aplicada antes da difusão.
 
 V obteve o maior suporte completo@5, 55,00\%. Recuperar parte dos suportes em várias consultas pode aumentar Recall sem completar todas as evidências necessárias; as duas métricas devem ser consideradas.
 
@@ -337,7 +337,7 @@ A ampliação para dez resultados altera a comparação (Tabela~\ref{tab:k10}). 
 
 \begin{table}[t]
 \centering
-\caption{Profundidade do ranking e contexto (macro-médias, \%).}
+\caption{Profundidade do ranking e contexto (macro-médias com peso igual por família de teste, \%).}
 \label{tab:k10}
 \setlength{\tabcolsep}{3.5pt}
 \small
@@ -354,9 +354,9 @@ LTH & 80,00 & 80,00 & 70,00\\
 \end{table}
 
 \subsection{Dois casos explicativos}
-Na consulta \texttt{T01-transicao-a-1}, datada de 15/03/2023, o suporte requer as redações originais dos arts. 191 e 193, II. Q colocou a redação posterior do art. 191 em primeiro lugar e a original do art. 193, II, em sexto. Seu Recall@5 foi 0,5 e a acurácia de versão foi zero: a primeira versão de cada alvo dentro do corte era inadequada.
+Na consulta \texttt{T01-transicao-a-1}, datada de 15/03/2023, o suporte requer as redações originais dos arts. 191 e 193, II. Q colocou a redação dada pela MP ao art. 191 em primeiro lugar, embora a redação original também apareça no top 5. Para o art. 193, II, a redação dada pela MP aparece em quinto, e a original, em sexto. O Recall@5 foi 0,5 e a acurácia de versão foi zero, pois a primeira ocorrência de cada alvo no corte correspondia à versão incompatível com a data consultada.
 
-LTH elevou o art. 191 original à primeira posição e o art. 193, II, original à quinta, obtendo 1 nas duas métricas. Uma versão posterior permaneceu em quarto, resultando em contaminação de 20\% nessa consulta. QF também obteve 1 nos dois desfechos e não incluiu versões incompatíveis. Este é o único caso com aumento de Recall@5 e acurácia de versão de LTH sobre Q entre as 16 perguntas. Não se trata de uma melhora distribuída por diversos eventos temporais.
+LTH elevou o art. 191 original à primeira posição e o art. 193, II, original à quinta, obtendo 1 nas duas métricas. A redação do art. 191 dada pela MP permaneceu em quarto, resultando em contaminação de 20\% nessa consulta. QF também obteve 1 nos dois desfechos e não incluiu versões incompatíveis. Este é o único caso com aumento de Recall@5 e acurácia de versão de LTH sobre Q entre as 16 perguntas. Não se trata de uma melhora distribuída por diversos eventos temporais.
 
 Na consulta \texttt{T02-bens-a-2}, datada de 15/04/2023, são necessários o art. 20 da Lei nº 14.133 e os arts. 2º e 4º do Decreto nº 10.818. QF colocou o art. 20 em quinto e completou os três suportes. Q e LTH deixaram a unidade em sexto, obtendo Recall@5 de $2/3$. O exemplo mostra que reforçar relações compatíveis não garante promover a lei necessária ao corte escolhido. Sem ablação, não se pode atribuir a regressão apenas ao componente hierárquico.
 
@@ -366,6 +366,7 @@ Todas as 48 execuções em grafo do teste atingiram 5.000 iterações sem conver
 O teste reutilizou a indexação comum e registrou 25 novas chamadas de seleção de fatos e 23 reutilizações de cache, com 40.381 tokens de entrada e 1.920 de saída nas novas chamadas. O tempo total observado foi de aproximadamente 60 segundos. Esses valores documentam esta execução; não são comparação isolada de latência ou custo entre algoritmos, pois o cache e a ordem de execução influenciam o trabalho realizado.
 
 \section{Discussão e limitações}
+
 A comparação sustenta a importância de controlar elegibilidade temporal neste recorte, mas não demonstra necessidade de uma intervenção mais complexa na difusão. A melhora de LTH perante Q depende dos parâmetros e do orçamento de iterações utilizados, e não se estende ao controle QF.
 
 A penalização suave oferece uma hipótese para o comportamento observado: reduzir a probabilidade de roteamento não remove candidatos incompatíveis. O caso temporal confirma a permanência de uma versão futura entre os cinco primeiros resultados. O filtro fornece uma garantia operacional de exclusão no universo anotado, enquanto a proposta permite essa presença residual. Isso não torna a filtragem universalmente adequada: intervalos incompletos ou exceções mal anotadas podem excluir evidências necessárias. Aqui, as duas alternativas dependem da mesma curadoria limitada.
