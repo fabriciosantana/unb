@@ -72,10 +72,43 @@ MultiHop-RAG~\cite{tang2024multihoprag} & Perguntas multi-hop associadas a respo
 A proposta distingue-se dos estudos apresentados por incorporar conjuntamente critérios temporais e vínculos entre leis e regulamentos ao roteamento da difusão. A comparação com o QAFD-RAG e com a filtragem temporal permite examinar se essa ponderação oferece benefícios em relação à recuperação sem esses critérios e à restrição prévia aos dispositivos elegíveis. A avaliação tem alcance empírico, limitado ao corpus selecionado, e não implica a transferência das garantias teóricas do QAFD-RAG à extensão. A seção seguinte apresenta o método, incluindo a integração com o código original, a construção do grafo compartilhado e os modelos utilizados.
 
 \section{Método}
-\subsection{Unidade de recuperação e recorte documental}
-A unidade avaliada é um par dispositivo-versão, com identificador estável, texto e metadados de origem. Versões de um mesmo artigo recebem identificadores distintos, mas compartilham a identificação lógica do dispositivo. Os registros incluem norma, artigo ou inciso, fonte, período de validade anotado, cenário de aplicação e relações com outras unidades. A data da consulta é explícita; não se utiliza a data de execução como substituta.
 
-O corpus contém 29 unidades, resumidas na Tabela~\ref{tab:corpus}. Os dispositivos da Lei nº 14.133/2021 cobrem âmbito, princípios, planejamento, bens de consumo, modalidades e transição \cite{brasil2021lei}. O Decreto nº 10.818/2021 oferece relações verificáveis de regulamentação do art. 20 \cite{brasil2021bens}. Foram preservadas as redações originais e as dadas pela Medida Provisória (MP) nº 1.167/2023 para os arts. 191 e 193, II, além das duas redações selecionadas do art. 1º do Decreto nº 10.947/2022.
+O método organiza a avaliação do Legal-QAFD-RAG em torno de um corpus normativo versionado e de perguntas com data de referência explícita. Os textos dos dispositivos são divididos em fragmentos, utilizados na construção do índice vetorial e de um grafo com entidades, conexões extraídas dos textos e relações normativas anotadas. Com esses insumos, são avaliados quatro métodos: recuperação vetorial, QAFD-RAG no grafo comum adaptado, QAFD-RAG com filtragem temporal prévia e Legal-QAFD-RAG com ponderação temporal e hierárquica. As etapas seguintes descrevem a organização do corpus, a construção do grafo, os critérios de ponderação e a montagem do contexto, enquanto o desenho experimental detalha as perguntas, os controles e as métricas.
+
+\subsection{Unidade de recuperação e recorte documental}
+
+A unidade de recuperação e avaliação é uma versão de dispositivo normativo, denominada dispositivo-versão, com identificador próprio, texto e metadados de origem. Redações distintas de um mesmo dispositivo recebem identificadores diferentes, mas permanecem associadas à mesma norma e ao mesmo artigo ou inciso, permitindo reconhecer que representam versões da mesma unidade normativa. Os registros incluem a fonte, o intervalo temporal anotado, as condições de aplicação e as relações com outras unidades. A adequação temporal das versões recuperadas é avaliada em relação à data de referência indicada na pergunta, sem substituí-la pela data de execução do experimento.
+
+A Tabela~\ref{tab:exemplo-dispositivo-versao} apresenta duas unidades reais do corpus: o art. 190 da Lei nº 14.133/2021 e o art. 66 da Lei nº 8.666/1993. São dispositivos de normas distintas, cada um associado à versão textual registrada, e não duas redações do mesmo artigo. O exemplo considera um contrato federal assinado em 2020 sob o regime da Lei nº 8.666/1993 e ainda em execução na data indicada na pergunta. A resposta exige combinar o art. 190, que preserva o regime contratual anterior, com o art. 66, que determina a execução fiel às cláusulas e às normas desse regime~\cite{brasil2021lei,brasil1993licitacoes}. O caso ilustra a recuperação de evidências complementares de leis diferentes.
+
+\begin{table*}[t]
+\centering
+\caption{Exemplo de unidades dispositivo-versão complementares para uma consulta sobre contrato regido pela Lei 8.666/1993, extraídas de \texttt{dataset/corpus.jsonl}. Os trechos são excertos literais dos registros.}
+\label{tab:exemplo-dispositivo-versao}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Campo & Preservação do regime contratual & Execução do contrato no regime anterior\\
+\midrule
+Norma & Lei nº 14.133/2021 & Lei nº 8.666/1993\\[3pt]
+Dispositivo & Art. 190 & Art. 66\\[3pt]
+Identificador da versão & \path{original} & \path{consolidada-coletada}\\[3pt]
+Identificador da unidade & \path{br-lei-14133-2021__art-190__original} & \path{br-lei-8666-1993__art-66__consolidada-coletada}\\[3pt]
+Trecho do texto & ``[\ldots] continuará a ser regido de acordo com as regras previstas na legislação revogada.'' & ``[\ldots] O contrato deverá ser executado fielmente pelas partes, de acordo com as cláusulas avençadas e as normas desta Lei [\ldots]''\\[3pt]
+Início temporal anotado & 01/04/2021 & 22/06/1993\\[3pt]
+Fim temporal exclusivo & Não preenchido (\path{null}) & Não preenchido (\path{null})\\[3pt]
+Janela de uso no experimento & De 26/01/2022 a 27/06/2023, inclusive & De 26/01/2022 a 27/06/2023, inclusive, no regime contratual informado\\[3pt]
+Fonte do registro & Publicação original da Lei nº 14.133/2021~\cite{brasil2021lei} & Texto consolidado coletado da Lei nº 8.666/1993~\cite{brasil1993licitacoes}\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\textwidth}
+\footnotesize
+As datas e os identificadores reproduzem as anotações do corpus. Campos finais não preenchidos não significam vigência indefinida: o uso está restrito à janela documental revisada. As consultas desse cenário têm datas de referência em 15/08/2022 e 15/04/2023 e informam um contrato assinado em 01/06/2020 sob a Lei nº 8.666/1993. O alcance temporal do exemplo é delimitado a seguir.
+\end{minipage}
+\end{table*}
+
+Além de dispositivos complementares de normas distintas, o corpus inclui redações sucessivas de um mesmo dispositivo, permitindo examinar a recuperação da versão pertinente à data consultada. Ao todo, são 29 unidades dispositivo-versão, resumidas na Tabela~\ref{tab:corpus}. Os dispositivos da Lei nº 14.133/2021 cobrem âmbito, princípios, planejamento, bens de consumo, modalidades e transição \cite{brasil2021lei}. O Decreto nº 10.818/2021 regulamenta o art. 20 da Lei nº 14.133/2021, fornecendo uma relação normativa explícita para a construção do grafo~\cite{brasil2021bens}. Foram preservadas as redações originais e as dadas pela Medida Provisória (MP) nº 1.167/2023 para os arts. 191 e 193, II, além das duas redações selecionadas do art. 1º do Decreto nº 10.947/2022.
 
 \begin{table}[t]
 \centering
@@ -88,7 +121,7 @@ Norma e dispositivos & Unidades\\
 \midrule
 Constituição: art. 37, XXI & 1\\
 Lei nº 8.666/1993: arts. 2º e 66 & 2\\
-Lei nº 14.133/2021: arts. 1º, 2º, 5º, 12, 20, 28, 29, 190, 194; duas versões de 191 e 193, II & 13\\
+Lei nº 14.133/2021: arts. 1º, 2º, 5º, 12, 20, 28, 29, 190 e 194; duas versões de cada um dos dispositivos: art. 191 e art. 193, II & 13\\
 Decreto nº 10.818/2021: arts. 1º--6º e 8º & 7\\
 Decreto nº 10.947/2022: duas versões do art. 1º; arts. 5º, 6º, 22 e 24 & 6\\
 \midrule
@@ -97,11 +130,11 @@ Total & 29\\
 \end{tabularx}
 \end{table}
 
-A janela de consulta vai de 26/01/2022 a 27/06/2023. O desenvolvimento inclui a exceção introduzida para os Comandos militares pelo Decreto nº 11.137/2022, publicado em 19/07/2022 \cite{brasil2022decreto}. O teste temporal compara 15/03/2023 e 15/04/2023, antes e depois da MP nº 1.167, de 31/03/2023 \cite{brasil2023mp}. As consultas tratam do regime conhecido na data perguntada, inclusive de prazos futuros previstos na redação então aplicável. Não se substitui essa redação pelo que efetivamente ocorreu depois.
+As datas de referência das consultas estão compreendidas entre 26/01/2022 e 27/06/2023. No conjunto de desenvolvimento, foram incluídas perguntas sobre a exceção introduzida para os Comandos militares pelo Decreto nº 11.137/2022, publicado em 19/07/2022~\cite{brasil2022decreto}. No conjunto de teste, as perguntas sobre transição normativa comparam as datas de 15/03/2023 e 15/04/2023, anteriores e posteriores à MP nº 1.167, de 31/03/2023~\cite{brasil2023mp}. As respostas de referência consideram a redação aplicável à data indicada na pergunta, inclusive quando ela estabelece prazos futuros. Alterações posteriores não são utilizadas para substituir retrospectivamente essa redação.
 
-O encerramento da janela evita depender das alterações posteriores de junho e da discussão sobre perda de eficácia da medida provisória. As questões sobre contratos assinados em 2020 são formuladas antes da revogação geral da Lei nº 8.666/1993. Logo, não demonstram recuperação de normas já revogadas na data consultada. Também não se infere automaticamente que a vigência formal de um dispositivo determine sua incidência sobre qualquer contrato.
+O limite de 27/06/2023 mantém a avaliação anterior à Lei Complementar nº 198, de 28/06/2023, cujo art. 3º alterou o art. 193, II, da Lei nº 14.133/2021~\cite{brasil2023lc198}. Esse recorte também exclui a necessidade de examinar os efeitos da perda de eficácia da MP nº 1.167/2023. As perguntas sobre contratos assinados em 2020 utilizam datas de referência anteriores à revogação geral da Lei nº 8.666/1993; portanto, seus resultados não demonstram recuperação de dispositivos de uma lei já revogada na data consultada. A aplicabilidade ao contrato também não é deduzida apenas da vigência formal do dispositivo, pois depende do regime jurídico informado no cenário da pergunta.
 
-As fontes são documentos oficiais da Câmara e do Senado, acompanhados de identificadores e cópias locais. Identificadores URN (\textit{uniform resource name}) no padrão LexML identificam normas, mas não bastam para provar a redação histórica de um dispositivo. A seleção de versões depende da publicação e dos atos modificadores registrados no manifesto. Divergências editoriais e publicações parciais foram tratadas na curadoria, sem misturar os dados preliminares com o corpus congelado. A revisão documental foi assistida por inteligência artificial (IA) e não contou com validação jurídica independente.
+As fontes são documentos oficiais da Câmara e do Senado, acompanhados de identificadores e cópias locais. As URNs de norma (\textit{uniform resource names}) do padrão LexML registradas no corpus identificam os atos normativos, mas não identificam, por si só, a redação histórica de cada dispositivo. A seleção de versões depende da publicação e dos atos modificadores documentados nos registros de proveniência do corpus. Divergências editoriais e publicações parciais foram tratadas na curadoria, sem misturar os dados preliminares com o corpus congelado. A revisão documental foi assistida por inteligência artificial (IA) e não contou com validação jurídica independente.
 
 \subsection{Índice neural e grafo comum}
 Os textos foram divididos em fragmentos de até 512 tokens, com sobreposição de 64, resultando em 30 fragmentos. Cabeçalhos preservam a ligação com o dispositivo-versão. Jina-v3, modelo de embeddings multilíngues descrito por \citeonline{sturua2024jina}, produz vetores de 1.024 dimensões. Seu carregamento mantém o comportamento e as instruções do pipeline utilizado, sem treinamento ou seleção de adaptadores orientada pelos resultados do teste. A extração de entidades e fatos reutiliza o construtor de grafo upstream com \texttt{gpt-4o-mini}. O grafo inicial contém 221 entidades e 30 passagens, totalizando 251 nós e 817 arestas.
@@ -191,6 +224,27 @@ Contexto & 3.000 tokens; até dez dispositivos\\
 \end{table}
 
 A execução ocorreu localmente, em CPU, no ambiente Conda \texttt{qafd-rag}, com Python 3.10.22. O notebook para Colab é um ponto de entrada do projeto, mas não foi a plataforma deste teste. O checkout upstream foi fixado no commit \texttt{2a3a42c8}; módulos utilizados, configurações e insumos têm hashes registrados. Nove testes de implementação verificam propriedades do adaptador, dos controles e das métricas. As 16 consultas reservadas também passaram pela verificação de equivalência neutra: com fatores 1, o adaptador reproduziu índices e valores do algoritmo upstream até tolerância $10^{-12}$.
+
+\subsection{Rastreabilidade e evidências da execução}
+A Tabela~\ref{tab:evidencias-execucao} relaciona os procedimentos descritos aos artefatos que permitem conferir sua realização. Os arquivos de dados estão em \path{dataset/}, e as saídas do teste em \path{results/test-20261205T190656451578Z/}, no repositório indicado na declaração de disponibilidade. O arquivo \path{gestao/configuracao-congelada.json} registra os hashes dos insumos, do código da integração e da configuração anterior ao teste. Esses registros documentam a execução e permitem conferir os resultados, mas não substituem a validação jurídica dos gabaritos.
+
+\begin{table}[t]
+\centering
+\caption{Evidências documentais e computacionais do experimento. Os arquivos de saída são relativos ao diretório do teste.}
+\label{tab:evidencias-execucao}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Etapa & Registro e informação verificável\\
+\midrule
+Corpus e consultas & Em \path{dataset/}: \path{corpus.jsonl}, \path{relations.jsonl}, \path{questions-dev.jsonl} e \path{questions-test.jsonl}; textos, versões, relações, datas e suportes anotados.\\[3pt]
+Construção do grafo & \path{graph-common.pickle} e \path{legal-edge-audit.json}; estrutura do grafo e materialização das relações normativas.\\[3pt]
+Execução & \path{manifest.json}; configuração, modelos, ambiente, hashes e consumo registrado de API.\\[3pt]
+Recuperação e contexto & \path{rankings.jsonl}; método, consulta, ordem dos dispositivos, contexto, tokens, métricas e diagnóstico da difusão.\\[3pt]
+Conferência das métricas & \path{analysis/audit.json} e tabelas CSV em \path{analysis/}; recálculo das métricas principais, integridade dos arquivos e verificação do congelamento.\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Métricas e agregação}
 Seja $R_k(q)$ a lista de até $k$ unidades distintas recuperadas e $G(q)$ o conjunto suficiente anotado. Neste corpus, há um conjunto suficiente por pergunta. Define-se
