@@ -162,18 +162,18 @@ Sejam $q$ a consulta, $t$ sua data e $s$ o cenário. Na configuração utilizada
  w_Q(u,v\mid q)=w_0(u,v)\,\sigma(u,q)\,\sigma(v,q),
  \label{eq:q}
 \end{equation}
-em que $w_0$ é o peso estrutural e $\sigma$ é a similaridade cosseno reescalada para $[0,1]$. O método conserva as sementes semânticas de entidades e passagens e a seleção de fatos do pipeline. Não se substitui essa rotina por uma busca com suportes conhecidos.
+em que $w_0$ é o peso estrutural e $\sigma(x,q)=(1+\operatorname{sim}_{\cos}(e_x,e_q))/2$ reescala a similaridade cosseno para $[0,1]$, sendo $e_x$ e $e_q$ os embeddings do nó $x$ e da consulta $q$, respectivamente. O pipeline mantém os procedimentos originais de seleção das sementes semânticas (entidades e passagens) e dos fatos, sem consultar os dispositivos de suporte esperados.
 
-A extensão modifica o peso consultado durante o roteamento:
+A extensão incorpora os fatores temporal e hierárquico ao peso de roteamento da transição de $u$ para $v$:
 \begin{equation}
  w_L(u,v\mid q,t,s)=w_Q(u,v\mid q)\,T(v,t,s)\,H(u,v,q,t).
  \label{eq:legal}
 \end{equation}
-Para destinos associados a dispositivos, $T=1$ quando a unidade é elegível segundo os intervalos e o cenário anotados, e $T=\lambda=0{,}1$ quando incompatível. Conectores sem unidade normativa permanecem neutros. A penalização é suave: uma versão inadequada ainda pode aparecer no ranking.
+Para um destino $v$ associado a um dispositivo-versão, $T(v,t,s)=1$ quando a unidade é elegível na data $t$ e no cenário $s$, e $T(v,t,s)=\lambda=0{,}1$ caso contrário. Para nós de conexão sem associação a um dispositivo-versão, $T=1$. Como o fator temporal reduz o peso sem anulá-lo, uma versão incompatível ainda pode aparecer no ranking.
 
-O fator $H$ vale $\beta=1{,}5$ para relação hierárquica anotada, ativa na data e incidente a uma âncora relevante, e vale 1 nos demais casos. As âncoras são as três passagens com maior peso de semente, com desempate determinístico. Não são escolhidas por dispositivos de suporte. A ativação local evita reforçar indiscriminadamente todas as relações normativas do grafo.
+O fator hierárquico $H$ recebe valor $\beta=1{,}5$ quando a aresta representa uma relação hierárquica anotada, está ativa na data da consulta e está ligada a pelo menos uma das âncoras selecionadas; nos demais casos, $H=1$. As âncoras são as três passagens com maior peso de semente semântica, com desempate determinístico. Sua seleção não consulta os dispositivos de suporte esperados. Essa ativação local restringe o reforço às relações próximas das âncoras, em vez de aplicá-lo indiscriminadamente a todas as relações normativas do grafo.
 
-O peso temporal depende do destino. Portanto, embora a topologia seja não direcionada, os pesos efetivos de roteamento podem ser assimétricos. O fluxo destinado a um vizinho considera seu peso relativo à soma dos pesos de vizinhança, com estabilizador numérico $10^{-8}$. A atualização estrutural de acumulação permanece a do algoritmo reutilizado. A intervenção ocorre durante a difusão, e não como reordenação jurídica aplicada ao ranking final. Um fator uniforme em todos os destinos poderia ser cancelado pela normalização; a implementação verifica mudanças relativas nos pesos e no fluxo.
+Como o fator temporal depende do nó de destino, os pesos usados para propagar o fluxo podem diferir entre as transições de $u$ para $v$ e de $v$ para $u$, embora a topologia do grafo seja não direcionada. Em cada etapa, a fração do fluxo enviada de $u$ para um vizinho $v$ é calculada dividindo-se o peso da transição pela soma dos pesos das transições que partem de $u$, acrescida do estabilizador numérico $10^{-8}$. A regra de atualização e acumulação do fluxo segue a implementação do QAFD-RAG. Os fatores são aplicados durante a difusão, sem uma etapa posterior de reordenação do ranking por critérios jurídicos. Como a normalização pode cancelar um fator uniforme entre os destinos, a implementação verifica se a ponderação altera os pesos relativos e o fluxo.
 
 \subsection{Comparadores e montagem do contexto}
 São avaliados quatro métodos. \textbf{V} ordena fragmentos por similaridade vetorial. \textbf{Q} executa QAFD original no grafo comum adaptado, com fatores jurídicos neutros. \textbf{QF} aplica elegibilidade temporal e de cenário antes da seleção de fatos, sementes e difusão. \textbf{LTH} mantém a topologia comum e aplica os fatores de (\ref{eq:legal}).
