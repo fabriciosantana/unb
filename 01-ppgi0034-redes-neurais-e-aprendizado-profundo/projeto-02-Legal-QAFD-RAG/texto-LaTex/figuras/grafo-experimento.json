@@ -1,0 +1,39 @@
+{
+  "purpose": "Illustration of stored topology, not retrieval results or diffusion flows",
+  "source_run": "test-20261205T190656451578Z",
+  "input_sha256": {
+    "graph-common.pickle": "763062e9e2f12f7ebe2542cc3953d0a0abb58df58466f7d98b33ca7958318095",
+    "chunks.json": "d8dc7ec08ee5f477e8afa1fb6601ccf045bce52ac5153b3cebc60be5612edc74",
+    "legal-edge-audit.json": "6c64f1e546ba4580ee627b3a99ffd5e11dcc511297fb68ea2fca062ee3e2523c"
+  },
+  "graph": {
+    "nodes": 251,
+    "edges": 845,
+    "directed": false
+  },
+  "detail": {
+    "nodes": 9,
+    "edges": 17,
+    "unit_ids": [
+      "br-lei-14133-2021__art-20__original",
+      "br-decreto-10818-2021__art-1__original"
+    ],
+    "selected_node_names": [
+      "chunk-d11c7627830105bccbc96fb7f19deb43",
+      "chunk-f86677f0a34f82d481ca56ae767a1c98",
+      "entity-9bd9ab4f65f9e81ccf0586dd8a2e4223",
+      "entity-f6a643c592bd1e15578153c2e2f45a7d",
+      "entity-74c12aaeeae9d5688011ebe90d257cdc",
+      "entity-4ad48104f60c76f09b304ce065c7eae8",
+      "entity-5a49f033125267ddac6b3e14e19c04cd",
+      "entity-d7c570f64d63c8244af3056fcee181d0",
+      "entity-f26385be1b18698e70bf3f948a72a12f"
+    ],
+    "relation_id": "R48-003"
+  },
+  "layout_seed": 42,
+  "label_formatting": {
+    "art  20": "art. 20"
+  },
+  "script_sha256": "4325a97c94d50b88d1c888513d180943145f9736e2f0cb566372a28743685a29"
+}
