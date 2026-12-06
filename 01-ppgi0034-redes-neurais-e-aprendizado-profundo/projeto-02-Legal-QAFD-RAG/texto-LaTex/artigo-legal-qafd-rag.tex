@@ -187,35 +187,36 @@ Os rankings de fragmentos são convertidos em rankings de dispositivos-versão p
 
 \subsection{Perguntas e separação de conjuntos}
 
-O conjunto possui 24 perguntas: oito de desenvolvimento em duas famílias e 16 de teste em cinco famílias (Tabela~\ref{tab:familias}). O desenvolvimento cobre planejamento, âmbito militar e princípios. O teste cobre transição, bens de consumo, contratos, modalidades e âmbito administrativo. A separação por famílias evita colocar simples paráfrases da mesma questão nos dois conjuntos.
+O desenho inclui 24 perguntas: oito no conjunto de desenvolvimento, distribuídas em duas famílias, e 16 no conjunto de teste, distribuídas em cinco famílias (Tabela~\ref{tab:familias}). As famílias de desenvolvimento abordam planejamento, exceção de âmbito militar e princípios; as de teste cobrem transição normativa, bens de consumo, contratos regidos pela Lei nº 8.666/1993, modalidades e critério do pregão, além do âmbito de aplicação. A divisão por famílias busca reduzir o risco de paráfrases de uma mesma questão aparecerem nos dois conjuntos.
 
 \begin{table}[t]
 \centering
-\caption{Famílias de consultas e composição dos suportes.}
+\caption{Distribuição das perguntas por família e conjunto.}
 \label{tab:familias}
 \small
 \begin{tabularx}{\columnwidth}{lXr}
 \toprule
 Conjunto & Família & $n$\\
 \midrule
-Desenv. & D01: planejamento e exceção militar & 6\\
+Desenv. & D01: planejamento e exceção de âmbito militar & 6\\
 Desenv. & D02: princípios & 2\\
 \midrule
-Teste & T01: transição e versões de 191/193, II & 4\\
+Teste & T01: transição e versões dos arts. 191 e 193, II & 4\\
 Teste & T02: lei e regulamento sobre bens & 6\\
-Teste & T03: regime de contratos anteriores & 2\\
+Teste & T03: contratos regidos pela Lei nº 8.666/1993 & 2\\
 Teste & T04: modalidades e critério do pregão & 2\\
 Teste & T05: âmbito de aplicação & 2\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Cada pergunta contém dispositivos de suporte, versões aceitáveis por alvo lógico e um conjunto suficiente de evidências. No teste, 14 questões exigem composição de pelo menos dois dispositivos; duas são factuais. Essa composição define o caráter multietapas operacional do \textit{benchmark}. Não há avaliação da cadeia de raciocínio de uma resposta gerada. As quatro questões temporais do teste derivam do mesmo evento modificador e não representam quatro eventos independentes.
+Cada pergunta está associada a um conjunto suficiente de dispositivos de suporte e a versões aceitáveis para cada alvo lógico. No teste, 14 das 16 perguntas exigem combinar suportes de pelo menos dois dispositivos; as outras duas são factuais. Neste estudo, esse requisito define operacionalmente uma pergunta como \textit{multi-hop}. Não se avaliam a cadeia de raciocínio nem a resposta final de um modelo. As quatro perguntas temporais do teste derivam da alteração introduzida pela MP nº 1.167/2023 e, portanto, não representam quatro eventos independentes.
 
-As perguntas e referências foram construídas por curadoria documental assistida por IA. A separação foi congelada antes do teste, assim como parâmetros, corpus e código. Não houve busca de hiperparâmetros guiada pelo conjunto reservado. Os valores temporais e hierárquicos foram mantidos após o desenvolvimento, mesmo sem vantagem sobre QF nessa etapa. O teste foi executado uma única vez; não foram acrescentados suportes depois de observar os rankings.
+Os enunciados, os conjuntos de suporte e as respostas de referência foram elaborados por curadoria documental assistida por IA. Antes do teste, congelaram-se a separação dos conjuntos, os parâmetros, o corpus e o código. Não houve busca de hiperparâmetros guiada pelo conjunto reservado. Os valores dos fatores temporal e hierárquico foram mantidos após o desenvolvimento, embora LTH não tenha superado QF no conjunto de desenvolvimento. O teste foi executado uma única vez, e nenhum suporte foi acrescentado após a inspeção dos rankings.
 
 \subsection{Controles e execução}
-A Tabela~\ref{tab:config} registra os principais controles. O LLM efetivamente reportado pela API foi \texttt{gpt-4o-mini-2024-07-18}. A revisão do Jina-v3 foi fixada em \texttt{ab036b0} (identificador completo no manifesto). Os métodos em grafo compartilham extrações, embeddings e implementação de seleção de fatos quando aplicável. V utiliza o mesmo índice, sem seleção de fatos pelo LLM. Não há geração final de respostas; por isso, manter o modelo não significa avaliar qualidade de geração sob o mesmo orçamento.
+
+A Tabela~\ref{tab:config} resume os principais controles. O snapshot do LLM reportado pela API foi \texttt{gpt-4o-mini-2024-07-18}. A revisão do Jina-v3 foi fixada em \texttt{ab036b0}; o identificador completo consta no manifesto. Os métodos em grafo compartilham as extrações e os embeddings, além do mesmo procedimento de seleção de fatos quando aplicável. V usa o mesmo índice vetorial, sem reranqueamento de fatos pelo LLM. A geração final de respostas foi desativada; o controle do modelo refere-se às etapas de extração e seleção de fatos.
 
 \begin{table}[t]
 \centering
@@ -228,19 +229,20 @@ Componente & Configuração\\
 \midrule
 Embeddings & Jina-v3; 1.024 dimensões; lote 2\\
 LLM & gpt-4o-mini; temperatura 0; semente 42\\
-Limites do LLM & 2.048 tokens na extração; 512 na seleção\\
+Saída do LLM & Máximo de 2.048 tokens na extração; 512 no reranqueamento de fatos\\
 Difusão & $\alpha=1{,}5$; $\epsilon=0{,}01$; passo 0,2\\
 Execução & 5.000 iterações; semente 42; sem aprimoramentos opcionais\\
 Fatores legais & $\lambda=0{,}1$; $\beta=1{,}5$; três âncoras\\
 Contexto & 3.000 tokens; até dez dispositivos\\
+Geração final & Desativada\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-A execução ocorreu localmente, em CPU, no ambiente Conda \texttt{qafd-rag}, com Python 3.10.22. O notebook para Colab é um ponto de entrada do projeto, mas não foi a plataforma deste teste. O checkout upstream foi fixado no commit \texttt{2a3a42c8}; módulos utilizados, configurações e insumos têm hashes registrados. Nove testes de implementação verificam propriedades do adaptador, dos controles e das métricas. As 16 consultas reservadas também passaram pela verificação de equivalência neutra: com fatores 1, o adaptador reproduziu índices e valores do algoritmo upstream até tolerância $10^{-12}$.
+O teste foi executado localmente, em CPU, no ambiente Conda \texttt{qafd-rag}, com Python 3.10.22. O notebook para Colab é um ponto de entrada do projeto, mas não foi a plataforma usada nesta execução. O checkout upstream foi fixado no commit \texttt{2a3a42c8}; os módulos utilizados, a configuração e os insumos têm hashes registrados. A suíte de nove testes de implementação foi aprovada; ela cobre o adaptador, os controles e as métricas. Nas 16 consultas de teste, a verificação de equivalência neutra confirmou que, com os fatores jurídicos em 1, o adaptador reproduz as ordenações e pontuações da difusão upstream, com tolerância de $10^{-12}$.
 
 \subsection{Rastreabilidade e evidências da execução}
-A Tabela~\ref{tab:evidencias-execucao} relaciona os procedimentos descritos aos artefatos que permitem conferir sua realização. Os arquivos de dados estão em \path{dataset/}, e as saídas do teste em \path{results/test-20261205T190656451578Z/}, no repositório indicado na declaração de disponibilidade. O arquivo \path{gestao/configuracao-congelada.json} registra os hashes dos insumos, do código da integração e da configuração anterior ao teste. Esses registros documentam a execução e permitem conferir os resultados, mas não substituem a validação jurídica dos gabaritos.
+A Tabela~\ref{tab:evidencias-execucao} relaciona os procedimentos aos artefatos que permitem conferir sua realização. Os dados estão em \path{dataset/}, e as saídas do teste, em \path{results/test-20261205T190656451578Z/}, no repositório indicado na declaração de disponibilidade. O arquivo \path{gestao/configuracao-congelada.json} registra os hashes dos insumos e dos módulos de integração, além da impressão digital da configuração congelada antes do teste. Esses registros documentam a execução e permitem conferir os resultados, mas não substituem a validação jurídica dos gabaritos.
 
 \begin{table}[t]
 \centering
@@ -261,15 +263,15 @@ Conferência das métricas & \path{analysis/audit.json} e tabelas CSV em \path{a
 \end{table}
 
 \subsection{Métricas e agregação}
-Seja $R_k(q)$ a lista de até $k$ unidades distintas recuperadas e $G(q)$ o conjunto suficiente anotado. Neste corpus, há um conjunto suficiente por pergunta. Define-se
+Seja $R_k(q)$ a lista de até $k$ dispositivos-versão distintos recuperados e $G(q)$ o conjunto suficiente de suportes anotado para a pergunta $q$. Neste corpus, há um único conjunto suficiente por pergunta. Define-se
 \begin{equation}
  \operatorname{Recall@}k(q)=\frac{|G(q)\cap R_k(q)|}{|G(q)|}.
 \end{equation}
-SuporteCompleto@$k$ vale 1 se todos os suportes estão presentes, e 0 caso contrário. A acurácia de versão avalia cada alvo lógico: a primeira versão recuperada dentro de $k$ deve pertencer às versões aceitáveis. Alvo ausente recebe zero, assim como alvo cuja primeira versão é incorreta, mesmo que a correta apareça depois. A métrica combina, portanto, disponibilidade do dispositivo e escolha de versão; não mede exclusivamente discriminação temporal.
+SuporteCompleto@$k$ vale 1 se todos os dispositivos-versão do conjunto suficiente estiverem em $R_k(q)$, e 0 caso contrário. A acurácia de versão é calculada por alvo lógico: a primeira versão desse alvo no ranking até $k$ deve pertencer ao conjunto de versões aceitáveis. O alvo não recuperado até $k$ recebe zero; também recebe zero quando sua primeira versão recuperada é incorreta, mesmo que uma versão aceitável apareça depois. A métrica combina a recuperação do dispositivo com a escolha da versão, não medindo exclusivamente a discriminação temporal.
 
-A contaminação temporal corresponde à proporção de unidades incompatíveis entre as efetivamente recuperadas até $k$, segundo as anotações de data e cenário. A cobertura completa de contexto exige todos os suportes integralmente presentes no texto montado. Não houve rankings vazios; o protocolo trata esse caso como indefinido para contaminação, sem convertê-lo artificialmente em ausência de erro temporal.
+A contaminação temporal é a proporção de dispositivos-versão incompatíveis entre os efetivamente recuperados até $k$, conforme as anotações de data e cenário. A cobertura completa de contexto vale 1 quando todos os suportes estão integralmente presentes no texto montado. Se um ranking estiver vazio, a contaminação é indefinida, e não zero; nenhum método produziu ranking vazio nesta execução.
 
-Os cortes são $k\in\{1,5,10\}$, com Recall@5 e acurácia de versão@5 como desfechos principais. Para evitar que a família de seis consultas domine a de duas, calcula-se a média dentro de cada família e depois a média entre as cinco famílias de teste. As diferenças são descritivas, em pontos percentuais. Não se apresentam testes de significância ou intervalos de confiança: o recorte pequeno, a dependência entre perguntas e uma única semente não sustentam inferência de superioridade geral.
+Avaliam-se $k\in\{1,5,10\}$, com Recall@5 e acurácia de versão@5 como desfechos principais. Para cada método e métrica, calcula-se primeiro a média das perguntas dentro de cada família e, em seguida, a média não ponderada entre as cinco famílias de teste, de modo que famílias com tamanhos diferentes tenham o mesmo peso. As diferenças são descritivas e expressas em pontos percentuais. Não se apresentam testes de significância nem intervalos de confiança: o tamanho reduzido do conjunto, a dependência entre perguntas e o uso de uma única semente não sustentam inferências de superioridade geral.
 
 \section{Resultados}
 \subsection{Comparação principal}
