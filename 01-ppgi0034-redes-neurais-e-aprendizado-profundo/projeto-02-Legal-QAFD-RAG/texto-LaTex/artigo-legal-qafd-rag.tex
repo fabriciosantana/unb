@@ -216,7 +216,7 @@ Os enunciados, os conjuntos de suporte e as respostas de referência foram elabo
 
 \subsection{Controles e execução}
 
-A Tabela~\ref{tab:config} resume os principais controles. O snapshot do LLM reportado pela API foi \texttt{gpt-4o-mini-2024-07-18}. A revisão do Jina-v3 foi fixada em \texttt{ab036b0}; o identificador completo consta no manifesto. Os métodos em grafo compartilham as extrações e os embeddings, além do mesmo procedimento de seleção de fatos quando aplicável. V usa o mesmo índice vetorial, sem reranqueamento de fatos pelo LLM. A geração final de respostas foi desativada; o controle do modelo refere-se às etapas de extração e seleção de fatos.
+A Tabela~\ref{tab:config} resume os principais controles. A pesquisa adotou o modelo \texttt{gpt-4o-mini}; nas respostas das chamadas, a API registrou a versão utilizada como \texttt{gpt-4o-mini-2024-07-18}. A revisão do Jina-v3 foi fixada em \texttt{ab036b0}; o identificador completo consta no manifesto. Os métodos em grafo reutilizam as mesmas extrações e os mesmos embeddings e, quando aplicável, o mesmo procedimento de reranqueamento de fatos. V usa o índice vetorial compartilhado, sem reranqueamento de fatos pelo LLM. A geração final de respostas foi desativada; portanto, o controle do LLM se aplica à extração e ao reranqueamento de fatos.
 
 \begin{table}[t]
 \centering
@@ -231,17 +231,18 @@ Embeddings & Jina-v3; 1.024 dimensões; lote 2\\
 LLM & gpt-4o-mini; temperatura 0; semente 42\\
 Saída do LLM & Máximo de 2.048 tokens na extração; 512 no reranqueamento de fatos\\
 Difusão & $\alpha=1{,}5$; $\epsilon=0{,}01$; passo 0,2\\
-Execução & 5.000 iterações; semente 42; sem aprimoramentos opcionais\\
-Fatores legais & $\lambda=0{,}1$; $\beta=1{,}5$; três âncoras\\
+Execução & 5.000 iterações; semente 42; recursos opcionais do QAFD desativados\\
+Ponderação proposta & $\lambda=0{,}1$; $\beta=1{,}5$; três âncoras\\
 Contexto & 3.000 tokens; até dez dispositivos\\
 Geração final & Desativada\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-O teste foi executado localmente, em CPU, no ambiente Conda \texttt{qafd-rag}, com Python 3.10.22. O notebook para Colab é um ponto de entrada do projeto, mas não foi a plataforma usada nesta execução. O checkout upstream foi fixado no commit \texttt{2a3a42c8}; os módulos utilizados, a configuração e os insumos têm hashes registrados. A suíte de nove testes de implementação foi aprovada; ela cobre o adaptador, os controles e as métricas. Nas 16 consultas de teste, a verificação de equivalência neutra confirmou que, com os fatores jurídicos em 1, o adaptador reproduz as ordenações e pontuações da difusão upstream, com tolerância de $10^{-12}$.
+O teste foi executado localmente, em CPU, no ambiente Conda \texttt{qafd-rag}, com Python 3.10.22; embora o repositório inclua um notebook para Colab, ele não foi usado nesta execução. O checkout upstream foi fixado no commit \texttt{2a3a42c8}; os módulos utilizados, a configuração e os insumos têm hashes registrados. Os nove testes de implementação foram aprovados e cobrem o adaptador, os controles e as métricas. Nas 16 consultas de teste, a verificação de equivalência neutra confirmou que, com os fatores temporal e hierárquico definidos como 1, o adaptador reproduz as ordenações e pontuações da difusão upstream aplicada ao mesmo grafo comum, com tolerância de $10^{-12}$.
 
 \subsection{Rastreabilidade e evidências da execução}
+
 A Tabela~\ref{tab:evidencias-execucao} relaciona os procedimentos aos artefatos que permitem conferir sua realização. Os dados estão em \path{dataset/}, e as saídas do teste, em \path{results/test-20261205T190656451578Z/}, no repositório indicado na declaração de disponibilidade. O arquivo \path{gestao/configuracao-congelada.json} registra os hashes dos insumos e dos módulos de integração, além da impressão digital da configuração congelada antes do teste. Esses registros documentam a execução e permitem conferir os resultados, mas não substituem a validação jurídica dos gabaritos.
 
 \begin{table}[t]
@@ -263,6 +264,7 @@ Conferência das métricas & \path{analysis/audit.json} e tabelas CSV em \path{a
 \end{table}
 
 \subsection{Métricas e agregação}
+
 Seja $R_k(q)$ a lista de até $k$ dispositivos-versão distintos recuperados e $G(q)$ o conjunto suficiente de suportes anotado para a pergunta $q$. Neste corpus, há um único conjunto suficiente por pergunta. Define-se
 \begin{equation}
  \operatorname{Recall@}k(q)=\frac{|G(q)\cap R_k(q)|}{|G(q)|}.
@@ -274,7 +276,9 @@ A contaminação temporal é a proporção de dispositivos-versão incompatívei
 Avaliam-se $k\in\{1,5,10\}$, com Recall@5 e acurácia de versão@5 como desfechos principais. Para cada método e métrica, calcula-se primeiro a média das perguntas dentro de cada família e, em seguida, a média não ponderada entre as cinco famílias de teste, de modo que famílias com tamanhos diferentes tenham o mesmo peso. As diferenças são descritivas e expressas em pontos percentuais. Não se apresentam testes de significância nem intervalos de confiança: o tamanho reduzido do conjunto, a dependência entre perguntas e o uso de uma única semente não sustentam inferências de superioridade geral.
 
 \section{Resultados}
+
 \subsection{Comparação principal}
+
 As 64 recuperações foram concluídas sem erro de API ou ranking vazio. Todos os contextos respeitaram o limite de tokens e os hashes coincidiram com o congelamento. A Tabela~\ref{tab:principal} e a Fig.~\ref{fig:principal} apresentam os resultados principais.
 
 \begin{table}[t]
