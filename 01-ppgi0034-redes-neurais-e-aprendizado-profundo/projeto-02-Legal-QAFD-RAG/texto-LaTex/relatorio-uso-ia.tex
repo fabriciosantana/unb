@@ -1,98 +1,73 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[brazilian]{babel}
-\usepackage[margin=2cm]{geometry}
+\usepackage[margin=1.7cm,headheight=14pt,includeheadfoot]{geometry}
 \usepackage{lmodern,microtype,booktabs,tabularx,array,enumitem,xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \hypersetup{pdftitle={Relatório de uso de IA — Legal-QAFD-RAG},pdfauthor={Fabricio Fernandes Santana}}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Legal-QAFD-RAG — Relatório de uso de IA}\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
 \setlist{nosep,leftmargin=*}
-\newcommand{\pendente}[1]{\textbf{A confirmar pelo autor:} #1}
+\renewcommand{\arraystretch}{1.04}
 \begin{document}
 \begin{center}
-{\Large\bfseries Relatório de uso de inteligência artificial}\\[4pt]
-{\large Legal-QAFD-RAG}\\[4pt]
-Fabricio Fernandes Santana — PPGI/Universidade de Brasília\\
+{\Large\bfseries Relatório de uso de inteligência artificial}\par
+{\large Legal-QAFD-RAG}\par
+Fabricio Fernandes Santana — PPGI/Universidade de Brasília\par
 Redes Neurais e Aprendizado Profundo — Projeto Individual 2 — 2026/2
 \end{center}
 
-\section*{1. Escopo e identificação das ferramentas}
-Este relatório acompanha o artigo sobre recuperação temporal e hierárquica de dispositivos de contratações públicas. Abrange a concepção, a curadoria, a implementação, a execução documentada em 05/12/2026, a análise e a redação, incluindo a elaboração deste próprio relatório. Distingue assistência ao pesquisador de modelos executados como componentes do experimento. O autor confirmou, em 05/12/2026, ter concluído a revisão humana do código, dados, gabaritos, resultados e referências. Este relatório e a declaração ainda devem ser conferidos e assinados pessoalmente.
+\section*{1. Escopo e ferramentas}
+Este relatório descreve a assistência de inteligência artificial (IA) no desenvolvimento do estudo \textit{Legal-QAFD-RAG: ponderação temporal e hierárquica na recuperação de dispositivos normativos}, incluindo concepção, curadoria, programação, análise, redação do artigo e preparação deste relatório. Distingue os assistentes usados no trabalho acadêmico dos modelos que integraram o experimento. A identificação do modelo conversacional abaixo corresponde à informação registrada pelo autor; o identificador interno dessa sessão não consta nos manifestos experimentais.
 
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm}X}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}X@{}}
 \toprule
-Ferramenta/modelo & Identificação, função e limite do registro\\
+Ferramenta & Uso no projeto e limites\\
 \midrule
-Codex — OpenAI & Assistente utilizado no diálogo e no workspace para planejar, gerar e revisar textos e código, consultar fontes e acionar ferramentas. Modelo informado pelo autor: \textbf{GPT-6-Luna}, nível de raciocínio \textbf{medium}. Essa identificação é declaração do autor; os manifestos do experimento não registram o identificador interno do modelo conversacional.\\[3pt]
-ARS-Codex & Skill de apoio ao fluxo acadêmico, versão \texttt{3.24.5+codex.1}; não é um modelo independente. Orientou planejamento, redação, verificação documental e formatação. Revisões efetuadas pelo mesmo agente não constituem avaliação humana ou revisão cega.\\[3pt]
-OpenAI API & Modelo solicitado: \texttt{gpt-4o-mini}; snapshot retornado e registrado: \texttt{gpt-4o-mini-2024-07-18}. Extração de entidades/fatos e seleção de fatos candidatos durante a recuperação; sem geração final de respostas no experimento jurídico.\\[3pt]
-Jina-v3 & \texttt{jinaai/jina-embeddings-v3}, revisão \path{ab036b023d30b4d1138c4c3bfa9f0c445ab455d6}. Modelo neural executado localmente para embeddings de 1.024 dimensões; lote 2; sem treinamento ou ajuste fino. Não é ferramenta de autoria textual.\\
+Codex / OpenAI & Assistência conversacional para planejar, consultar fontes, discutir afirmações e métodos, revisar redação, editar arquivos LaTeX e apoiar código e análise. Modelo informado pelo autor: GPT-6-Luna, nível de raciocínio \textit{medium}.\\
+ARS-Codex & Fluxo de trabalho acadêmico, versão \texttt{3.24.5+codex.1}; é uma ferramenta de orientação, não um modelo independente. Organizou revisões de literatura, texto científico, citações e declarações.\\
+OpenAI API & O autor selecionou \texttt{gpt-4o-mini}; as respostas da API registraram o snapshot \texttt{gpt-4o-mini-2024-07-18}. Usado para extração de entidades e fatos e seleção/reranqueamento de fatos. Não gerou respostas finais às perguntas do experimento.\\
+Jina-v3 & \texttt{jinaai/jina-embeddings-v3}, revisão \texttt{ab036b023d30b4d1138c4c3bfa9f0c445ab455d6}. Executado localmente para produzir embeddings multilíngues de 1.024 dimensões; sem treinamento adicional ou seleção de adaptador por tarefa.\\
 \bottomrule
 \end{tabularx}
 
-\section*{2. Etapas e finalidades efetivas da assistência}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm}X}
-\toprule
-Etapa & Uso de IA e saída incorporada ao projeto\\
-\midrule
-Concepção e protocolo & Apoio à delimitação da pergunta, seleção de comparadores V/Q/QF/LTH, definição de métricas e recorte viável; redação dos documentos de gestão. Decisões de escopo foram discutidas com o autor.\\[3pt]
-Fontes e gabaritos & Apoio à consulta de fontes oficiais, seleção de versões, anotação de relações e elaboração de perguntas, suportes e respostas de referência. A origem assistida por IA dos gabaritos é uma limitação; não houve validação jurídica independente.\\[3pt]
-Programação e execução & Geração e depuração de coletores, integração Python, fatores de roteamento, métricas, testes, scripts e notebook; acionamento de comandos para executar desenvolvimento e teste com configuração congelada.\\[3pt]
-Análise e comunicação & Apoio à inspeção de rankings e falhas, cálculo por scripts, criação de tabelas e gráficos por código, redação e revisão do artigo em LaTeX, bibliografia e compilação. Os valores empíricos provêm dos arquivos de execução, não de estimativas textuais do assistente.\\
-\bottomrule
-\end{tabularx}
+\section*{2. Etapas e atividades apoiadas}
+\begin{itemize}
+\item \textbf{Concepção e protocolo:} discussão da pergunta de pesquisa, do recorte documental, dos comparadores, das métricas, dos controles e da estrutura do artigo. O autor tomou as decisões de escopo e aprovou o protocolo executado.
+\item \textbf{Fontes e corpus:} apoio à busca e conferência de referências, organização de normas e versões, anotação de relações, elaboração de perguntas, suportes esperados e respostas de referência. A curadoria foi assistida por IA; não houve revisão jurídica independente.
+\item \textbf{Implementação e análise:} apoio à escrita e depuração de código e scripts, integração com o QAFD-RAG, implementação dos fatores, cálculo de métricas, inspeção de rankings e preparação de tabelas e gráficos. Os números reportados foram extraídos dos registros do experimento, não estimados pelo assistente.
+\item \textbf{Redação e apresentação:} revisão iterativa da introdução, trabalhos relacionados, método, desenho experimental, resultados, discussão, conclusão e resumo; ajustes de citações e LaTeX, compilação e redução do artigo a oito páginas. A figura da topologia do grafo foi retirada a pedido do autor; o parágrafo que dependia dela também foi removido.
+\end{itemize}
+
+O experimento usou o mesmo modelo de extração e seleção de fatos conforme documentado no artigo, sem geração final de respostas. Os registros contabilizam 75 chamadas novas na etapa de desenvolvimento e 25 no teste; houve também reutilização de cache. Esses totais referem-se às chamadas experimentais registradas e não incluem o diálogo com Codex, cujo consumo completo não está disponível. A execução foi local em CPU; os embeddings foram calculados localmente, enquanto as chamadas à API estão descritas nos manifestos.
 
 \newpage
-\section*{3. Rastreabilidade e verificação dos resultados}
-O projeto preserva corpus, perguntas, relações, código, configuração, testes e hashes. Evidências: \path{gestao/configuracao-congelada.json}, \path{gestao/upstream-lock.json}, \path{gestao/redacao-artigo-ars.md} e manifestos em \path{results/dev-20261205T130608389528Z/} e \path{results/test-20261205T190656451578Z/}.
+\section*{3. Conferência, rastreabilidade e limites}
+O projeto mantém corpus, perguntas, relações, código, parâmetros congelados, hashes, rankings e resultados em arquivos reproduzíveis. Nove testes técnicos foram aprovados; a equivalência neutra foi verificada nas 16 perguntas de teste, e as métricas foram recalculadas a partir dos rankings. Os contextos respeitaram o limite estabelecido. Esses controles verificam aspectos computacionais, mas não certificam a correção jurídica dos gabaritos.
 
-As chamadas novas registradas foram 75 no desenvolvimento (52.078 tokens de entrada e 7.305 de saída) e 25 no teste (40.381 de entrada e 1.920 de saída). Respostas reutilizadas de cache são identificadas separadamente. Esses totais não incluem o uso conversacional do Codex nem explorações anteriores, cujo consumo completo não está disponível. Não representam custo individual de cada comparador.
+Foram preservados os resultados desfavoráveis e os limites do desenho: a extensão melhorou dois desfechos sobre Q, mas não superou QF; os ganhos principais concentraram-se em uma consulta; as 48 execuções de difusão no teste atingiram 5.000 iterações sem convergir. Não foram feitas ablações que isolassem os fatores temporal e hierárquico, não houve geração de respostas nem validação jurídica independente. O artigo delimita as conclusões à recuperação no corpus selecionado. Nenhum detector ou declaração gerada por IA é tratado como certificação de originalidade.
 
-Foram realizadas checagens automatizadas de código, neutralidade do adaptador, integridade por hashes, métricas recalculadas a partir dos rankings e respeito ao teto de 3.000 tokens. Nove testes técnicos passaram e as 16 consultas de teste passaram pela equivalência neutra com o algoritmo upstream. Na redação, houve conferência documental assistida das referências centrais, compilação e inspeção visual automatizada. \textbf{Esses procedimentos não substituem a leitura e a validação final pelo autor.}
+\section*{4. Dados fornecidos e proteção}
+As ferramentas tiveram acesso a instruções do autor, normas e outras fontes públicas, perguntas e metadados do experimento, código, resultados e rascunhos do artigo. À API foram enviados textos normativos e dados necessários à extração ou seleção de fatos. O autor informa que não inseriu material sigiloso nem credenciais nos prompts ou artefatos publicados. A revisão documental foi assistida por IA e seus limites estão declarados no artigo. O estudo não envolveu participantes humanos.
 
-Os resultados desfavoráveis foram mantidos: LTH melhorou dois desfechos sobre Q, mas não superou QF; todas as 48 execuções de difusão no teste atingiram 5.000 iterações sem convergir. Não houve geração final de respostas, ablações temporal/hierárquica isoladas ou revisão jurídica independente. Fixtures artificiais foram usadas somente em testes técnicos, separadas dos resultados empíricos. O relatório não declara originalidade certificada por detector de plágio ou validação científica pela própria IA.
+O relatório adota como referência as Portarias CNPq nº 2.664/2026 e nº 3.004/2026, conforme a orientação da disciplina, sem declarar financiamento do projeto pelo CNPq. A obrigação de identificar ferramentas, etapas e finalidades e a responsabilidade pela validação final são tratadas nesses atos.\footnote{Portaria CNPq nº 2.664/2026: \href{https://www.in.gov.br/web/dou/-/portaria-cnpq-n-2.664-de-6-de-marco-de-2026-691779232}{registro no DOU}. Portaria CNPq nº 3.004/2026: \href{https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401}{registro no DOU}.}
 
-\section*{4. Informações fornecidas e proteção de dados}
-O assistente teve acesso a instruções do autor, textos acadêmicos publicados, normas públicas, arquivos e caminhos do projeto, código, resultados e rascunhos próprios. A API do experimento recebeu textos normativos, perguntas e candidatos a fatos. Jina-v3 produziu embeddings localmente em CPU.
+\section*{5. Declaração pessoal do autor}
+O texto abaixo é uma declaração pessoal preparada para conferência e assinatura pelo autor. A IA não assina nem atesta as afirmações em nome dele.
 
-Credenciais foram carregadas de configuração local, sem inclusão de seus valores em prompts ou artefatos publicados. O autor informou não ter enviado material sigiloso. Não há auditoria integral dos diálogos anteriores ou comprovação dos planos, retenção e configurações de privacidade das contas; não se presume sigilo por uso de plano pago ou execução totalmente local. Identificação do autor e nomes bibliográficos públicos podem constar dos textos; não se declara ausência absoluta de dados pessoais em todo o histórico.
-
-\section*{5. Referência normativa e situação da declaração}
-Adotam-se as Portarias CNPq nº 2.664/2026 e nº 3.004/2026 como referência de integridade, em atendimento à orientação da disciplina. A primeira é de 06/03 e foi publicada em 11/03/2026; a segunda é de 16/11 e foi publicada em 18/11/2026. A obrigação de identificar ferramenta, fase e finalidade está no art. 4º da Portaria nº 3.004; a validação final pelo autor, no art. 6º. A incidência normativa depende do âmbito definido pelos atos; esta adoção não afirma financiamento do projeto pelo CNPq.
-
-\textbf{Fontes consultadas em 05/12/2026:} Portaria nº 2.664, DOU de 11/03/2026, seção 1, p.~4 (\href{https://www.in.gov.br/web/dou/-/portaria-cnpq-n-2.664-de-6-de-marco-de-2026-691779232}{registro oficial}; \href{https://psto.unb.br/wp-content/uploads/2026/04/PORTARIA-CNPq-No-2.664-DE-6-DE-MARCO-DE-2026-PORTARIA-CNPq-No-2.664-DE-6-DE-MARCO-DE-2026-DOU-Imprensa-Nacional.pdf}{cópia institucional UnB}); Portaria nº 3.004, DOU de 18/11/2026, edição 217-A, seção 1, Extra A, p.~1 (\href{https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401}{registro oficial}; \href{https://sigaa.ufrn.br/sigaa/downloadArquivoPublico?idProducao=19560944&key=8f592556f3b2d252806d7477092d5786}{cópia institucional UFRN}). Os registros diretos do DOU não responderam ao acesso automatizado; a leitura foi feita nas cópias institucionais.
-
-\newpage
-\section*{Declaração de uso de inteligência artificial generativa}
-\begin{center}
-\textbf{DECLARAÇÃO PESSOAL PARA ASSINATURA DO AUTOR}\\
-Em observância às Portarias CNPq nº 2.664/2026 e nº 3.004/2026
-\end{center}
-\textbf{Registro:} o autor informou nesta sessão o modelo utilizado, a conclusão da revisão humana e a ausência de envio de material sigiloso. A presente declaração foi elaborada com auxílio de IA e deverá ser conferida e assinada pessoalmente. Não contém assinatura produzida ou simulada pelo assistente.
-
-\textbf{Obra:} Legal-QAFD-RAG: ponderação temporal e hierárquica na recuperação de dispositivos normativos; artigo, relatório de IA e artefatos associados do Projeto Individual 2.
-
-Para fins de transparência e integridade científica, declaro que ferramentas de inteligência artificial foram utilizadas nas etapas descritas neste relatório:
+\textbf{Ao assinar, declaro que:}
 \begin{enumerate}
-\item \textbf{Ferramentas e versões:} Codex/OpenAI, modelo \textbf{GPT-6-Luna}, raciocínio \textbf{medium}, conforme identificação informada por mim; skill ARS-Codex, versão \texttt{3.24.5+codex.1}; API OpenAI com \texttt{gpt-4o-mini-2024-07-18}; e Jina-v3 na revisão registrada no inventário. A identificação do modelo conversacional é declaração pessoal; os snapshots dos modelos do experimento estão documentados nos manifestos. Nas explorações anteriores de MuSiQue, os logs fornecidos no diálogo também registram tentativas com \texttt{gpt-5-nano} (erro de temperatura), \texttt{gpt-oss-120b} no endpoint OpenAI (modelo indisponível), \texttt{nvidia/NV-Embed-v2} (memória insuficiente) e \texttt{openai-small} (falha de autenticação). Essas tentativas não compõem os resultados jurídicos; seus snapshots efetivos não estão documentados.
-\item \textbf{Etapas e finalidade:} apoio à concepção e ao protocolo; consulta e organização de fontes; seleção de dispositivos e versões; elaboração de perguntas, respostas de referência e suportes; geração e depuração de código e testes; execução assistida e análise de resultados; produção de gráficos e tabelas por código; estruturação, redação, revisão e compilação do artigo e deste relatório. No sistema experimental, extração e seleção de fatos por LLM e representação vetorial por Jina-v3, sem treinamento adicional ou geração final de respostas.
+\item As ferramentas, versões, etapas e finalidades de uso de IA estão descritas neste relatório; conferi o inventário e acrescentarei qualquer uso relevante que esteja faltando.
+\item Revisei pessoalmente o conteúdo incorporado, as fontes, os dados, o código, os gabaritos, os resultados e as interpretações, e assumo responsabilidade pela versão final. A revisão não equivale a validação jurídica independente.
+\item Não inseri em ferramentas material sigiloso ou confidencial, material inédito de terceiros ou documentos recebidos para avaliação por pares. Revisei também o tratamento de eventuais dados pessoais conforme as salvaguardas aplicáveis.
+\item Nenhuma ferramenta ou modelo de IA figura como autor ou coautor. Não apresento conteúdo produzido por IA como se tivesse sido elaborado exclusivamente por mim.
 \end{enumerate}
 
-\textbf{Termo de responsabilidade e integridade. Ao assinar, atesto que:}
-\begin{enumerate}
-\item Nenhum sistema ou ferramenta de IA figura como autor ou coautor desta obra. O uso de IA está identificado, sem apresentar sua produção como conteúdo produzido exclusivamente por uma pessoa.
-\item Concluí pessoalmente a revisão do conteúdo adotado, a verificação dos fatos e referências, a inspeção do código e dos resultados e a validação científica compatível com o escopo declarado. A validação final não foi delegada a ferramenta de IA. As limitações do estudo, inclusive a ausência de revisão jurídica independente, permanecem explicitadas.
-\item Conferi as informações fornecidas às plataformas e confirmo que não inseri conteúdo sujeito a sigilo, confidencialidade ou restrição de acesso, material inédito de terceiros ou documentos recebidos para avaliação por pares. O tratamento de eventuais dados pessoais observou a legislação e as salvaguardas aplicáveis. Ressalvas ou ocorrências, se existentes, devem ser registradas antes da assinatura: \underline{\hspace{3cm}}.
-\item Assumo integral responsabilidade ética, técnica e legal pela originalidade, precisão, referências, códigos, resultados e integridade do conteúdo incorporado ao trabalho, observadas as limitações declaradas. Não utilizo checagens automatizadas como substituição dessa responsabilidade.
-\item Conferi e complementei este inventário quanto a outras ferramentas, modelos ou usos não registrados: \underline{\hspace{5cm}}.
-\end{enumerate}
-
-\textbf{Local e data da assinatura:} \underline{\hspace{10cm}}\\[14pt]
+\vspace{\baselineskip}
+Brasília, 7 de dezembro de 2026.\\[2\baselineskip]
 \rule{10cm}{0.4pt}\\
-Fabricio Fernandes Santana\\
+\textbf{Fabricio Fernandes Santana}\par
 Programa de Pós-Graduação em Informática — Universidade de Brasília
 \end{document}
