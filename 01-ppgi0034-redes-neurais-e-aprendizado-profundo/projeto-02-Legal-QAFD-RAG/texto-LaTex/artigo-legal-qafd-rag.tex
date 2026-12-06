@@ -4,6 +4,7 @@
 \usepackage[brazilian]{babel}
 \usepackage[nopatch=footnote]{microtype}
 \usepackage{amsmath,amssymb,booktabs,graphicx,tabularx}
+\usepackage{array}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage[alf]{abntex2cite}
@@ -39,13 +40,36 @@ As contribuições do estudo compreendem um mecanismo de ponderação temporal e
 
 \section{Trabalhos relacionados}
 
-O QAFD-RAG apresenta pesos dependentes da consulta e difusão para explorar conexões do grafo, sem ajuste adicional dos modelos neurais. O artigo estabelece garantias sob condições de sua formulação e avalia recuperação em diferentes tarefas \cite{zhou2026qafdrag}. Este trabalho reutiliza componentes de sua implementação \texttt{passage-entity}, mas acrescenta anotações jurídicas ao grafo e modifica pesos de roteamento. Por isso, o comparador aqui denominado original é operacional: executa a rotina upstream no grafo comum adaptado. Não constitui reprodução integral dos benchmarks publicados, nem transferência das garantias para a extensão.
+Este trabalho fundamenta-se principalmente nos artigos \textit{Query-Aware Flow Diffusion for Graph-Based RAG with Retrieval Guarantees}~\cite{zhou2026qafdrag} e \textit{When to use Graphs in RAG: A Comprehensive Analysis for Graph Retrieval-Augmented Generation}~\cite{xiang2026graphragbench}, publicados na \textit{International Conference on Learning Representations} (ICLR 2026). Referências complementares sobre recuperação multi-hop e aplicabilidade temporal de evidências jurídicas também fundamentam a pesquisa~\cite{tang2024multihoprag,yao2026lawinforce}.
 
-O GraphRAG-Bench organiza uma avaliação de construção, recuperação e geração em tarefas distintas, mostrando que o uso de grafos deve ser examinado conforme a tarefa, em comparação com alternativas sem grafo \cite{xiang2026graphragbench}. Essa perspectiva motiva a inclusão da recuperação vetorial e a análise de diferentes cortes do ranking. Neste estudo, a combinação de dispositivos define uma tarefa de composição de evidências; isso não equivale a demonstrar raciocínio jurídico multietapas pelo modelo de linguagem.
+\citeonline{zhou2026qafdrag} apresentam o QAFD-RAG, que combina a estrutura do grafo com a afinidade semântica em relação à consulta para ponderar arestas e orientar a difusão de fluxo. O método dispensa treinamento adicional dos modelos neurais e estabelece garantias de recuperação sob as condições de sua formulação.
 
-A representação neural utiliza Jina-v3, modelo de embeddings multilíngues com adaptação por tarefa descrito por \citeonline{sturua2024jina}. A execução mantém o comportamento de carregamento e as instruções do pipeline utilizado, sem treinamento ou seleção de adaptadores orientada pelos resultados do teste. O papel do modelo é produzir o espaço semântico compartilhado entre os comparadores.
+\citeonline{xiang2026graphragbench} apresentam o GraphRAG-Bench, que avalia construção de grafos, recuperação e geração em tarefas distintas. Os resultados mostram que os benefícios dos grafos dependem do cenário de uso e devem ser examinados em comparação com alternativas sem grafo.
 
-A proposta operacionaliza data e relações normativas dentro da difusão. Seu alcance é empírico e restrito ao corpus, sem reivindicar prioridade de novidade na literatura de recuperação jurídica.
+Entre as referências complementares, o MultiHop-RAG associa perguntas a respostas e evidências de suporte, permitindo examinar separadamente recuperação e resposta~\cite{tang2024multihoprag}.
+
+No domínio jurídico, \citeonline{yao2026lawinforce} distinguem a identificação de evidência tematicamente pertinente da recuperação de uma versão válida na data de referência e suficiente para sustentar a resposta. Os autores apresentam um \textit{benchmark} de regulamentos norte-americanos versionados e o recuperador AuthorityFirst-RAG, que separa identificação da autoridade normativa, delimitação temporal e ordenação dos suportes.
+
+A Tabela~\ref{tab:contribuicoes-relacionados} sintetiza os aspectos centrais dos estudos apresentados e suas contribuições para o desenvolvimento do Legal-QAFD-RAG e para o desenho de sua avaliação.
+
+\begin{table*}[t]
+\centering
+\caption{Síntese dos estudos relacionados e de suas contribuições para a pesquisa.}
+\label{tab:contribuicoes-relacionados}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Estudo & Aspecto central & Contribuição para esta pesquisa\\
+\midrule
+QAFD-RAG~\cite{zhou2026qafdrag} & Difusão de fluxo orientada à consulta. & Base algorítmica da extensão dos pesos de roteamento e do comparador QAFD-RAG.\\[3pt]
+GraphRAG-Bench~\cite{xiang2026graphragbench} & Avaliação de construção, recuperação e geração em tarefas distintas. & Fundamentação da comparação com recuperação vetorial e da distinção entre resultados de recuperação e de geração.\\[3pt]
+MultiHop-RAG~\cite{tang2024multihoprag} & Perguntas multi-hop associadas a respostas e evidências de suporte. & Referência para a organização de perguntas com conjuntos de dispositivos de suporte e para a avaliação de sua recuperação.\\[3pt]
+\citeonline{yao2026lawinforce} & Recuperação de versões normativas válidas na data de referência. & Fundamentação da avaliação da adequação temporal das evidências e da versão recuperada.\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+A proposta distingue-se dos estudos apresentados por incorporar conjuntamente critérios temporais e vínculos entre leis e regulamentos ao roteamento da difusão. A comparação com o QAFD-RAG e com a filtragem temporal permite examinar se essa ponderação oferece benefícios em relação à recuperação sem esses critérios e à restrição prévia aos dispositivos elegíveis. A avaliação tem alcance empírico, limitado ao corpus selecionado, e não implica a transferência das garantias teóricas do QAFD-RAG à extensão. A seção seguinte apresenta o método, incluindo a integração com o código original, a construção do grafo compartilhado e os modelos utilizados.
 
 \section{Método}
 \subsection{Unidade de recuperação e recorte documental}
@@ -80,7 +104,7 @@ O encerramento da janela evita depender das alterações posteriores de junho e 
 As fontes são documentos oficiais da Câmara e do Senado, acompanhados de identificadores e cópias locais. Identificadores URN (\textit{uniform resource name}) no padrão LexML identificam normas, mas não bastam para provar a redação histórica de um dispositivo. A seleção de versões depende da publicação e dos atos modificadores registrados no manifesto. Divergências editoriais e publicações parciais foram tratadas na curadoria, sem misturar os dados preliminares com o corpus congelado. A revisão documental foi assistida por inteligência artificial (IA) e não contou com validação jurídica independente.
 
 \subsection{Índice neural e grafo comum}
-Os textos foram divididos em fragmentos de até 512 tokens, com sobreposição de 64, resultando em 30 fragmentos. Cabeçalhos preservam a ligação com o dispositivo-versão. Jina-v3 produz vetores de 1.024 dimensões. A extração de entidades e fatos reutiliza o construtor de grafo upstream com \texttt{gpt-4o-mini}. O grafo inicial contém 221 entidades e 30 passagens, totalizando 251 nós e 817 arestas.
+Os textos foram divididos em fragmentos de até 512 tokens, com sobreposição de 64, resultando em 30 fragmentos. Cabeçalhos preservam a ligação com o dispositivo-versão. Jina-v3, modelo de embeddings multilíngues descrito por \citeonline{sturua2024jina}, produz vetores de 1.024 dimensões. Seu carregamento mantém o comportamento e as instruções do pipeline utilizado, sem treinamento ou seleção de adaptadores orientada pelos resultados do teste. A extração de entidades e fatos reutiliza o construtor de grafo upstream com \texttt{gpt-4o-mini}. O grafo inicial contém 221 entidades e 30 passagens, totalizando 251 nós e 817 arestas.
 
 As 28 anotações normativas geram 29 materializações no grafo. Como uma se sobrepõe a uma conexão existente, o grafo comum passa a ter 845 arestas. A mesma topologia anotada é disponibilizada a Q e LTH; somente LTH interpreta os fatores jurídicos no roteamento. Assim, a comparação não atribui à ponderação uma vantagem causada simplesmente pela presença de arestas exclusivas.
 
@@ -139,7 +163,7 @@ Teste & T05: âmbito de aplicação & 2\\
 \end{tabularx}
 \end{table}
 
-Cada pergunta contém dispositivos de suporte, versões aceitáveis por alvo lógico e um conjunto suficiente de evidências. No teste, 14 questões exigem composição de pelo menos dois dispositivos; duas são factuais. Essa composição define o caráter multietapas operacional do benchmark. Não há avaliação da cadeia de raciocínio de uma resposta gerada. As quatro questões temporais do teste derivam do mesmo evento modificador e não representam quatro eventos independentes.
+Cada pergunta contém dispositivos de suporte, versões aceitáveis por alvo lógico e um conjunto suficiente de evidências. No teste, 14 questões exigem composição de pelo menos dois dispositivos; duas são factuais. Essa composição define o caráter multietapas operacional do \textit{benchmark}. Não há avaliação da cadeia de raciocínio de uma resposta gerada. As quatro questões temporais do teste derivam do mesmo evento modificador e não representam quatro eventos independentes.
 
 As perguntas e referências foram construídas por curadoria documental assistida por IA. A separação foi congelada antes do teste, assim como parâmetros, corpus e código. Não houve busca de hiperparâmetros guiada pelo conjunto reservado. Os valores temporais e hierárquicos foram mantidos após o desenvolvimento, mesmo sem vantagem sobre QF nessa etapa. O teste foi executado uma única vez; não foram acrescentados suportes depois de observar os rankings.
 
