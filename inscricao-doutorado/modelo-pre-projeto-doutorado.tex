@@ -1,0 +1,81 @@
+% Compile com XeLaTeX ou LuaLaTeX e a fonte Times New Roman instalada.
+\documentclass[12pt,a4paper]{article}
+\usepackage[brazil]{babel}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[left=3cm,top=3cm,right=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{csquotes}
+\usepackage{titlesec}
+\usepackage[backend=biber,style=abnt]{biblatex}
+\addbibresource{referencias-rag-pronunciamentos-estudo.bib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=black]{hyperref}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{\MakeUppercase}
+\pagestyle{empty}
+
+\begin{document}
+\begin{titlepage}
+\begin{center}
+\textbf{PROGRAMA DE PÓS-GRADUAÇÃO EM INFORMÁTICA}
+\end{center}
+
+Nome: Fabricio Fernandes Santana\\
+CPF: 088.777.757-00
+
+\vspace{1.5cm}
+\begin{center}
+\textbf{Proposta de Projeto de Pesquisa}
+\end{center}
+
+Título: Geração aumentada por recuperação com evidências rastreáveis: métodos e avaliação em pronunciamentos parlamentares\\[0.5cm]
+Linha de Pesquisa: Fundamentos e Métodos de Computação\\[0.5cm]
+Área de Pesquisa: Inteligência Artificial
+\end{titlepage}
+\pagestyle{plain}
+\pagenumbering{arabic}
+
+% Limite: cinco páginas após a capa, incluindo referências e complementos.
+% As páginas após a capa não devem identificar o autor.
+\section{Introdução}
+O avanço dos modelos de linguagem ampliou as possibilidades de acesso a acervos documentais por meio de perguntas em linguagem natural. Nesse contexto, a geração aumentada por recuperação (\textit{retrieval-augmented generation} -- RAG) combina a recuperação de informações em fontes externas com a geração de respostas~\cite{lewis2020rag,gao2024ragsurvey}. A disponibilidade de documentos no contexto do modelo, entretanto, não garante que as afirmações geradas sejam sustentadas pelos trechos recuperados nem que suas fontes sejam corretamente identificadas.
+
+Esse desafio se torna particularmente relevante em perguntas que exigem relacionar evidências distribuídas entre diferentes documentos~\cite{tang2024multihoprag}. Nos pronunciamentos parlamentares, uma resposta pode reunir falas de distintos autores e períodos; por isso, além da pertinência temática, é necessário preservar o vínculo entre cada afirmação e o respectivo trecho, parlamentar e data. Estudos sobre os discursos no Senado Federal apontam a diversidade de usos, formatos e complexidade textual desse acervo~\cite{blanco2025plenarioPalanqueEstudio,blanco2026letrasGraudas}.
+
+Diante desse cenário, esta pesquisa parte da seguinte pergunta: \textit{como métodos de recuperação e geração que preservam vínculos entre afirmações e evidências afetam a cobertura das evidências e a correção de sua atribuição em respostas a perguntas sobre múltiplos pronunciamentos do Senado Federal?}
+
+\section{Justificativa}
+A pesquisa sobre discursos parlamentares compreende diferentes formas de utilização desses registros~\cite{skubicFiser2024discourseReview}. Ampliar seu acesso por meio de RAG exige, portanto, mais do que produzir respostas fluentes: exige permitir que o usuário examine de onde vieram as informações e em que contexto foram apresentadas. Uma atribuição incorreta de autoria ou data pode comprometer a interpretação mesmo quando os trechos recuperados tratam do tema consultado.
+
+Estudos preliminares com discursos da 56\textordfeminine{} Legislatura já exploraram recuperação vetorial e avaliação automatizada. Em um piloto de 32 perguntas, foram registrados indícios de risco de mistura de autores; contudo, não houve avaliação humana independente nem comparação controlada entre recuperadores. Esses registros não comprovam erros em todas as respostas, mas indicam a pertinência de investigar a rastreabilidade mediante evidências anotadas e avaliação independente.
+
+\section{Objetivos}
+O objetivo geral é investigar métodos de RAG que preservem vínculos rastreáveis entre afirmações e evidências, utilizando pronunciamentos do Senado Federal como contexto de avaliação. Para isso, pretende-se: (i) organizar um conjunto de perguntas e trechos de suporte associados a metadados de origem; (ii) comparar estratégias de recuperação e geração com e sem mecanismos explícitos de rastreabilidade; (iii) avaliar a cobertura das evidências, a sustentação das afirmações e a correção da atribuição; e (iv) analisar erros, custos e limitações dos métodos.
+
+\section{Revisão da Literatura}
+A literatura apresenta experiências de acesso conversacional a documentos parlamentares. O KamerRaad explora a sumarização e a consulta a registros políticos belgas, enquanto uma prova de conceito para debates alemães combina discursos e metadados estruturados em grafo~\cite{rogiersEtAl2024kamerraad,mosbachEtAl2025worldAvatarParliament}. Essas iniciativas demonstram a diversidade de abordagens possíveis e oferecem referências para examinar a recuperação no acervo brasileiro.
+
+A qualidade da recuperação também depende de decisões sobre a organização dos documentos. A segmentação determina os trechos disponíveis ao sistema~\cite{wangEtAl2025segmentation}; já métodos baseados em grafos exploram relações entre informações. Nesse campo, o QAFD-RAG orienta a difusão pela consulta, enquanto o GraphRAG-Bench analisa o comportamento de abordagens em diferentes tarefas~\cite{zhou2026qafdrag,xiang2026graphragbench}. Sua contribuição para a atribuição em discursos parlamentares, contudo, precisa ser avaliada empiricamente.
+
+Para além da recuperação, a avaliação deve examinar a relação entre resposta e fonte. GaRAGe oferece anotações de evidências, RAGTruth reúne exemplos de alucinação e Zhang et al. analisam métricas de fidelidade de citações~\cite{sorodocEtAl2025garage,niuEtAl2024ragtruth,zhangEtAl2024fineGrainedCitation}. ARES e RAGEval propõem recursos para avaliação automatizada, ao passo que o estudo sobre consistência de juízes evidencia a necessidade de examinar a estabilidade desses julgamentos~\cite{saadFalconEtAl2024ares,zhuEtAl2025rageval,liuEtAl2025judgeRag}.
+
+\section{Metodologia}
+A pesquisa adotará abordagem empírica e comparativa. Inicialmente, será preparado um recorte documentado de pronunciamentos, preservando identificadores de discurso, autoria, data e localização dos trechos. A partir desse corpus, será elaborado um conjunto de perguntas factuais, comparativas e temporais, incluindo questões que exijam múltiplos discursos e casos sem evidência suficiente. A anotação dos trechos de suporte e de seus metadados seguirá um guia, com revisão de divergências e separação entre desenvolvimento e teste. O tamanho da amostra e a disponibilidade de anotadores serão definidos após um piloto.
+
+Em seguida, serão comparados um RAG vetorial, uma estratégia de recuperação híbrida e uma proposta que vincule explicitamente afirmações aos trechos e metadados de origem. O uso de grafo será investigado conforme sua viabilidade, com registro dos custos de construção e consulta. As comparações manterão constantes o corpus, o modelo gerador e o orçamento de contexto; variações com e sem o mecanismo proposto permitirão examinar sua contribuição.
+
+A avaliação distinguirá a recuperação da geração. Serão examinados o \textit{Recall}@k e a cobertura dos trechos necessários, além do suporte das afirmações e da correção de autoria, data e citações. Uma avaliação humana independente será complementada por julgamento automatizado, cuja concordância com as anotações será analisada. Os resultados serão apresentados por categoria de pergunta, acompanhados de análise de erros, custos e incerteza nas comparações.
+
+\section{Plano de Trabalho}
+O trabalho compreenderá a revisão da literatura, a preparação do corpus e o desenvolvimento do protocolo de anotação. Em seguida, serão implementadas as estratégias de comparação e a proposta de rastreabilidade. Por fim, serão conduzidos os experimentos, a análise dos resultados e a redação da tese, com documentação dos dados, códigos e decisões de pesquisa.
+
+\section{Cronograma}
+Para um período de 48 meses, prevê-se: revisão e piloto do corpus nos meses 1--12; anotação e implementação das linhas de base nos meses 13--24; desenvolvimento e experimentos nos meses 25--36; e análise, redação e defesa nos meses 37--48. O planejamento poderá ser ajustado conforme a orientação e os recursos disponíveis.
+
+\printbibliography[title={Referências Bibliográficas}]
+
+\end{document}
