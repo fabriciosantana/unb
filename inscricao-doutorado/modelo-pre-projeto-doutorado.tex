@@ -10,6 +10,8 @@
 \usepackage{titlesec}
 \usepackage[backend=biber,style=abnt]{biblatex}
 \addbibresource{referencias-rag-pronunciamentos-estudo.bib}
+% O DOI identifica a fonte; preserva-se a URL quando ela fixa uma versão específica.
+\AtEveryBibitem{\iffieldundef{doi}{}{\iffieldequalstr{entrykey}{gao2024ragsurvey}{}{\clearfield{url}}}}
 \usepackage{xurl}
 \usepackage[colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=black]{hyperref}
 \onehalfspacing
@@ -42,6 +44,7 @@ Linha de Pesquisa: Fundamentos e Métodos de Computação\\[0.5cm]
 % Limite: cinco páginas após a capa, incluindo referências e complementos.
 % As páginas após a capa não devem identificar o autor.
 \section{Introdução}
+
 Modelos de linguagem têm sido empregados em sistemas que permitem consultar acervos documentais por meio de perguntas em linguagem natural~\cite{mosbachEtAl2025worldAvatarParliament}. Nesses sistemas, a geração aumentada por recuperação (\textit{retrieval-augmented generation} -- RAG) combina informações obtidas de fontes externas com a geração de respostas~\cite{lewis2020rag,gao2024ragsurvey}. A recuperação pode ser particularmente desafiadora quando uma pergunta exige reunir evidências distribuídas entre múltiplas fontes~\cite{tang2024multihoprag}.
 
 Entre as estratégias de recuperação, os métodos baseados em grafos exploram conexões entre entidades e informações para orientar a busca por evidências~\cite{zhou2026qafdrag,xiang2026graphragbench}. Nesta pesquisa, essa abordagem será investigada em pronunciamentos do Senado Federal, que apresentam diversidade de usos e complexidade textual~\cite{blanco2025plenarioPalanqueEstudio,blanco2026letrasGraudas}. Como uma consulta pode exigir trechos de discursos de diferentes parlamentares ou períodos, a recuperação deve preservar o vínculo de cada trecho com seu pronunciamento de origem~\cite{mosbachEtAl2025worldAvatarParliament,sorodocEtAl2025garage}.
@@ -49,22 +52,26 @@ Entre as estratégias de recuperação, os métodos baseados em grafos exploram 
 Diante desse cenário, formula-se a seguinte pergunta de pesquisa: \textit{uma estratégia de recuperação baseada em grafo recupera uma proporção maior dos trechos necessários para responder a perguntas sobre pronunciamentos do Senado Federal do que uma estratégia de recuperação vetorial, tanto em perguntas que dependem de um único pronunciamento quanto naquelas que exigem combinar diferentes pronunciamentos?}
 
 \section{Justificativa}
-Discursos parlamentares têm diferentes usos~\cite{skubicFiser2024discourseReview}; ampliar seu acesso exige recuperar trechos pertinentes e preservar seu contexto. A falta de evidências necessárias pode tornar a resposta incompleta.
 
-A comparação investigará se relações em grafo contribuem para localizar evidências em um ou vários pronunciamentos.
+Discursos parlamentares registram discussões e posições do Legislativo~\cite{skubicFiser2024discourseReview}. Seu volume e diversidade exigem recuperar trechos pertinentes e vinculados às fontes~\cite{blanco2025plenarioPalanqueEstudio,mosbachEtAl2025worldAvatarParliament}.
+
+Quando perguntas exigem diferentes documentos, a recuperação parcial das evidências pode comprometer a resposta~\cite{tang2024multihoprag}. A comparação entre estratégias vetoriais e em grafo permitirá examinar a contribuição das relações entre trechos.
 
 \section{Objetivos}
+
 O objetivo geral é propor e avaliar uma estratégia de recuperação baseada em grafo para perguntas sobre pronunciamentos do Senado Federal. Especificamente, pretende-se: (i) construir um conjunto de perguntas e trechos de suporte anotados; (ii) representar relações entre pronunciamentos, parlamentares, entidades e trechos; (iii) comparar a estratégia proposta com a recuperação vetorial em perguntas que exigem um ou vários pronunciamentos; e (iv) analisar a cobertura das evidências, os erros e os custos de recuperação.
 
 \section{Revisão da Literatura}
-A literatura apresenta experiências de acesso conversacional a documentos parlamentares. O KamerRaad explora a sumarização e a consulta a registros políticos belgas, enquanto uma prova de conceito para debates alemães combina discursos e metadados estruturados em grafo~\cite{rogiersEtAl2024kamerraad,mosbachEtAl2025worldAvatarParliament}. Essas iniciativas demonstram a diversidade de abordagens possíveis e oferecem referências para examinar a recuperação no acervo brasileiro.
+
+A literatura apresenta experiências de acesso conversacional a documentos parlamentares. O KamerRaad explora a sumarização e a consulta a registros políticos belgas~\cite{rogiersEtAl2024kamerraad}, enquanto uma prova de conceito para debates alemães combina a recuperação de discursos com a de metadados estruturados em grafo~\cite{mosbachEtAl2025worldAvatarParliament}. Na Itália, o ParliamentRAG combina recuperação em grafo e representação de perspectivas em discursos parlamentares~\cite{tritella2027parliamentrag}.
 
 A qualidade da recuperação também depende de decisões sobre a organização dos documentos. A segmentação determina os trechos disponíveis ao sistema~\cite{wangEtAl2025segmentation}; já métodos baseados em grafos exploram relações entre informações. Nesse campo, o QAFD-RAG orienta a difusão pela consulta, enquanto o GraphRAG-Bench analisa o comportamento de abordagens em diferentes tarefas~\cite{zhou2026qafdrag,xiang2026graphragbench}. A proposta investigará o uso de relações discursivas entre trechos na recuperação nesse domínio.
 
 A avaliação de RAG abrange a relação entre resposta e fonte, a fidelidade das citações, a alucinação e a confiabilidade dos juízes automatizados~\cite{sorodocEtAl2025garage,zhangEtAl2024fineGrainedCitation,saadFalconEtAl2024ares,zhuEtAl2025rageval,niuEtAl2024ragtruth,liuEtAl2025judgeRag}. Neste estudo, o foco é a recuperação dos trechos necessários à resposta.
 
 \section{Metodologia}
-A pesquisa será empírica e comparativa. Um recorte de pronunciamentos será preparado em trechos com identificadores de discurso, autoria e data. Serão elaboradas perguntas cujas respostas dependam de um único pronunciamento ou de vários. Um protocolo orientará a anotação dos trechos de suporte, distinguindo o autor do discurso das pessoas nele mencionadas. Divergências serão revisadas, e os conjuntos de desenvolvimento e teste serão separados; um piloto orientará o tamanho da amostra e a disponibilidade de anotadores.
+
+A pesquisa será empírica e comparativa. Um recorte de pronunciamentos será segmentado em trechos com identificadores de discurso, autoria e data. As perguntas dependerão de um ou vários pronunciamentos. Um protocolo orientará a anotação dos suportes, distinguindo o autor das pessoas mencionadas. Divergências serão revisadas e os conjuntos de desenvolvimento e teste separados; um piloto orientará a amostra e a disponibilidade de anotadores.
 
 O grafo conectará parlamentares, pronunciamentos, trechos e entidades às suas fontes. Um modelo de linguagem proporá relações entre trechos de cada pronunciamento, como a ligação entre argumento e exemplo; elas serão tratadas como hipóteses e revisadas em amostra anotada. Entidades identificadas como equivalentes conectarão discursos distintos, sem presumir concordância entre seus autores. O grafo será construído sem usar respostas de referência do teste.
 
@@ -72,10 +79,12 @@ Na consulta, a busca semântica selecionará trechos iniciais. Um modelo de ling
 
 A comparação principal utilizará recuperação vetorial; o QAFD-RAG será aplicado ao grafo convertido para seu formato, preservando seu algoritmo. Eventuais perdas de representação serão registradas e consideradas na interpretação; se inviabilizarem a comparação, isso será reportado. Uma ablação removerá as relações discursivas da estratégia proposta. Os métodos usarão o mesmo corpus segmentado, metadados e valores de \(k\), com componentes compartilhados constantes quando aplicáveis. Custos de indexação e consulta serão registrados. A hipótese é que a estratégia proposta recupere mais trechos necessários, especialmente em perguntas que combinem pronunciamentos.
 
-O desempenho será medido por \textit{Recall}@k dos trechos anotados e pela proporção de perguntas para as quais foram recuperados todos os trechos de suporte necessários. Os resultados serão apresentados separadamente para perguntas de um e de vários pronunciamentos, com análise de erros e incerteza nas comparações por pergunta. A anotação considerará conjuntos alternativos de evidências. A avaliação da resposta gerada será complementar à da recuperação.
+O desempenho será medido por \textit{Recall}@k e pela proporção de perguntas com todos os suportes necessários recuperados. Os resultados serão apresentados por tipo de pergunta, com análise de erros e incerteza nas comparações. A anotação considerará conjuntos alternativos de evidências; a avaliação da resposta gerada será complementar.
 
 \section{Plano de Trabalho}
+
 O trabalho abrangerá revisão, anotação do corpus, construção do grafo, experimentos e redação, com documentação dos dados, códigos e decisões.
+
 
 \section{Cronograma}
 Em 48 meses, prevê-se: revisão e piloto do corpus (1--12); anotação e linhas de base (13--24); desenvolvimento e experimentos (25--36); análise, redação e defesa (37--48). O planejamento será ajustado conforme orientação e recursos disponíveis.
